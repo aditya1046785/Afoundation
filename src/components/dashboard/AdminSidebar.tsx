@@ -37,6 +37,7 @@ const links: SidebarLink[] = [
     { label: "Live Chat", href: "/admin/live-chat", icon: MessageSquareDot },
     { label: "Downloads", href: "/admin/downloads", icon: Download },
     { label: "Messages", href: "/admin/messages", icon: MessageSquare },
+    { label: "Partners", href: "/admin/partners", icon: Link2, roles: ["SUPER_ADMIN", "ADMIN"] },
     { label: "Team", href: "/admin/team", icon: Users },
     {
         label: "Website CMS",

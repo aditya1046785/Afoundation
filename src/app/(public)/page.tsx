@@ -1,9 +1,11 @@
 export const dynamic = "force-dynamic";
+import { PARTNERS_SETTING_KEY, parsePartners } from "@/lib/partners";
 import { Metadata } from "next";
 import { getAllSiteSettings } from "@/lib/site-settings";
 import prisma from "@/lib/prisma";
 import { HeroSection } from "@/components/public/home/HeroSection";
 import { SacredPillarsSection } from "@/components/public/home/SacredPillarsSection";
+import { PartnersSection } from "@/components/public/home/PartnersSection";
 import { TeamPreview } from "@/components/public/home/TeamPreview";
 import { TestimonialsSection } from "@/components/public/home/TestimonialsSection";
 import { SevaInActionSection } from "@/components/public/home/SevaInActionSection";
@@ -35,6 +37,7 @@ export default async function HomePage() {
             <OnboardingSection />
             <EventsComplianceSection />
             {teamMembers.length > 0 && <TeamPreview settings={settings} members={teamMembers} />}
+            <PartnersSection partners={parsePartners(settings[PARTNERS_SETTING_KEY])} />
             <TestimonialsSection settings={settings} />
         </>
     );

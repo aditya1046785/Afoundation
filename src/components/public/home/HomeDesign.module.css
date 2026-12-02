@@ -23,3 +23,91 @@
 .section :global(.amount-btn)[aria-pressed="true"] {
   background: #ffdbcf66;
 }
+
+.teamToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.teamControl {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #02372730;
+  border-radius: 50%;
+  background: #fcf9f4;
+  color: #023727;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.teamControl:hover {
+  background: #023727;
+  color: #fff;
+}
+
+.teamViewport {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 20px 12px 36px;
+  scrollbar-width: thin;
+  scrollbar-color: #02372755 #e5e2dd;
+  border-radius: 8px;
+}
+
+.teamViewport:focus-visible {
+  outline: 2px solid #ab3600;
+  outline-offset: 4px;
+}
+
+.teamCard {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  align-self: flex-start;
+  display: flex;
+  flex: 0 0 290px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #c0c8c366;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 22px -8px #02372740, 0 3px 8px #02372718;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .teamCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 30px -10px #02372755, 0 5px 12px #02372724;
+  }
+}
+
+@media (max-width: 1023px) {
+  .teamCard {
+    flex-basis: 280px;
+  }
+}
+
+@media (max-width: 639px) {
+  .teamToolbar {
+    flex-wrap: wrap;
+  }
+
+  .teamCard {
+    flex-basis: 78vw;
+    max-width: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teamCard,
+  .teamControl {
+    transition: none;
+  }
+}
