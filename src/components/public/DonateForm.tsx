@@ -15,6 +15,7 @@ import { motion } from "framer-motion";
 import { Heart, Loader2, CheckCircle } from "lucide-react";
 import type { z } from "zod";
 import { usePaymentFlow } from "@/hooks/usePaymentFlow";
+import { crowdfundingCauses } from "./home/crowdfundingData";
 
 interface DonateFormProps {
     presetAmounts: number[];
@@ -46,7 +47,8 @@ export function DonateForm({ presetAmounts, purposes }: DonateFormProps) {
     const campaignTitle = searchParams.get("campaignTitle")?.trim() || "";
     const customPurpose = searchParams.get("purpose")?.trim() || "";
     const campaignPurpose = campaignTitle ? `Crowdfunding - ${campaignTitle}` : "";
-    const selectedPurpose = customPurpose || campaignPurpose;
+    const causePurpose = crowdfundingCauses.find((cause) => cause.slug === searchParams.get("cause"))?.title || "";
+    const selectedPurpose = customPurpose || campaignPurpose || causePurpose;
     const purposeOptions = useMemo(() => {
         if (!selectedPurpose || purposes.includes(selectedPurpose)) {
             return purposes;
