@@ -206,9 +206,13 @@ model Donation {
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
 
+  eventId        String?
+  event          Event? @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
   member         Member? @relation("MemberDonations", fields: [memberId], references: [id])
   referrerMember Member? @relation("ReferralDonations", fields: [referrerMemberId], references: [id])
 
+  @@index([eventId, status])
   @@index([donorEmail])
   @@index([memberId])
   @@index([referrerMemberId])
@@ -301,6 +305,11 @@ model Event {
   description String   @db.Text
   date        DateTime
   time        String
+  endDate     DateTime?
+  endTime     String?
+  minimumDonation Float @default(1)
+  registrations EventRegistration[]
+  donations Donation[]
   venue       String
   image       String?
   isPublished Boolean  @default(false)
@@ -534,4 +543,17 @@ model WebhookEvent {
   eventId    String   @unique   // Razorpay header `x-razorpay-event-id`
   type       String
   receivedAt DateTime @default(now())
+}
+
+model EventRegistration {
+  id String @id @default(cuid())
+  eventId String
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name String
+  email String?
+  phone String?
+  createdAt DateTime @default(now())
+
+  @@unique([eventId, email])
+  @@unique([eventId, phone])
 }

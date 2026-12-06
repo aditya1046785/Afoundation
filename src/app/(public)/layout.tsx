@@ -1,3 +1,4 @@
+import { EventPopup } from "@/components/public/EventPopup";
 import { AnnouncementBar } from "@/components/public/AnnouncementBar";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
@@ -16,6 +17,7 @@ export default async function PublicLayout({ children }: { children: React.React
             <main className="flex-1">{children}</main>
             <Footer settings={settings} />
             <WhatsAppFloatButton />
+            <EventPopup />
         </div>
     );
 }

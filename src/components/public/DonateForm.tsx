@@ -20,6 +20,7 @@ import { crowdfundingCauses } from "./home/crowdfundingData";
 interface DonateFormProps {
     presetAmounts: number[];
     purposes: string[];
+    event?: { id: string; title: string; minimumDonation: number };
 }
 
 type DonationFormData = z.input<typeof donationSchema>;
@@ -32,7 +33,7 @@ interface CreateOrderResponseData {
     receiptNumber: string;
 }
 
-export function DonateForm({ presetAmounts, purposes }: DonateFormProps) {
+export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) {
     const searchParams = useSearchParams();
     const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
 
@@ -48,7 +49,7 @@ export function DonateForm({ presetAmounts, purposes }: DonateFormProps) {
     const customPurpose = searchParams.get("purpose")?.trim() || "";
     const campaignPurpose = campaignTitle ? `Crowdfunding - ${campaignTitle}` : "";
     const causePurpose = crowdfundingCauses.find((cause) => cause.slug === searchParams.get("cause"))?.title || "";
-    const selectedPurpose = customPurpose || campaignPurpose || causePurpose;
+    const selectedPurpose = event?.title || customPurpose || campaignPurpose || causePurpose;
     const purposeOptions = useMemo(() => {
         if (!selectedPurpose || purposes.includes(selectedPurpose)) {
             return purposes;
@@ -103,6 +104,10 @@ export function DonateForm({ presetAmounts, purposes }: DonateFormProps) {
         }
     }, [setValue]);
 
+    useEffect(() => {
+        if (event) { setValue("amount", event.minimumDonation); setSelectedAmount(null); }
+    }, [event, setValue]);
+
     const normalizeDonationPayload = (data: DonationFormData) => {
         const payload: Record<string, unknown> = {
             amount: data.amount,
@@ -122,7 +127,10 @@ export function DonateForm({ presetAmounts, purposes }: DonateFormProps) {
         if (message) payload.message = message;
         if (cleanedReferralCode) payload.referralCode = cleanedReferralCode;
 
-        if (campaignId) {
+        if (event) {
+            payload.eventId = event.id;
+            payload.purpose = event.title;
+        } else if (campaignId) {
             payload.donationType = "crowdfunding";
             payload.crowdfundingCampaignId = campaignId;
             if (campaignTitle) {
@@ -201,6 +209,7 @@ export function DonateForm({ presetAmounts, purposes }: DonateFormProps) {
     });
 
     const onSubmit = async (data: DonationFormData) => {
+        if (event && data.amount < event.minimumDonation) { toast.error(`Minimum donation is ₹${event.minimumDonation}`); return; }
         await startPayment(data);
     };
 
@@ -259,7 +268,8 @@ export function DonateForm({ presetAmounts, purposes }: DonateFormProps) {
                     </div>
                 )}
 
-                {campaignId && campaignTitle && (
+                {event && <div className="mb-6 rounded-2xl bg-[#18243c] p-5 text-white"><p className="text-xs uppercase tracking-widest text-orange-200">Event donation</p><h2 className="mt-2 text-xl font-semibold">{event.title}</h2><p className="mt-2 text-sm">Minimum ₹{event.minimumDonation.toLocaleString("en-IN")}. Successful payment automatically registers you for this event.</p></div>}
+                {!event && campaignId && campaignTitle && (
                     <div className="bg-brand-accent-50 border border-brand-accent-200 rounded-2xl p-4">
                         <p className="text-xs font-semibold text-brand-accent-700 uppercase tracking-widest">Crowdfunding Campaign</p>
                         <p className="text-sm text-brand-accent-900 mt-1">Your donation is linked to: <span className="font-bold">{campaignTitle}</span></p>
@@ -270,7 +280,7 @@ export function DonateForm({ presetAmounts, purposes }: DonateFormProps) {
                 <div className="bg-brand-neutral-50/50 p-6 rounded-[1.5rem] border border-brand-neutral-100">
                     <Label className="text-sm font-semibold text-brand-neutral-700 mb-4 block tracking-wide">SELECT AMOUNT (₹)</Label>
                     <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 mb-4">
-                        {presetAmounts.map((amount) => (
+                        {presetAmounts.filter(amount => !event || amount >= event.minimumDonation).map((amount) => (
                             <motion.button
                                 key={amount}
                                 type="button"
@@ -296,6 +306,8 @@ export function DonateForm({ presetAmounts, purposes }: DonateFormProps) {
                         <Input
                             {...register("amount", { valueAsNumber: true })}
                             type="number"
+                            min={event?.minimumDonation || 1}
+                            step="0.01"
                             placeholder="Or enter custom amount"
                             className="pl-9 h-14 rounded-2xl bg-white border-brand-neutral-200 text-lg font-bold text-brand-neutral-800 focus-visible:ring-brand-accent-500 shadow-sm"
                             onChange={(e) => {
@@ -310,7 +322,7 @@ export function DonateForm({ presetAmounts, purposes }: DonateFormProps) {
                 {/* Purpose */}
                 <div>
                     <Label className="text-xs font-semibold text-brand-neutral-500 mb-2 block tracking-widest uppercase">Cause / Purpose</Label>
-                    <Select onValueChange={(val) => setValue("purpose", val)} value={watch("purpose") || ""}>
+                    <Select disabled={!!event} onValueChange={(val) => setValue("purpose", val)} value={watch("purpose") || ""}>
                         <SelectTrigger className="h-12 rounded-xl bg-brand-neutral-50/50 border-brand-neutral-200 text-brand-neutral-700 focus:ring-brand-accent-500">
                             <SelectValue placeholder="Select a cause (Optional)" />
                         </SelectTrigger>

@@ -1,4 +1,5 @@
 export const dynamic = "force-dynamic";
+import prisma from "@/lib/prisma";
 import { Metadata } from "next";
 import { getAllSiteSettings } from "@/lib/site-settings";
 import { DonatePageContent } from "@/components/public/DonatePageContent";
@@ -9,7 +10,9 @@ export const metadata: Metadata = {
     description: "Support Nirashray Foundation and make a difference. Donate online securely via Razorpay. 80G tax benefits available.",
 };
 
-export default async function DonatePage() {
+export default async function DonatePage({ searchParams }: { searchParams: Promise<{ event?: string }> }) {
+    const { event: eventId } = await searchParams;
+    const event = eventId ? await prisma.event.findFirst({ where: { id: eventId, isPublished: true, endDate: { gt: new Date() } }, select: { id: true, title: true, minimumDonation: true } }) : null;
     const settings = await getAllSiteSettings();
     const presetAmounts = (settings.donate_amounts || "500,1000,2000,5000,10000").split(",").map(Number);
     const purposes = (settings.donate_purposes || "General Fund").split(",");
@@ -49,7 +52,7 @@ export default async function DonatePage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                     {/* Form Component */}
                     <div className="lg:col-span-7 xl:col-span-8">
-                        <DonatePageContent presetAmounts={presetAmounts} purposes={purposes} />
+                        <DonatePageContent key={eventId || "general"} presetAmounts={presetAmounts} purposes={purposes} event={event || undefined} eventUnavailable={!!eventId && !event} />
                     </div>
 
                     {/* Sidebar */}

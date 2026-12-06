@@ -21,6 +21,7 @@ export async function POST(request: NextRequest) {
 
         const {
             amount,
+            eventId,
             donorName,
             donorEmail,
             donorPhone,
@@ -55,13 +56,21 @@ export async function POST(request: NextRequest) {
             finalPurpose = `Crowdfunding - ${campaignTitle}`;
         }
 
+        if (eventId) {
+            if (donationType === "crowdfunding") return NextResponse.json({ success: false, error: "Choose an event or a campaign" }, { status: 400 });
+            const event = await prisma.event.findFirst({ where: { id: eventId, isPublished: true, endDate: { gt: new Date() } } });
+            if (!event) return NextResponse.json({ success: false, error: "This event is no longer accepting donations" }, { status: 400 });
+            if (amount < event.minimumDonation) return NextResponse.json({ success: false, error: `Minimum donation for this event is ₹${event.minimumDonation}` }, { status: 400 });
+            finalPurpose = event.title;
+        }
+
         // Generate unique receipt number
         const donationCount = await prisma.donation.count();
         const receiptNumber = generateReceiptNumber(donationCount);
 
         // Create Razorpay order
         const order = await razorpay.orders.create({
-            amount: amount * 100, // Razorpay expects amount in paise
+            amount: Math.round(amount * 100), // Razorpay expects amount in paise
             currency: "INR",
             receipt: receiptNumber,
             notes: {
@@ -98,7 +107,8 @@ export async function POST(request: NextRequest) {
                 amount,
                 currency: "INR",
                 donorName,
-                donorEmail,
+                donorEmail: donorEmail.trim().toLowerCase(),
+                eventId: eventId || null,
                 donorPhone,
                 donorPAN,
                 memberId: member?.id || null,

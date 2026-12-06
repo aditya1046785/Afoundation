@@ -92,6 +92,7 @@ export const donationSchema = z.object({
     purpose: z.string().optional(),
     message: z.string().optional(),
     referralCode: z.string().trim().optional(),
+    eventId: z.string().trim().min(1).optional(),
     donationType: z.enum(["general", "crowdfunding"]).optional(),
     crowdfundingCampaignId: z.string().trim().optional(),
     crowdfundingCampaignTitle: z.string().trim().optional(),
@@ -167,15 +168,28 @@ export const contactSchema = z.object({
 // ============================================================
 
 export const eventSchema = z.object({
-    title: z.string().min(3, "Title must be at least 3 characters"),
-    slug: z.string().min(3, "Slug must be at least 3 characters"),
-    description: z.string().min(10, "Description must be at least 10 characters"),
-    date: z.string().min(1, "Date is required"),
-    time: z.string().min(1, "Time is required"),
-    venue: z.string().min(3, "Venue must be at least 3 characters"),
-    image: z.string().optional(),
+    title: z.string().trim().min(3).max(200),
+    slug: z.string().trim().min(3).max(220).regex(/^[a-z0-9-]+$/, "Use lowercase letters, numbers and hyphens for the URL"),
+    description: z.string().trim().min(10).max(20000),
+    date: z.iso.date("A valid start date is required"),
+    time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Start time is required"),
+    endDate: z.iso.date("A valid end date is required"),
+    endTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "End time is required"),
+    minimumDonation: z.number().min(1).max(10000000).refine(v => Math.abs(v * 100 - Math.round(v * 100)) < 0.000001, "Use at most two decimal places"),
+    venue: z.string().trim().max(300).default(""),
+    image: z.string().url("A cover image is required").refine(v => /^https?:\/\//.test(v), "Use an HTTP or HTTPS image URL"),
     isPublished: z.boolean().default(false),
-});
+}).refine(v => {
+    const start = new Date(`${v.date}T${v.time}:00+05:30`).getTime();
+    const end = new Date(`${v.endDate}T${v.endTime}:00+05:30`).getTime();
+    return Number.isFinite(start) && Number.isFinite(end) && end > start;
+}, { message: "End must be after the start", path: ["endDate"] });
+
+export const eventRegistrationSchema = z.object({
+    name: z.string().trim().min(2, "Enter your name").max(120),
+    email: z.union([z.literal(""), z.string().trim().email("Enter a valid email").max(254)]).optional(),
+    phone: z.union([z.literal(""), z.string().trim().regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit Indian mobile number")]).optional(),
+}).refine(v => !!(v.email || v.phone), { message: "Enter either your mobile number or email", path: ["email"] });
 
 // ============================================================
 // CERTIFICATE SCHEMA

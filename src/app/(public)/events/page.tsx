@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import Image from "next/image";
 import { formatDate } from "@/lib/utils";
-import { Calendar, MapPin, Clock, ArrowRight } from "lucide-react";
+import { Calendar, MapPin, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
     title: "Events",
@@ -13,22 +13,22 @@ export const metadata: Metadata = {
 interface EventType {
     id: string; title: string; slug: string; description: string;
     date: Date; time: string; venue: string; image: string | null;
-    isPublished: boolean;
+    isPublished: boolean; endDate: Date | null; minimumDonation: number;
 }
 
 export default async function EventsPage() {
     const now = new Date();
     const [upcoming, past]: [EventType[], EventType[]] = await Promise.all([
         prisma.event.findMany({
-            where: { isPublished: true, date: { gte: now } },
+            where: { isPublished: true, OR: [{ endDate: { gt: now } }, { endDate: null, date: { gte: now } }] },
             orderBy: { date: "asc" },
         }),
         prisma.event.findMany({
-            where: { isPublished: true, date: { lt: now } },
+            where: { isPublished: true, OR: [{ endDate: { lte: now } }, { endDate: null, date: { lt: now } }] },
             orderBy: { date: "desc" },
             take: 12,
         }),
-    ]) as any;
+    ]);
 
     const EventCard = ({ event, isPast }: { event: EventType; isPast?: boolean }) => (
         <div className={`group flex flex-col pt-4 ${isPast ? "opacity-75 hover:opacity-100 transition-opacity" : ""}`}>
@@ -42,7 +42,7 @@ export default async function EventsPage() {
                 )}
                 {!isPast && (
                     <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-brand-neutral-800 text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full font-bold shadow-sm">
-                        Upcoming
+                        {event.date > now ? "Upcoming" : "Live now"}
                     </div>
                 )}
             </div>
@@ -57,9 +57,12 @@ export default async function EventsPage() {
                 {!isPast && (
                     <div
                         className="text-brand-neutral-500 text-base mb-6 line-clamp-3 font-normal leading-relaxed flex-1 prose-sm prose-slate prose-p:my-0 prose-headings:my-0"
-                        dangerouslySetInnerHTML={{ __html: event.description }}
-                    />
+                    >{event.description.replace(/<[^>]*>/g, " ")}</div>
                 )}
+                {!isPast && event.endDate && <>
+                    <p className="mb-3 text-sm text-slate-500">Ends {event.endDate.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</p>
+                    <a href={`/donate?event=${encodeURIComponent(event.id)}`} className="mb-4 inline-block rounded-xl bg-[#18243c] px-5 py-3 text-center font-semibold text-white">Donate ₹{event.minimumDonation.toLocaleString("en-IN")} or more & join</a>
+                </>}
             </div>
         </div>
     );
