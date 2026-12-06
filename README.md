@@ -195,3 +195,15 @@ For operational security, avoid documenting exact internal API paths in external
 *   The README should be updated whenever a new admin route or API workflow is added.
 
 This document should continuously be maintained inside the root folder alongside the codebase. Happy coding!
+
+### Company partnership applications
+
+The homepage “Become a Partner” form offers a one-time ₹1,100 INR payment or a request for admin approval. Applications have their own `PartnerApplication` table; existing manually managed partners remain in site settings. Manage both under **Admin → Companies & Partners**.
+
+Apply `prisma/migrations/20261206200000_partner_applications/migration.sql` before deploying this feature, then regenerate Prisma Client. The connected database has had this migration applied and recorded. Older migration history may require reconciliation before running a blanket `prisma migrate deploy`.
+
+Public logo uploads use the existing server-side `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`. PNG, JPEG and WebP files up to 2 MB are accepted. No public upload signature is exposed.
+
+Payments use `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`. Enable automatic capture in Razorpay. On the existing `/api/autopay/webhook` webhook, subscribe to **payment.captured** and retain the configured `RAZORPAY_WEBHOOK_SECRET`. This recovers listings if checkout closes or browser verification fails. The server checks the stored order, captured status, INR currency and 110000-paise amount before listing; replayed notifications do not duplicate or restore hidden listings.
+
+Before enabling live payments, test a successful payment, checkout cancellation, delayed capture/webhook delivery, a partnership request followed by approval/rejection, and manual company creation using Razorpay test credentials. Automated validation: `node --import tsx --test tests/partners.test.ts tests/events.test.ts`.

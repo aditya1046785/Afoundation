@@ -73,8 +73,8 @@ export function PartnersEditor({ initialPartners }: { initialPartners: Partner[]
     <div className="mx-auto max-w-5xl space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-[#023727]">Our Partners</h1>
-          <p className="mt-2 text-sm text-neutral-600">Manage the companies featured between Our Team and Testimonials.</p>
+          <h1 className="font-serif text-3xl font-bold text-[#023727]">Manually added companies</h1>
+          <p className="mt-2 text-sm text-neutral-600">Add and manage companies directly. These appear alongside approved and paid partners.</p>
         </div>
         <Button onClick={save} disabled={saving || !dirty || formPending}>{saving ? "Saving…" : "Save changes"}</Button>
       </div>
@@ -110,7 +110,7 @@ export function PartnersEditor({ initialPartners }: { initialPartners: Partner[]
         </fieldset>
       </form>
       <div className="space-y-3">
-        <h2 className="font-serif text-xl font-semibold">Companies ({partners.length})</h2>
+        <h2 className="font-serif text-xl font-semibold">Manual companies ({partners.length})</h2>
         {!partners.length && <p className="rounded-xl border border-dashed p-8 text-center text-sm text-neutral-500">No partners yet. Add your first company above.</p>}
         {partners.map((partner, index) => (
           <div key={partner.id} className="flex flex-wrap items-center gap-4 rounded-xl border border-[#e8e0d2] bg-white p-4">

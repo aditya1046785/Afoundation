@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata: Metadata = { title: "Website Content | Admin Dashboard" };
 
 const pages = [
+    { title: "Navbar & Footer", description: "Navigation links and footer content", icon: FileText, href: "/admin/website-content/nav-footer", color: "bg-teal-50 text-teal-700" },
     { title: "Home Page", description: "Hero, stats, causes, testimonials", icon: Home, href: "/admin/website-content/home", color: "bg-blue-50 text-blue-700" },
     { title: "About Page", description: "Story, mission, vision, values", icon: Info, href: "/admin/website-content/about", color: "bg-emerald-50 text-emerald-700" },
     { title: "Contact Page", description: "Address, phone, email, map", icon: Phone, href: "/admin/website-content/contact", color: "bg-amber-50 text-amber-700" },

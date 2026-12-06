@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { AdminSidebar } from "@/components/dashboard/AdminSidebar";
+import { AdminWorkspace } from "@/components/dashboard/AdminWorkspace";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -15,7 +16,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <AdminSidebar role={session.user.role} />
             <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
                 <DashboardHeader user={session.user} />
-                <main className="flex-1 overflow-y-auto p-6">{children}</main>
+                <main className="flex-1 overflow-y-auto p-4 sm:p-6"><AdminWorkspace role={session.user.role}>{children}</AdminWorkspace></main>
             </div>
         </div>
     );

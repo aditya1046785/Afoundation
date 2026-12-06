@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import crypto from "crypto";
+import { confirmPartnerPayment } from "@/lib/partner-payments";
 import {
     AUTOPAY_STATUS_TRANSITIONS,
     getAllowedFromStates,
@@ -79,6 +80,11 @@ export async function POST(request: NextRequest) {
                 { success: false, error: "Invalid JSON" },
                 { status: 400 }
             );
+        }
+
+        // Recover paid partnership listings even when the browser callback is lost.
+        if (body.event === "payment.captured" && body.payload?.payment?.entity?.id) {
+            await confirmPartnerPayment(body.payload.payment.entity.id);
         }
 
         // 3.b: x-razorpay-event-id header se eventId lo

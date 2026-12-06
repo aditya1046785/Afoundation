@@ -19,13 +19,14 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-    const [settings, teamMembers] = await Promise.all([
+    const [settings, teamMembers, approvedPartners] = await Promise.all([
         getAllSiteSettings(),
         prisma.teamMember.findMany({
             where: { isVisible: true },
             orderBy: [{ displayOrder: "asc" }],
             take: 8,
         }),
+        prisma.partnerApplication.findMany({ where: { status: "APPROVED" }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, src: true, href: true } }),
     ]);
 
     return (
@@ -37,7 +38,7 @@ export default async function HomePage() {
             <OnboardingSection />
             <EventsComplianceSection />
             {teamMembers.length > 0 && <TeamPreview settings={settings} members={teamMembers} />}
-            <PartnersSection partners={parsePartners(settings[PARTNERS_SETTING_KEY])} />
+            <PartnersSection partners={[...parsePartners(settings[PARTNERS_SETTING_KEY]), ...approvedPartners]} />
             <TestimonialsSection settings={settings} />
         </>
     );

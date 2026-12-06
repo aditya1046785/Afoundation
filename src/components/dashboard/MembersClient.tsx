@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Search, Filter, Plus, CheckCircle, XCircle, Eye, MoreHorizontal, Download, Trash2 } from "lucide-react";
+import { Search, CheckCircle, XCircle, Eye, MoreHorizontal, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -73,7 +73,7 @@ const EMPTY_EDIT_FORM: EditMemberForm = {
     membershipType: "GENERAL",
 };
 
-export function MembersClient() {
+export function MembersClient({ pendingOnly = false, canApprove = true }: { pendingOnly?: boolean; canApprove?: boolean }) {
     const [members, setMembers] = useState<Member[]>([]);
     const [total, setTotal] = useState(0);
     const [page, setPage] = useState(1);
@@ -81,6 +81,8 @@ export function MembersClient() {
     const [membershipType, setMembershipType] = useState("all");
     const [isApproved, setIsApproved] = useState("all");
     const [isLoading, setIsLoading] = useState(true);
+    const [reviewing, setReviewing] = useState(false);
+    const [loadError, setLoadError] = useState<string | null>(null);
     const [isDetailsOpen, setIsDetailsOpen] = useState(false);
     const [isDetailsLoading, setIsDetailsLoading] = useState(false);
     const [selectedMember, setSelectedMember] = useState<MemberDetails | null>(null);
@@ -95,36 +97,44 @@ export function MembersClient() {
         const params = new URLSearchParams({
             page: page.toString(), pageSize: pageSize.toString(),
             search, ...(membershipType !== "all" && { membershipType }),
-            ...(isApproved !== "all" && { isApproved }),
+            ...(pendingOnly ? { isApproved: "false", isActive: "true" } : isApproved !== "all" ? { isApproved } : {}),
         });
-        const res = await fetch(`/api/members?${params}`);
-        const data = await res.json();
-        if (data.success) { setMembers(data.data.members); setTotal(data.data.total); }
-        setIsLoading(false);
-    }, [page, search, membershipType, isApproved]);
+        setLoadError(null);
+        try {
+            const res = await fetch(`/api/members?${params}`);
+            const data = await res.json();
+            if (!res.ok || !data.success) throw new Error(data.error || "Unable to load members.");
+            if (page > 1 && data.data.members.length === 0) {
+                setPage(page - 1);
+            } else {
+                setMembers(data.data.members);
+                setTotal(data.data.total);
+            }
+        } catch (error) {
+            setLoadError(error instanceof Error ? error.message : "Unable to load members.");
+        } finally { setIsLoading(false); }
+    }, [page, search, membershipType, isApproved, pendingOnly]);
 
     useEffect(() => { fetchMembers(); }, [fetchMembers]);
 
-    const handleApprove = async (memberId: string) => {
-        const res = await fetch(`/api/members/${memberId}/approve`, {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "approve" }),
-        });
-        const data = await res.json();
-        if (data.success) { toast.success("Member approved!"); fetchMembers(); }
-        else toast.error(data.error);
+    const reviewMember = async (memberId: string, action: "approve" | "reject") => {
+        const reason = action === "reject" ? prompt("Reason for rejection (optional):") : undefined;
+        if (reason === null) return;
+        setReviewing(true);
+        try {
+            const res = await fetch(`/api/members/${memberId}/approve`, {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action, reason }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) throw new Error(data.error || "Unable to review member.");
+            toast.success(data.message || (action === "approve" ? "Member approved!" : "Member rejected."));
+            await fetchMembers();
+        } catch (error) { toast.error(error instanceof Error ? error.message : "Unable to review member."); }
+        finally { setReviewing(false); }
     };
-
-    const handleReject = async (memberId: string) => {
-        const reason = prompt("Reason for rejection (optional):");
-        const res = await fetch(`/api/members/${memberId}/approve`, {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "reject", reason }),
-        });
-        const data = await res.json();
-        if (data.success) { toast.success("Member rejected."); fetchMembers(); }
-        else toast.error(data.error);
-    };
+    const handleApprove = (memberId: string) => reviewMember(memberId, "approve");
+    const handleReject = (memberId: string) => reviewMember(memberId, "reject");
 
     const handlePermanentDelete = async (member: Member) => {
         const confirmed = window.confirm(
@@ -272,7 +282,7 @@ export function MembersClient() {
                             ))}
                         </SelectContent>
                     </Select>
-                    <Select value={isApproved} onValueChange={(v) => { setIsApproved(v); setPage(1); }}>
+                    {!pendingOnly && <Select value={isApproved} onValueChange={(v) => { setIsApproved(v); setPage(1); }}>
                         <SelectTrigger className="w-36">
                             <SelectValue placeholder="Status" />
                         </SelectTrigger>
@@ -281,9 +291,11 @@ export function MembersClient() {
                             <SelectItem value="true">Approved</SelectItem>
                             <SelectItem value="false">Pending</SelectItem>
                         </SelectContent>
-                    </Select>
+                    </Select>}
                 </div>
             </div>
+
+            {loadError && <div role="alert" className="flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{loadError}<Button variant="outline" onClick={fetchMembers}>Retry</Button></div>}
 
             {/* Table */}
             <div className="bg-white rounded-2xl shadow-sm border border-brand-neutral-100 overflow-hidden">
@@ -314,9 +326,11 @@ export function MembersClient() {
                                         ))}
                                     </TableRow>
                                 ))
+                            ) : loadError ? (
+                                <TableRow><TableCell colSpan={6} className="py-10 text-center text-neutral-500">Members could not be loaded. Please retry.</TableCell></TableRow>
                             ) : members.length === 0 ? (
                                 <TableRow>
-                                    <TableCell colSpan={6} className="text-center text-brand-neutral-400 py-10">No members found</TableCell>
+                                    <TableCell colSpan={6} className="text-center text-brand-neutral-400 py-10">{pendingOnly ? "No pending registrations match this view." : "No members found"}</TableCell>
                                 </TableRow>
                             ) : (
                                 members.map((member) => (
@@ -347,22 +361,26 @@ export function MembersClient() {
                                         </TableCell>
                                         <TableCell className="text-xs text-brand-neutral-500">{formatDate(new Date(member.createdAt))}</TableCell>
                                         <TableCell className="text-right">
+                                            {pendingOnly && canApprove && <span className="mr-2 inline-flex gap-2">
+                                                <Button size="sm" disabled={reviewing} onClick={() => handleApprove(member.id)}>Approve</Button>
+                                                <Button size="sm" variant="outline" disabled={reviewing} onClick={() => handleReject(member.id)}>Reject</Button>
+                                            </span>}
                                             {(() => {
                                                 const isProtectedAccount = ["SUPER_ADMIN", "ADMIN"].includes(member.user.role || "");
                                                 return (
                                             <DropdownMenu>
                                                 <DropdownMenuTrigger asChild>
-                                                    <Button variant="ghost" size="icon" className="h-8 w-8">
+                                                    <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={`Actions for ${member.user.name}`}>
                                                         <MoreHorizontal className="w-4 h-4" />
                                                     </Button>
                                                 </DropdownMenuTrigger>
                                                 <DropdownMenuContent align="end">
-                                                    {!member.isApproved && (
+                                                    {!pendingOnly && !member.isApproved && canApprove && (
                                                         <>
-                                                            <DropdownMenuItem onClick={() => handleApprove(member.id)} className="text-emerald-700">
+                                                            <DropdownMenuItem disabled={reviewing} onClick={() => handleApprove(member.id)} className="text-emerald-700">
                                                                 <CheckCircle className="w-4 h-4 mr-2" /> Approve
                                                             </DropdownMenuItem>
-                                                            <DropdownMenuItem onClick={() => handleReject(member.id)} className="text-red-600">
+                                                            <DropdownMenuItem disabled={reviewing} onClick={() => handleReject(member.id)} className="text-red-600">
                                                                 <XCircle className="w-4 h-4 mr-2" /> Reject
                                                             </DropdownMenuItem>
                                                         </>

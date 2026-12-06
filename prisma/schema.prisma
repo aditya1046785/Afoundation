@@ -557,3 +557,22 @@ model EventRegistration {
   @@unique([eventId, email])
   @@unique([eventId, phone])
 }
+
+model PartnerApplication {
+  id String @id @default(uuid())
+  name String
+  src String
+  href String
+  email String
+  phone String?
+  message String?
+  mode String
+  status String @default("PENDING")
+  orderId String? @unique
+  paymentId String? @unique
+  paidAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+}

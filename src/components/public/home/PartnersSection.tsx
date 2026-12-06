@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { PartnerApplicationForm } from "./PartnerApplicationForm";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { homeGaramond, homeManrope } from "./homeFonts";
 import styles from "./PartnersSection.module.css";
 
@@ -69,9 +69,7 @@ export function PartnersSection({ partners }: { partners: Partner[] }) {
 
       <div className={styles.footer}>
         {!partners.length && <p className={styles.pending}>Join our growing community of supporters.</p>}
-        <Link href="/contact" className={styles.cta}>
-          Become a Partner <ArrowRight size={17} aria-hidden="true" />
-        </Link>
+        <PartnerApplicationForm />
         {partners.length > 0 && <button type="button" className={styles.pause} onClick={() => setPaused(!paused)} aria-label={paused ? "Play partner logo animation" : "Pause partner logo animation"}>
           {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
           {paused ? "Play animation" : "Pause animation"}
