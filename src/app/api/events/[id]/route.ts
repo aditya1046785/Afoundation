@@ -1,3 +1,4 @@
+import { revalidatePublicContent } from "@/lib/public-cache";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { auth } from "@/lib/auth";
@@ -70,6 +71,7 @@ export async function PUT(
         isPublished,
       },
     });
+    revalidatePublicContent();
     return NextResponse.json({ success: true, data: event });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
@@ -120,5 +122,6 @@ export async function DELETE(
     );
   }
   await prisma.event.delete({ where: { id } });
+  revalidatePublicContent();
   return NextResponse.json({ success: true, message: "Event deleted" });
 }

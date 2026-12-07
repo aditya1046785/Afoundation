@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 import { PARTNERS_SETTING_KEY, parsePartners } from "@/lib/partners";
 import { Metadata } from "next";
 import { getAllSiteSettings } from "@/lib/site-settings";
@@ -29,6 +29,8 @@ export default async function HomePage() {
         prisma.partnerApplication.findMany({ where: { status: "APPROVED" }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, src: true, href: true } }),
     ]);
 
+    const displaySettings = Object.fromEntries(Object.entries(settings).filter(([key]) => /^(team_section_|testimonials_|testimonial[1-3]_)/.test(key)));
+
     return (
         <>
             <HeroSection />
@@ -37,9 +39,9 @@ export default async function HomePage() {
             <QuickDonationSection />
             <OnboardingSection />
             <EventsComplianceSection />
-            {teamMembers.length > 0 && <TeamPreview settings={settings} members={teamMembers} />}
+            {teamMembers.length > 0 && <TeamPreview settings={displaySettings} members={teamMembers} />}
             <PartnersSection partners={[...parsePartners(settings[PARTNERS_SETTING_KEY]), ...approvedPartners]} />
-            <TestimonialsSection settings={settings} />
+            <TestimonialsSection settings={displaySettings} />
         </>
     );
 }

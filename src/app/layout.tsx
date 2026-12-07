@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { AuthProvider } from "@/components/providers/AuthProvider";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import { homeManrope, homeGaramond } from "@/components/public/home/homeFonts";
 import "./globals.css";
@@ -122,10 +121,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable} ${homeManrope.variable} ${homeGaramond.variable}`}>
       <body className="min-h-screen bg-background font-sans antialiased">
-        <AuthProvider>
           {children}
           <ToastProvider />
-        </AuthProvider>
       </body>
     </html>
   );

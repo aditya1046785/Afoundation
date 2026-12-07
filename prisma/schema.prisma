@@ -175,6 +175,7 @@ model Member {
   @@index([referredByMemberId])
   @@index([isApproved])
   @@index([membershipType])
+  @@index([createdAt])
 }
 
 model Donation {
@@ -212,6 +213,7 @@ model Donation {
   member         Member? @relation("MemberDonations", fields: [memberId], references: [id])
   referrerMember Member? @relation("ReferralDonations", fields: [referrerMemberId], references: [id])
 
+  @@index([status, currency, paidAt])
   @@index([eventId, status])
   @@index([donorEmail])
   @@index([memberId])
@@ -316,6 +318,8 @@ model Event {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  @@index([isPublished, date])
+  @@index([isPublished, endDate])
   @@index([slug])
   @@index([isPublished])
   @@index([date])
@@ -524,6 +528,7 @@ model ChatMessage {
   @@index([sessionId])
   @@index([createdAt])
   @@index([createdAt, id])
+  @@index([sessionId, createdAt, id])
 }
 
 model RegistrationAttempt {

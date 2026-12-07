@@ -1,3 +1,4 @@
+import { buildDashboardSeries, type DailyDonation, type DailyMembers } from "@/lib/dashboard-series";
 import { Metadata } from "next";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -56,18 +57,20 @@ export default async function AdminDashboardPage({
     }),
     prisma.certificate.count(),
     prisma.contactMessage.count({ where: { isRead: false } }),
-    prisma.donation.findMany({
-      where: {
-        status: "COMPLETED",
-        currency: "INR",
-        paidAt: { gte: start, lte: now },
-      },
-      select: { amount: true, paidAt: true, source: true },
-    }),
-    prisma.member.findMany({
-      where: { createdAt: { gte: start, lte: now } },
-      select: { createdAt: true, isApproved: true },
-    }),
+    prisma.$queryRaw<DailyDonation[]>`
+      SELECT DATE_TRUNC('day', "paidAt") AS day, source,
+             SUM(amount)::float AS amount, COUNT(*)::int AS count
+      FROM "Donation"
+      WHERE status = 'COMPLETED' AND currency = 'INR'
+        AND "paidAt" >= ${start} AND "paidAt" <= ${now}
+      GROUP BY 1, 2
+    `,
+    prisma.$queryRaw<DailyMembers[]>`
+      SELECT DATE_TRUNC('day', "createdAt") AS day, "isApproved", COUNT(*)::int AS count
+      FROM "Member"
+      WHERE "createdAt" >= ${start} AND "createdAt" <= ${now}
+      GROUP BY 1, 2
+    `,
     prisma.donation.aggregate({
       where: {
         status: "COMPLETED",
@@ -133,49 +136,7 @@ export default async function AdminDashboardPage({
       ? prisma.partnerApplication.count({ where: { status: "PENDING" } })
       : Promise.resolve(null),
   ]);
-  const step = days === 30 ? 1 : days === 90 ? 7 : 30;
-  const series = Array.from({ length: Math.ceil(days / step) }, (_, i) => {
-    const from = new Date(start.getTime() + i * step * 86400000);
-    const until = new Date(
-      Math.min(end.getTime(), from.getTime() + step * 86400000),
-    );
-    const fmt = (date: Date) =>
-      date.toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "short",
-        timeZone: "UTC",
-      });
-    return {
-      label:
-        step === 1
-          ? fmt(from)
-          : `${fmt(from)} – ${fmt(new Date(until.getTime() - 1))}`,
-      donations: 0,
-      approved: 0,
-      pending: 0,
-    };
-  });
-  for (const donation of donations) {
-    if (donation.paidAt)
-      series[
-        Math.floor(
-          (donation.paidAt.getTime() - start.getTime()) / (step * 86400000),
-        )
-      ].donations += donation.amount;
-  }
-  for (const member of members) {
-    series[
-      Math.floor(
-        (member.createdAt.getTime() - start.getTime()) / (step * 86400000),
-      )
-    ][member.isApproved ? "approved" : "pending"]++;
-  }
-  const sources = ["ONLINE", "OFFLINE", "MANUAL"].map((source) => ({
-    label: source[0] + source.slice(1).toLowerCase(),
-    value: donations
-      .filter((d) => d.source === source)
-      .reduce((sum, d) => sum + d.amount, 0),
-  }));
+  const chart = buildDashboardSeries(days, start, donations, members);
   return (
     <AdminOverview
       key={days}
@@ -189,13 +150,9 @@ export default async function AdminDashboardPage({
         certificates,
         unread,
         partners,
-        periodDonations: donations.reduce((sum, d) => sum + d.amount, 0),
-        donationCount: donations.length,
+        ...chart,
         previousDonations: previousDonations._sum.amount ?? 0,
-        newMembers: members.length,
         previousMembers,
-        series,
-        sources,
         campaigns,
         events: events.map((e) => ({
           ...e,

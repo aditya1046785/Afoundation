@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 import { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import { Download, FileText, ArrowRight } from "lucide-react";
@@ -18,7 +18,7 @@ export default async function DownloadsPage() {
     const documents: DownloadDoc[] = await prisma.downloadDocument.findMany({
         where: { isVisible: true },
         orderBy: [{ category: "asc" }, { displayOrder: "asc" }],
-    }) as any;
+    });
 
     const categories = [...new Set(documents.map((d: DownloadDoc) => d.category))];
 

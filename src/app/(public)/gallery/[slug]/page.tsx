@@ -1,4 +1,5 @@
-export const dynamic = "force-dynamic";
+import { cache } from "react";
+export const revalidate = 60;
 import { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
@@ -8,19 +9,24 @@ import { ArrowLeft } from "lucide-react";
 
 interface Props { params: Promise<{ slug: string }> }
 
+// Generate unknown albums on first request and cache subsequent visits.
+export function generateStaticParams() { return []; }
+
+const getAlbum = cache((slug: string) => prisma.galleryAlbum.findUnique({
+    where: { slug, isVisible: true },
+    include: { photos: { orderBy: { displayOrder: "asc" } } },
+}));
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
-    const album = await prisma.galleryAlbum.findUnique({ where: { slug } });
+    const album = await getAlbum(slug);
     if (!album) return { title: "Album Not Found" };
     return { title: `${album.title} — Gallery`, description: album.description || "" };
 }
 
 export default async function AlbumPage({ params }: Props) {
     const { slug } = await params;
-    const album = await prisma.galleryAlbum.findUnique({
-        where: { slug, isVisible: true },
-        include: { photos: { orderBy: { displayOrder: "asc" } } },
-    });
+    const album = await getAlbum(slug);
     if (!album) notFound();
 
     return (

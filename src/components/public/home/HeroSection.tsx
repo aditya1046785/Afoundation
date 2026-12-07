@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { EB_Garamond, Manrope } from "next/font/google";
+
 import {
   ArrowRight,
   BadgeCheck,
@@ -14,17 +14,6 @@ import {
   Soup,
 } from "lucide-react";
 import styles from "./HeroSection.module.css";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-hero-body",
-});
-const garamond = EB_Garamond({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-hero-heading",
-});
 
 function HeroAccreditations() {
   return (
@@ -139,7 +128,7 @@ function HeroMissionCard() {
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHGYZtTzlGXpQIhI5HlXA61OSk7DLL_aUwzHvfQzm2k9-iQj51xkmQKoT7g1SKnsS2IP1nF0BVjpA2mrhIOh1TftBqCLjIEgs1XkUmzF9L9xUF-GEl1HOI40-aJ_xxe8TQnYmsz0oWmhaBjD7FY78Bh4aRq7cB84LxWWZos8XqMuwNL2qG5BWQmH2-hRNIctLOUQFcW3n0kglOHwTBgVN06jMYFOu3xMqmnT0hoHV3"
               fill
-              unoptimized
+              preload
               sizes="(min-width: 1024px) 448px, 100vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
@@ -204,7 +193,7 @@ function HeroMissionCard() {
 
 export function HeroSection() {
   return (
-    <div className={`${styles.hero} ${manrope.variable} ${garamond.variable}`}>
+    <div className={`${styles.hero}`}>
       <section className="relative w-full pb-14 pt-28 lg:pb-20 overflow-hidden bg-gradient-to-b from-[#f6f3ee] via-[#fcf9f4] to-[#f6f3ee] border-b border-[#c0c8c3]/30">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute inset-0 bg-[#fcf9f4]/90 z-10"></div>
@@ -213,7 +202,6 @@ export function HeroSection() {
             className="w-full h-full object-cover opacity-15 filter blur-[1px] scale-105"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlqL1IgNu2ldHcBUm_SGRqjj5Ejs0fpuDXnYDcq9NvRIKSx27CLRVPpFJ_avprE0hlkUCXoWEI0oONz8OdbIwBSLOtQL3B8HcyAnqars51xxfBErSHSGLQ3F1RuCyqopqey2PZYxArf5GrPh27l6OAJen1BIqFNKFEzOc8W27cCJK1HvRR7z09HmVIl3Ep91Z2Rx8CL6hQI39mAfW8Cm-ASfKLeD0ufwOK5rrIpqn5"
             fill
-            unoptimized
             sizes="100vw"
           />
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ffdea6]/30 rounded-[12px] filter blur-3xl pointer-events-none"></div>

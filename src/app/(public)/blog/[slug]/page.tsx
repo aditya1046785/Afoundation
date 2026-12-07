@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { after } from "next/server";
 export const dynamic = "force-dynamic";
 import { Metadata } from "next";
 import prisma from "@/lib/prisma";
@@ -9,23 +11,31 @@ import Link from "next/link";
 
 interface Props { params: Promise<{ slug: string }> }
 
+const getPost = cache((slug: string) => prisma.blogPost.findUnique({
+    where: { slug, status: "PUBLISHED" },
+    include: { author: { select: { name: true, image: true } } },
+}));
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
-    const post = await prisma.blogPost.findUnique({ where: { slug } });
+    const post = await getPost(slug);
     if (!post) return { title: "Post Not Found" };
     return { title: post.title, description: post.excerpt || "" };
 }
 
 export default async function BlogPostPage({ params }: Props) {
     const { slug } = await params;
-    const post = await prisma.blogPost.findUnique({
-        where: { slug, status: "PUBLISHED" },
-        include: { author: { select: { name: true, image: true } } },
-    });
+    const post = await getPost(slug);
     if (!post) notFound();
 
     // Increment views
-    await prisma.blogPost.update({ where: { id: post.id }, data: { views: { increment: 1 } } });
+    after(async () => {
+        try {
+            await prisma.blogPost.update({ where: { id: post.id }, data: { views: { increment: 1 } } });
+        } catch (error) {
+            console.error("Failed to record blog view:", error);
+        }
+    });
 
     return (
         <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden">

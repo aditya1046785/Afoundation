@@ -50,13 +50,14 @@ export default async function MemberDashboardPage() {
         );
     }
 
-    const totalDonated = await prisma.donation.aggregate({
-        where: { memberId: member.id, status: "COMPLETED" },
-        _sum: { amount: true },
-    });
-
-    const certCount = await prisma.certificate.count({ where: { memberId: member.id } });
-    const activeIdCard = await prisma.iDCard.findFirst({ where: { memberId: member.id, isActive: true } });
+    const [totalDonated, certCount, activeIdCard] = await Promise.all([
+        prisma.donation.aggregate({
+            where: { memberId: member.id, status: "COMPLETED" },
+            _sum: { amount: true },
+        }),
+        prisma.certificate.count({ where: { memberId: member.id } }),
+        prisma.iDCard.findFirst({ where: { memberId: member.id, isActive: true } }),
+    ]);
     const donateLink = `${APP_URL}/donate?ref=${encodeURIComponent(member.memberId)}`;
     const registerLink = `${APP_URL}/register?ref=${encodeURIComponent(member.memberId)}`;
     const referralCount = member.referredMembers.length;

@@ -1,3 +1,4 @@
+import { AuthProvider } from "@/components/providers/AuthProvider";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { MemberSidebar } from "@/components/dashboard/MemberSidebar";
@@ -20,6 +21,7 @@ export default async function MemberDashboardLayout({ children }: { children: Re
     if (!member?.isApproved) redirect("/pending-approval");
 
     return (
+        <AuthProvider session={session}>
         <div className="flex h-screen bg-[#fcf9f4] font-normal overflow-hidden">
             <MemberSidebar />
             <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
@@ -27,5 +29,6 @@ export default async function MemberDashboardLayout({ children }: { children: Re
                 <main className="flex-1 overflow-y-auto p-6">{children}</main>
             </div>
         </div>
+        </AuthProvider>
     );
 }

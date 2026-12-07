@@ -1,3 +1,4 @@
+import { AuthProvider } from "@/components/providers/AuthProvider";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { AdminSidebar } from "@/components/dashboard/AdminSidebar";
@@ -12,6 +13,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     }
 
     return (
+        <AuthProvider session={session}>
         <div className="flex h-screen bg-[#fcf9f4] font-normal overflow-hidden">
             <AdminSidebar role={session.user.role} />
             <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
@@ -19,5 +21,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                 <main className="flex-1 overflow-y-auto p-4 sm:p-6"><AdminWorkspace role={session.user.role}>{children}</AdminWorkspace></main>
             </div>
         </div>
+        </AuthProvider>
     );
 }

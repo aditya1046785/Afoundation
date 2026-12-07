@@ -47,7 +47,7 @@ export function CrowdfundingCard({ cause, index, daysLeft }: {
       transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : index * 0.12, ease }}>
       <article className={styles.card} aria-labelledby={`${cause.slug}-title`}>
         <div className={styles.imageWrap}>
-          <Image src={cause.image.src} alt={cause.image.alt} fill unoptimized
+          <Image src={cause.image.src} alt={cause.image.alt} fill
             sizes="(max-width: 899px) calc(100vw - 48px), (max-width: 1280px) 33vw, 392px" className={styles.image} />
           <span className={styles.badge}>{cause.slug.split("-").join(" ")}</span>
           <span className={`${styles.deadline} ${daysLeft <= 10 ? styles.urgent : ""}`}>{daysLeft} days left</span>

@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 import { Metadata } from "next";
 import { getAllSiteSettings } from "@/lib/site-settings";
 import { ContactForm } from "@/components/public/ContactForm";

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     description: "Review the terms that govern use of this website and its services.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function TermsAndConditionsPage() {
     const settings = await getAllSiteSettings();

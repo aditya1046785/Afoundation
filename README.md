@@ -207,3 +207,66 @@ Public logo uploads use the existing server-side `CLOUDINARY_CLOUD_NAME`, `CLOUD
 Payments use `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`. Enable automatic capture in Razorpay. On the existing `/api/autopay/webhook` webhook, subscribe to **payment.captured** and retain the configured `RAZORPAY_WEBHOOK_SECRET`. This recovers listings if checkout closes or browser verification fails. The server checks the stored order, captured status, INR currency and 110000-paise amount before listing; replayed notifications do not duplicate or restore hidden listings.
 
 Before enabling live payments, test a successful payment, checkout cancellation, delayed capture/webhook delivery, a partnership request followed by approval/rejection, and manual company creation using Razorpay test credentials. Automated validation: `node --import tsx --test tests/partners.test.ts tests/events.test.ts`.
+
+
+## Performance changes (7 December 2026)
+
+The audit found public routes explicitly disabling full-route caching, repeated
+settings queries, entire CMS settings maps serialized into client components,
+homepage images bypassing optimization, and dashboard charts fetching individual
+records rather than daily aggregates. The live homepage returned
+`Cache-Control: private, no-cache, no-store` and `x-vercel-cache: MISS`.
+One pre-change request received 267,082 bytes of HTML with 0.564 seconds TTFB and
+2.464 seconds total transfer time. This is a single network sample, not a browser
+Core Web Vitals benchmark or a before/after comparison.
+
+Public content now uses 60-second ISR, with explicit invalidation after settings,
+team, events, downloads, and gallery changes. Existing partner changes already
+invalidate the homepage. Settings have a shared tagged cache and per-render
+memoization. Cache refresh is demand driven: after the fallback interval a request
+can receive stale content while regeneration runs. Admin/member routes, payment
+validation, and request-specific donation pages remain dynamic. Blog articles
+remain dynamic to preserve view counting, but that write now runs after the
+response and metadata shares the page's read.
+
+Anonymous pages no longer mount the authentication session provider. Dashboard
+providers reuse their server-loaded session. Homepage images now use responsive
+Next.js optimization; the main hero image is preloaded. Dashboard charts request
+daily SQL aggregates instead of every record, and independent member statistics
+queries run concurrently. The database client/pool is reused per process and
+connection establishment has a 10-second timeout.
+
+`vercel.json` selects Singapore (`sin1`) because the configured database pooler
+identifies `ap-southeast-1`. The sampled live Vercel response identified `iad1`.
+Confirm the production DATABASE_URL points to this same database region before
+release; if production uses a different database, set the function region beside
+that database. See [Vercel region configuration](https://vercel.com/docs/functions/configuring-functions/region)
+and [Next.js cache invalidation](https://nextjs.org/docs/app/api-reference/functions/revalidatePath).
+
+Deployment notes:
+
+- Deploy the code to activate caching and the function region change.
+- The additive index migration is
+  `prisma/migrations/20261207090000_performance_indexes/migration.sql`.
+  It has **not** been applied to the connected database. Review the existing
+  migration-history note above before running migrations; do not blindly run all
+  historical migrations. Normal index creation can block writes on large tables;
+  use an appropriate maintenance window or an individually reviewed concurrent
+  index rollout. The application changes work without these indexes.
+- Public prerendering requires database access during `next build`.
+- Recheck the homepage for CDN cache hits after deployment, image responses on
+  mobile/desktop, and CMS edits becoming visible. Compare production p50/p95
+  response times and browser LCP/INP on the same device and connection.
+- Receipt/welcome email delivery remains awaited where the API reports whether
+  delivery succeeded. Changing that contract requires a durable background job
+  and delivery status handling, rather than discarding email work.
+
+Validation: production build, TypeScript, changed-file ESLint, existing tests,
+and dashboard aggregate regression tests pass. The new SQL was also executed
+read-only against the configured database for 30/90/365-day windows. No production
+speedup percentage is claimed until the new deployment is measured.
+
+Local production HTTP smoke checks also passed: two homepage responses reported
+`x-nextjs-cache: HIT` with `s-maxage=60`; the warm request completed in 11 ms locally.
+The optimized hero image returned HTTP 200 as a 33,634-byte WebP. Local timing is
+not comparable to the live network sample and does not establish production gains.

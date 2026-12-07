@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     description: "Understand how donation-related information is collected, used, and protected.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function DonationPrivacyPolicyPage() {
     const settings = await getAllSiteSettings();

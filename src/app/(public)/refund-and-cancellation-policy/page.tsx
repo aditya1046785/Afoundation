@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     description: "Learn about donation cancellation timelines, eligibility, and refund workflows.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function RefundAndCancellationPolicyPage() {
     const settings = await getAllSiteSettings();

@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 import { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import Image from "next/image";
@@ -15,7 +15,6 @@ interface TeamMemberType {
     photo: string; category: string; displayOrder: number;
     instagramUrl: string | null; facebookUrl: string | null;
     twitterUrl: string | null; linkedinUrl: string | null; youtubeUrl: string | null;
-    [key: string]: string | number | null | boolean;
 }
 
 function getSafeImageSrc(src: string | null): string | null {
@@ -43,7 +42,7 @@ export default async function TeamPage() {
     const members: TeamMemberType[] = await prisma.teamMember.findMany({
         where: { isVisible: true },
         orderBy: [{ displayOrder: "asc" }],
-    }) as any;
+    });
 
     // Group by category but maintain order of appearance
     const categories = [...new Set(members.map((m: TeamMemberType) => m.category))];

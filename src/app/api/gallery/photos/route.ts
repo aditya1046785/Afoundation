@@ -1,3 +1,4 @@
+import { revalidatePublicContent } from "@/lib/public-cache";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -12,6 +13,7 @@ export async function POST(request: NextRequest) {
     if (!albumId || !imageUrl) return NextResponse.json({ success: false, error: "albumId and imageUrl required" }, { status: 400 });
 
     const photo = await prisma.galleryPhoto.create({ data: { albumId, imageUrl, caption, displayOrder: displayOrder || 0 } });
+    revalidatePublicContent();
     return NextResponse.json({ success: true, data: photo }, { status: 201 });
 }
 

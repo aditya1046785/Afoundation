@@ -1,3 +1,4 @@
+import { revalidatePublicContent } from "@/lib/public-cache";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -27,5 +28,6 @@ export async function POST(request: NextRequest) {
     const validation = downloadDocumentSchema.safeParse(body);
     if (!validation.success) return NextResponse.json({ success: false, error: validation.error.issues[0]?.message }, { status: 400 });
     const doc = await prisma.downloadDocument.create({ data: validation.data });
+    revalidatePublicContent();
     return NextResponse.json({ success: true, data: doc }, { status: 201 });
 }
