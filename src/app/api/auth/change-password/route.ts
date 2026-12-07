@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ success: false, error: "New password must be at least 8 characters" }, { status: 400 });
     }
 
-    const user = await prisma.user.findUnique({ where: { id: session.user.id } });
+    const user = await prisma.user.findUnique({ where: { id: session.user.id }, select: { password: true } });
     if (!user) {
         return NextResponse.json({ success: false, error: "User not found" }, { status: 404 });
     }

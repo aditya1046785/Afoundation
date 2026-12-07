@@ -1,3 +1,4 @@
+import { getPagination } from "@/lib/api/pagination";
 import { revalidatePublicContent } from "@/lib/public-cache";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
@@ -7,11 +8,7 @@ import { eventSchema } from "@/lib/validations";
 // GET — List events
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
-  const pageSize = Math.min(
-    100,
-    Math.max(1, parseInt(searchParams.get("pageSize") || "12", 10) || 12),
-  );
+  const { page, pageSize, skip } = getPagination(searchParams, 12);
   const published = searchParams.get("published");
 
   const session = await auth();
@@ -31,7 +28,7 @@ export async function GET(request: NextRequest) {
   const [events, total] = await Promise.all([
     prisma.event.findMany({
       where,
-      skip: (page - 1) * pageSize,
+      skip,
       take: pageSize,
       orderBy: { date: searchParams.get("active") === "true" ? "asc" : "desc" },
     }),
@@ -84,7 +81,7 @@ export async function POST(request: NextRequest) {
     } = validation.data;
 
     // Check slug uniqueness
-    const existing = await prisma.event.findUnique({ where: { slug } });
+    const existing = await prisma.event.findUnique({ where: { slug }, select: { id: true } });
     if (existing)
       return NextResponse.json(
         { success: false, error: "Slug already exists" },

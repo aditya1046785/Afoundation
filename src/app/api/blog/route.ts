@@ -1,3 +1,4 @@
+import { getPagination } from "@/lib/api/pagination";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -5,8 +6,7 @@ import { blogPostSchema } from "@/lib/validations";
 
 export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
-    const page = parseInt(searchParams.get("page") || "1");
-    const pageSize = parseInt(searchParams.get("pageSize") || "10");
+    const { page, pageSize, skip } = getPagination(searchParams);
     const status = searchParams.get("status") || "";
     const category = searchParams.get("category") || "";
     const adminMode = searchParams.get("admin") === "true";
@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
         prisma.blogPost.findMany({
             where,
             select: { id: true, title: true, slug: true, excerpt: true, featuredImage: true, category: true, tags: true, status: true, publishedAt: true, views: true, createdAt: true, authorId: true },
-            skip: (page - 1) * pageSize,
+            skip,
             take: pageSize,
             orderBy: { publishedAt: "desc" },
         }),
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
     const validation = blogPostSchema.safeParse(body);
     if (!validation.success) return NextResponse.json({ success: false, error: validation.error.issues[0]?.message }, { status: 400 });
 
-    const existing = await prisma.blogPost.findUnique({ where: { slug: validation.data.slug } });
+    const existing = await prisma.blogPost.findUnique({ where: { slug: validation.data.slug }, select: { id: true } });
     if (existing) return NextResponse.json({ success: false, error: "Slug already exists" }, { status: 400 });
 
     const post = await prisma.blogPost.create({

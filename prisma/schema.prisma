@@ -214,6 +214,7 @@ model Donation {
   referrerMember Member? @relation("ReferralDonations", fields: [referrerMemberId], references: [id])
 
   @@index([status, currency, paidAt])
+  @@index([status, paidAt])
   @@index([eventId, status])
   @@index([donorEmail])
   @@index([memberId])

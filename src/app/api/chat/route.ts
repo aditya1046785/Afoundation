@@ -1,3 +1,4 @@
+import { getApprovedMember } from "@/lib/services/member-access";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { auth } from "@/lib/auth";
@@ -11,12 +12,9 @@ export async function GET(request: NextRequest) {
     }
 
     if (session.user.role === "MEMBER") {
-        const member = await prisma.member.findUnique({
-            where: { userId: session.user.id },
-            select: { isApproved: true },
-        });
+        const member = await getApprovedMember(session.user.id);
 
-        if (!member?.isApproved) {
+        if (!member) {
             return NextResponse.json({ success: false, error: "Member account is pending approval." }, { status: 403 });
         }
     }
@@ -74,12 +72,9 @@ export async function POST(request: NextRequest) {
     const currentUser = session.user;
 
     if (currentUser.role === "MEMBER") {
-        const member = await prisma.member.findUnique({
-            where: { userId: currentUser.id },
-            select: { isApproved: true },
-        });
+        const member = await getApprovedMember(currentUser.id);
 
-        if (!member?.isApproved) {
+        if (!member) {
             return NextResponse.json({ success: false, error: "Member account is pending approval." }, { status: 403 });
         }
     }
@@ -91,7 +86,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Verify session is still live
-    const chatSession = await prisma.chatSession.findUnique({ where: { id: sessionId } });
+    const chatSession = await prisma.chatSession.findUnique({ where: { id: sessionId }, select: { isLive: true } });
     if (!chatSession?.isLive) {
         return NextResponse.json({ success: false, error: "Chat session is not live." }, { status: 400 });
     }

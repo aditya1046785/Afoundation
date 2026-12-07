@@ -111,7 +111,7 @@ export async function DELETE(
     );
   }
   const { id } = await params;
-  if (await prisma.donation.count({ where: { eventId: id } })) {
+  if (await prisma.donation.findFirst({ where: { eventId: id }, select: { id: true } })) {
     return NextResponse.json(
       {
         success: false,

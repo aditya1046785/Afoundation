@@ -3,7 +3,6 @@ import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { generateCertificateSchema } from "@/lib/validations";
 import { generateFoundationCertificateNo } from "@/lib/utils";
-import { generateCertificateQRCode } from "@/lib/qr-generator";
 
 export async function POST(request: NextRequest) {
     const session = await auth();
@@ -29,7 +28,7 @@ export async function POST(request: NextRequest) {
         if (!resolvedName && memberId) {
             const member = await prisma.member.findUnique({
                 where: { id: memberId },
-                include: { user: { select: { name: true } } },
+                select: { user: { select: { name: true } } },
             });
 
             if (!member) {
@@ -44,9 +43,6 @@ export async function POST(request: NextRequest) {
 
         const certCount = await prisma.certificate.count();
         const certificateNo = generateFoundationCertificateNo(certCount);
-
-        // Generate verification payload but do not persist as member-issued certificate.
-        await generateCertificateQRCode(certificateNo);
 
         return NextResponse.json({
             success: true,

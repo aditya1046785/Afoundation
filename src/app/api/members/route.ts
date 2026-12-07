@@ -1,3 +1,4 @@
+import { getPagination } from "@/lib/api/pagination";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -32,8 +33,7 @@ export async function GET(request: NextRequest) {
     }
 
     const { searchParams } = new URL(request.url);
-    const page = parseInt(searchParams.get("page") || "1");
-    const pageSize = parseInt(searchParams.get("pageSize") || "10");
+    const { page, pageSize, skip } = getPagination(searchParams);
     const search = searchParams.get("search") || "";
     const membershipType = searchParams.get("membershipType") || "";
     const isApproved = searchParams.get("isApproved");
@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
             include: {
                 user: { select: { id: true, name: true, email: true, phone: true, position: true, role: true, isActive: true } },
             },
-            skip: (page - 1) * pageSize,
+            skip,
             take: pageSize,
             orderBy: { createdAt: "desc" },
         }),
@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
         const isApproved = body.isApproved === true;
 
         // Check if email exists
-        const existingUser = await prisma.user.findUnique({ where: { email } });
+        const existingUser = await prisma.user.findUnique({ where: { email }, select: { id: true } });
         if (existingUser) return NextResponse.json({ success: false, error: "Email already registered." }, { status: 400 });
 
         const hashedPassword = await bcrypt.hash(password || "Admin@123", 10);

@@ -38,6 +38,13 @@ export const authConfig: NextAuthConfig = {
 
                 if (!user || !user.isActive) return null;
 
+                const passwordMatch = await bcrypt.compare(
+                    credentials.password as string,
+                    user.password
+                );
+
+                if (!passwordMatch) return null;
+
                 let isApproved = true;
                 if (user.role === "MEMBER") {
                     const member = await prisma.member.findUnique({
@@ -47,13 +54,6 @@ export const authConfig: NextAuthConfig = {
 
                     isApproved = member?.isApproved ?? false;
                 }
-
-                const passwordMatch = await bcrypt.compare(
-                    credentials.password as string,
-                    user.password
-                );
-
-                if (!passwordMatch) return null;
 
                 return {
                     id: user.id,
@@ -90,49 +90,22 @@ export const authConfig: NextAuthConfig = {
             // Only re-verify against DB if more than STATUS_REFRESH_MS has passed
             if (now - lastChecked > STATUS_REFRESH_MS) {
                 try {
-                    const member = await prisma.member.findUnique({
-                        where: { userId: token.id as string },
+                    const userRecord = await prisma.user.findUnique({
+                        where: { id: token.id as string },
                         select: {
-                            id: true,
-                            isApproved: true,
-                            user: {
-                                select: {
-                                    role: true,
-                                    isActive: true,
-                                },
-                            },
+                            role: true,
+                            isActive: true,
+                            member: { select: { isApproved: true } },
                         },
                     });
 
-                    // If member record not found in DB (e.g. member deleted), invalidate token
-                    if (!member) {
-                        if (!token.role || token.role === "MEMBER") {
-                            return null;
-                        }
-
-                        // For non-member roles (e.g. SUPER_ADMIN/ADMIN), check if user still exists
-                        const userRecord = await prisma.user.findUnique({
-                            where: { id: token.id as string },
-                            select: { id: true, role: true, isActive: true },
-                        });
-
-                        if (!userRecord || !userRecord.isActive) {
-                            return null;
-                        }
-
-                        token.role = userRecord.role;
-                        token.statusCheckedAt = now;
-                        return token;
-                    }
-
-                    // If user account is deactivated, invalidate token
-                    if (member.user && !member.user.isActive) {
+                    if (!userRecord || !userRecord.isActive) return null;
+                    if (!userRecord.member && (!token.role || token.role === "MEMBER")) {
                         return null;
                     }
 
-                    // Refresh token fields
-                    token.isApproved = member.isApproved;
-                    token.role = member.user?.role ?? (member as { role?: string }).role ?? token.role;
+                    if (userRecord.member) token.isApproved = userRecord.member.isApproved;
+                    token.role = userRecord.role;
                     token.statusCheckedAt = now;
                 } catch (error) {
                     // Fail-open for availability: log error and return old token without updating statusCheckedAt so next request retries

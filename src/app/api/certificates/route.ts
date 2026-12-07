@@ -1,3 +1,5 @@
+import { getApprovedMember } from "@/lib/services/member-access";
+import { getPagination } from "@/lib/api/pagination";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -13,17 +15,13 @@ export async function GET(request: NextRequest) {
     if (!session?.user) return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
 
     const { searchParams } = new URL(request.url);
-    const page = parseInt(searchParams.get("page") || "1");
-    const pageSize = parseInt(searchParams.get("pageSize") || "10");
+    const { page, pageSize, skip } = getPagination(searchParams);
     const memberId = searchParams.get("memberId") || "";
 
     const where: Record<string, unknown> = {};
     if (session.user.role === "MEMBER") {
-        const member = await prisma.member.findUnique({
-            where: { userId: session.user.id },
-            select: { id: true, isApproved: true },
-        });
-        if (!member || !member.isApproved) {
+        const member = await getApprovedMember(session.user.id);
+        if (!member) {
             return NextResponse.json({ success: false, error: "Forbidden: Account is not approved" }, { status: 403 });
         }
         where.memberId = member.id;
@@ -41,7 +39,7 @@ export async function GET(request: NextRequest) {
                     include: { user: { select: { name: true, email: true } } },
                 },
             },
-            skip: (page - 1) * pageSize,
+            skip,
             take: pageSize,
             orderBy: { createdAt: "desc" },
         }),

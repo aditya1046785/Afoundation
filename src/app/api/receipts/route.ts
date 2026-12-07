@@ -1,3 +1,4 @@
+import { getPagination } from "@/lib/api/pagination";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
@@ -42,8 +43,7 @@ export async function GET(request: NextRequest) {
     }
 
     const { searchParams } = new URL(request.url);
-    const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
-    const pageSize = Math.min(100, Math.max(1, parseInt(searchParams.get("pageSize") || "10", 10)));
+    const { page, pageSize, skip } = getPagination(searchParams);
     const search = (searchParams.get("search") || "").trim();
     const status = (searchParams.get("status") || "").trim();
     const source = (searchParams.get("source") || "").trim();
@@ -120,14 +120,12 @@ export async function GET(request: NextRequest) {
                 },
             },
             orderBy: { createdAt: "desc" },
-            skip: (page - 1) * pageSize,
+            skip,
             take: pageSize,
         }),
         prisma.donation.count({ where }),
     ]);
-    const receiptRows = rows as any[];
-
-    const receipts = receiptRows.map((row) => ({
+    const receipts = rows.map((row) => ({
         id: row.id,
         receiptNumber: row.receiptNumber,
         amount: row.amount,
@@ -275,7 +273,7 @@ export async function POST(request: NextRequest) {
                 status: "COMPLETED",
                 paidAt: now,
                 receiptIssuedAt: now,
-            } as any,
+            },
             include: {
                 referrerMember: {
                     select: {
@@ -289,7 +287,7 @@ export async function POST(request: NextRequest) {
                     },
                 },
             },
-        }) as any;
+        });
 
         return NextResponse.json({
             success: true,
