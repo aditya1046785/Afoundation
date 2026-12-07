@@ -1,6 +1,6 @@
 "use client";
 /* Event cover URLs are supplied by admins and previewed without image optimization. */
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/ui/site-image";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 interface Event {
@@ -120,7 +120,7 @@ export default function AdminEventsPage() {
                   <div className="relative h-44 bg-[#18243c]">
                     {event.image && (
                       <>
-                        <img
+                        <Image fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
                           src={event.image}
                           alt={event.title}
                           className="h-full w-full object-cover"

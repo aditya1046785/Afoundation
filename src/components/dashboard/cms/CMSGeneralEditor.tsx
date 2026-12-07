@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "@/components/ui/site-image";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
@@ -161,8 +162,7 @@ export function CMSGeneralEditor({ settings }: Props) {
                             <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-3">Preview</p>
                             <div className="flex items-center gap-4 flex-wrap">
                                 <div className="rounded-xl bg-white border border-slate-200 p-3 shadow-sm max-w-60">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src={adminSignature} alt="Admin Signature Preview" className="max-h-24 w-auto object-contain" />
+                                    <Image width={240} height={96} sizes="240px" src={adminSignature} alt="Admin Signature Preview" className="max-h-24 w-auto object-contain" />
                                 </div>
                                 <p className="text-sm text-slate-500">This signature image will be stored in website settings and used later in the ID card.</p>
                             </div>

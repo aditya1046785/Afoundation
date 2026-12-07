@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "@/components/ui/site-image";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
@@ -283,9 +284,8 @@ export default function GalleryUploadPage() {
                     <div className="bg-white/40 backdrop-blur-sm rounded-[2rem] border border-white p-6 shadow-inner h-full min-h-100 flex flex-col items-center justify-center text-center relative overflow-hidden group">
 
                         {previewUrl ? (
-                            <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={previewUrl} alt="Preview" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onError={(e) => { e.currentTarget.src = "https://via.placeholder.com/800x600?text=Invalid+Image+URL"; }} />
+                            <div className="relative w-full h-full min-h-80 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                                <Image fill sizes="(min-width: 1024px) 50vw, 100vw" src={previewUrl} alt="Preview" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onError={(e) => { e.currentTarget.srcset = ""; e.currentTarget.src = "/hero-bg.jpg"; }} />
                                 <div className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/80 to-transparent p-6 text-left opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
                                     <h3 className="text-white font-serif text-xl font-bold line-clamp-2">{caption || "No caption added"}</h3>
                                     <p className="text-white/60 text-xs font-bold uppercase tracking-widest mt-2 flex items-center gap-1">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, Clock, Search, Tag, ArrowRight } from "lucide-react";

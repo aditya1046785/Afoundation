@@ -1,7 +1,7 @@
 export const revalidate = 60;
 import { Metadata } from "next";
 import prisma from "@/lib/prisma";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { formatDate } from "@/lib/utils";
 import { Calendar, MapPin, Clock } from "lucide-react";
 

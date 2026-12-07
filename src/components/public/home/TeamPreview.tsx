@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -139,7 +139,7 @@ export function TeamPreview({ settings, members }: TeamPreviewProps) {
         <div className={styles.teamToolbar}>
           <p id="home-team-hint" className="text-xs font-medium text-[#414944]">
             A shared purpose. Extraordinary people.
-            <span className="mt-1 block text-[11px] text-[#66736b]">Swipe or use the arrows to meet everyone.</span>
+            <span className="mt-1 block text-[11px] text-[#5c665f]">Swipe or use the arrows to meet everyone.</span>
           </p>
           <div className="flex shrink-0 items-center gap-2">
             {!reducedMotion && members.length > 1 && (

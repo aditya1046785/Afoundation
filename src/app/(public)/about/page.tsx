@@ -1,7 +1,8 @@
 export const revalidate = 60;
 import { Metadata } from "next";
 import { getAllSiteSettings } from "@/lib/site-settings";
-import Image from "next/image";
+import storyFallback from "../../../../public/hero-bg.jpg";
+import Image from "@/components/ui/site-image";
 import { CheckCircle2, Heart, Target, Eye, Users, Award, Shield, Star } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -67,7 +68,8 @@ export default async function AboutPage() {
                             >
                                 <div className="absolute inset-0 hover:scale-105 transition-transform duration-1000">
                                     <Image
-                                        src={settings.about_story_image || "/hero-bg.jpg"}
+                                        src={settings.about_story_image || storyFallback}
+                                        placeholder={settings.about_story_image ? "empty" : "blur"}
                                         alt="Our Story"
                                         fill
                                         className="object-cover"

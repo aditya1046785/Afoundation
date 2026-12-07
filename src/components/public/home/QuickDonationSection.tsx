@@ -163,7 +163,7 @@ export function QuickDonationSection() {
                 <span className="font-[family-name:var(--font-home-heading)] text-[22px] leading-[30px] text-[#023727] font-bold block">
                   ₹501
                 </span>
-                <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#717974]">
+                <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#5c665f]">
                   Auspicious Offering
                 </span>
               </button>
@@ -189,7 +189,7 @@ export function QuickDonationSection() {
                 <span className="font-[family-name:var(--font-home-heading)] text-[22px] leading-[30px] text-[#023727] font-bold block">
                   ₹2,500
                 </span>
-                <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#717974]">
+                <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#5c665f]">
                   Bhandara Day Seva
                 </span>
               </button>
@@ -202,7 +202,7 @@ export function QuickDonationSection() {
                 <span className="font-[family-name:var(--font-home-heading)] text-[22px] leading-[30px] text-[#023727] font-bold block">
                   ₹5,100
                 </span>
-                <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#717974]">
+                <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#5c665f]">
                   Full Laptop Sponsor
                 </span>
               </button>
@@ -238,7 +238,7 @@ export function QuickDonationSection() {
                     Full Name (As per PAN card for 80G)
                   </label>
                   <input
-                    className="w-full px-4 py-2.5 bg-[#ffffff] rounded-[4px] text-sm leading-5 text-[#1c1c19] placeholder:text-[#717974] focus:outline-none focus:bg-[#f6f3ee] shadow-sm"
+                    className="w-full px-4 py-2.5 bg-[#ffffff] rounded-[4px] text-sm leading-5 text-[#1c1c19] placeholder:text-[#5c665f] focus:outline-none focus:bg-[#f6f3ee] shadow-sm"
                     placeholder="e.g. Rameshwar Sharma"
                     required
                     type="text"
@@ -254,7 +254,7 @@ export function QuickDonationSection() {
                     WhatsApp Number (For Instant Receipt)
                   </label>
                   <input
-                    className="w-full px-4 py-2.5 bg-[#ffffff] rounded-[4px] text-sm leading-5 text-[#1c1c19] placeholder:text-[#717974] focus:outline-none focus:bg-[#f6f3ee] shadow-sm"
+                    className="w-full px-4 py-2.5 bg-[#ffffff] rounded-[4px] text-sm leading-5 text-[#1c1c19] placeholder:text-[#5c665f] focus:outline-none focus:bg-[#f6f3ee] shadow-sm"
                     placeholder="+91 98XXX XXXXX"
                     required
                     type="tel"
@@ -272,7 +272,7 @@ export function QuickDonationSection() {
                     Email Address
                   </label>
                   <input
-                    className="w-full px-4 py-2.5 bg-[#ffffff] rounded-[4px] text-sm leading-5 text-[#1c1c19] placeholder:text-[#717974] focus:outline-none focus:bg-[#f6f3ee] shadow-sm"
+                    className="w-full px-4 py-2.5 bg-[#ffffff] rounded-[4px] text-sm leading-5 text-[#1c1c19] placeholder:text-[#5c665f] focus:outline-none focus:bg-[#f6f3ee] shadow-sm"
                     placeholder="rameshwar@domain.com"
                     required
                     type="email"
@@ -288,7 +288,7 @@ export function QuickDonationSection() {
                     PAN Number (Optional, for 80G filing)
                   </label>
                   <input
-                    className="w-full px-4 py-2.5 bg-[#ffffff] rounded-[4px] text-sm leading-5 text-[#1c1c19] placeholder:text-[#717974] focus:outline-none focus:bg-[#f6f3ee] uppercase shadow-sm"
+                    className="w-full px-4 py-2.5 bg-[#ffffff] rounded-[4px] text-sm leading-5 text-[#1c1c19] placeholder:text-[#5c665f] focus:outline-none focus:bg-[#f6f3ee] uppercase shadow-sm"
                     placeholder="ABCDE1234F"
                     type="text"
                     id="quick-donorPAN"
@@ -314,7 +314,7 @@ export function QuickDonationSection() {
                   required
                   step="1"
                 />
-                <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#717974]">
+                <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#5c665f]">
                   Minimum ₹100
                 </span>
               </div>
@@ -338,7 +338,7 @@ export function QuickDonationSection() {
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-4 text-[#717974] text-[11px] leading-[14px] tracking-[0.06em] font-bold pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-4 text-[#5c665f] text-[11px] leading-[14px] tracking-[0.06em] font-bold pt-2">
                 <span className="flex items-center gap-1">
                   <QrCode
                     aria-hidden="true"

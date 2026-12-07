@@ -17,8 +17,8 @@ async function submitApplication(form: FormData) {
   return result;
 }
 
-export function PartnerApplicationForm() {
-  const [open, setOpen] = useState(false);
+export function PartnerApplicationForm({ initiallyOpen = false }: { initiallyOpen?: boolean }) {
+  const [open, setOpen] = useState(initiallyOpen);
   const [mode, setMode] = useState("PAID");
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");

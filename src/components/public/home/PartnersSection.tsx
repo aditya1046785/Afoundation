@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { PartnerApplicationForm } from "./PartnerApplicationForm";
-import { motion, useReducedMotion } from "framer-motion";
+import Image from "@/components/ui/site-image";
+import { PartnerApplicationButton } from "./PartnerApplicationButton";
 import { Pause, Play } from "lucide-react";
 import { homeGaramond, homeManrope } from "./homeFonts";
 import styles from "./PartnersSection.module.css";
@@ -12,38 +11,31 @@ import type { Partner } from "@/lib/partners";
 
 export function PartnersSection({ partners }: { partners: Partner[] }) {
   const [paused, setPaused] = useState(false);
-  const reducedMotion = useReducedMotion();
   const logos = partners;
   // Keep short lists long enough to fill the marquee without an empty stretch.
   const marqueeLogos = Array.from(
     { length: logos.length ? Math.ceil(8 / logos.length) * logos.length : 0 },
     (_, index) => logos[index % logos.length],
   );
-  const entrance = (delay: number) => ({
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
-    transition: { duration: reducedMotion ? 0 : 0.7, delay: reducedMotion ? 0 : delay },
-  });
+
 
   return (
     <section
       aria-labelledby="home-partners-heading"
       className={`${styles.section} ${homeManrope.variable} ${homeGaramond.variable}`}
     >
-      <motion.div className={styles.heading} {...entrance(0)}>
+      <div className={styles.heading}>
         <p className={styles.eyebrow}>Our Supporters</p>
         <h2 id="home-partners-heading">Partners Who <span>Believe</span> in Our Mission</h2>
         <p className={styles.subtitle}>Organisations walking with us to empower lives</p>
-      </motion.div>
+      </div>
 
       <div className={styles.marquees} data-paused={paused} onFocusCapture={() => setPaused(true)}>
         {[false, true].map((reverse, row) => (
-          <motion.div
+          <div
             key={row}
             className={`${styles.row} ${reverse ? styles.reverse : ""}`}
             aria-hidden={reverse || undefined}
-            {...entrance(0.2 + row * 0.2)}
           >
             <div className={styles.track}>
               {[0, 1].map((copy) => (
@@ -56,7 +48,7 @@ export function PartnersSection({ partners }: { partners: Partner[] }) {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         ))}
         <div className={styles.staticGrid}>
           {logos.map((logo, index) => (
@@ -69,7 +61,7 @@ export function PartnersSection({ partners }: { partners: Partner[] }) {
 
       <div className={styles.footer}>
         {!partners.length && <p className={styles.pending}>Join our growing community of supporters.</p>}
-        <PartnerApplicationForm />
+        <PartnerApplicationButton />
         {partners.length > 0 && <button type="button" className={styles.pause} onClick={() => setPaused(!paused)} aria-label={paused ? "Play partner logo animation" : "Pause partner logo animation"}>
           {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
           {paused ? "Play animation" : "Pause animation"}

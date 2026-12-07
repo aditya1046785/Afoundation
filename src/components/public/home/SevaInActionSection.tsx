@@ -2,7 +2,7 @@
 import { useState, type KeyboardEvent } from "react";
 import { homeManrope, homeGaramond } from "./homeFonts";
 import styles from "./HomeDesign.module.css";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 
 export function SevaInActionSection() {
   const [activeTab, setActiveTab] = useState("kitchen");
@@ -114,7 +114,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Sangam Ghat Station 3</span>
                 <span>Daily Continuous</span>
               </div>
@@ -136,7 +136,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Daraganj Annakshetra</span>
                 <span>Daily Continuous</span>
               </div>
@@ -158,7 +158,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Arail Ghat Boat Dispatch</span>
                 <span>Weekly Outreach</span>
               </div>
@@ -189,7 +189,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Kashi Kendra 02</span>
                 <span>Level 2 Coding Class</span>
               </div>
@@ -211,7 +211,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Mirzapur Hub</span>
                 <span>IoT &amp; Robotics</span>
               </div>
@@ -232,7 +232,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Prayagraj Headquarters</span>
                 <span>Annual Convocation</span>
               </div>
@@ -264,7 +264,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Emergency Trauma ICU</span>
                 <span>Rescue #891</span>
               </div>
@@ -286,7 +286,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Surabhi Sanctuary Grazing Field</span>
                 <span>Daily Pastoral Care</span>
               </div>
@@ -308,7 +308,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Panchagavya Cottage Unit</span>
                 <span>Self-Sustaining Seva</span>
               </div>
@@ -340,7 +340,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Gramin Devalaya Restoration</span>
                 <span>Monthly Anushthan</span>
               </div>
@@ -362,7 +362,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Vedic Sanskar Sabhas</span>
                 <span>Weekend Batches</span>
               </div>
@@ -384,7 +384,7 @@ export function SevaInActionSection() {
                 height={600}
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
-              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#717974]">
+              <div className="flex flex-wrap gap-2 items-center justify-between text-[12px] text-[#5c665f]">
                 <span>Triveni Ghat, Prayagraj</span>
                 <span>Daily Sandhya Seva</span>
               </div>

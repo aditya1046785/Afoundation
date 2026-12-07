@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { getInitials } from "@/lib/utils";
 
 interface TestimonialsProps {
@@ -73,6 +73,7 @@ export function TestimonialsSection({ settings }: TestimonialsProps) {
                                                 src={active.image}
                                                 alt={active.name}
                                                 fill
+                                                sizes="70px"
                                                 className="object-cover"
                                             />
                                         ) : (

@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { TEAM_CATEGORIES } from "@/lib/constants";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import type { z } from "zod";
 
 // Types are defined below

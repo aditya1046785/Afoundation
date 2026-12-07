@@ -1,5 +1,8 @@
 "use client";
 
+import { Great_Vibes } from "next/font/google";
+const certificateScript = Great_Vibes({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-certificate-script" });
+
 import { useEffect, useMemo, useState } from "react";
 import { jsPDF } from "jspdf";
 import { CERTIFICATE_CONFIG, getOverlayStyle } from "@/config/certificateConfig";
@@ -260,7 +263,7 @@ export default function CertificateGenerator() {
           <CardContent>
             <div className="overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-3">
               <div
-                className="relative mx-auto w-full bg-white"
+                className={`relative mx-auto w-full bg-white ${certificateScript.variable}`}
                 style={{
                   maxWidth: `${CERTIFICATE_CONFIG.preview.maxWidthPx}px`,
                   aspectRatio: `${CERTIFICATE_CONFIG.page.aspectRatio}`,

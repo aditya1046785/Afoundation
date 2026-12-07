@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import { optimizedImageHosts } from "./src/lib/image-delivery";
 
 const nextConfig: NextConfig = {
+  // Trade separate CSS caching for a faster first render on slow connections.
+  // Next 16's experimental option is covered by the production browser checks.
+  experimental: { inlineCss: true },
   async headers() {
     return ["/admin/:path*", "/member/:path*", "/login", "/register", "/pending-approval"].map((source) => ({
       source,
@@ -8,17 +12,15 @@ const nextConfig: NextConfig = {
     }));
   },
   images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [50, 75],
     remotePatterns: [
       {
-        // Allow any HTTPS image source (needed for gallery, member photos, etc.)
         protocol: "https",
-        hostname: "**",
+        hostname: "res.cloudinary.com",
+        pathname: `/${process.env.CLOUDINARY_CLOUD_NAME || process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "*"}/image/upload/**`,
       },
-      {
-        // Allow any HTTP image source (for local/dev environments)
-        protocol: "http",
-        hostname: "**",
-      },
+      ...optimizedImageHosts.map((hostname) => ({ protocol: "https" as const, hostname })),
     ],
   },
 };

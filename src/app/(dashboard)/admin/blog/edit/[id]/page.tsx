@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "@/components/ui/site-image";
 import { useState, useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -327,8 +328,7 @@ export default function EditBlogPage() {
               <div className="p-4 space-y-3">
                 {featuredImage ? (
                   <div className="relative rounded-lg overflow-hidden border border-brand-neutral-200">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={featuredImage} alt="Featured" className="w-full h-40 object-cover" />
+                    <Image width={800} height={400} sizes="(min-width: 1024px) 400px, 100vw" src={featuredImage} alt="Featured" className="w-full h-40 object-cover" />
                     <button type="button" onClick={() => setValue("featuredImage", "")}
                       className="absolute top-2 right-2 bg-white rounded-full w-6 h-6 flex items-center justify-center text-brand-neutral-500 hover:text-red-500 shadow border border-brand-neutral-200 text-xs">✕</button>
                   </div>

@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
+import logo from "../../../public/logo.png";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, Heart } from "lucide-react";
+import { Menu, X, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { homeManrope } from "@/components/public/home/homeFonts";
 import { cn } from "@/lib/utils";
@@ -22,8 +22,9 @@ interface NavbarProps {
 
 export function Navbar({ settings }: NavbarProps) {
     const [isScrolled, setIsScrolled] = useState(false);
-    const [mobileOpen, setMobileOpen] = useState(false);
+    const [mobileMenuPath, setMobileMenuPath] = useState<string | null>(null);
     const pathname = usePathname();
+    const mobileOpen = mobileMenuPath === pathname;
 
     const parsedNavLinks = safeJsonParse<NavLink[]>(settings.navbar_links || "[]", []);
     const navLinks = [...parsedNavLinks];
@@ -43,13 +44,10 @@ export function Navbar({ settings }: NavbarProps) {
 
     useEffect(() => {
         const handleScroll = () => setIsScrolled(window.scrollY > 20);
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    useEffect(() => {
-        setMobileOpen(false);
-    }, [pathname]);
 
     return (
         <header
@@ -65,13 +63,11 @@ export function Navbar({ settings }: NavbarProps) {
                 <div className="flex items-center justify-between h-16 md:h-20">
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-4 group">
-                        <motion.div
-                            whileHover={{ rotate: 10, scale: 1.05 }}
-                            transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                            className="w-12 h-12 rounded-full overflow-hidden shadow-sm shrink-0 border border-white"
+                        <div
+                            className="motion-safe:transition-transform motion-safe:group-hover:rotate-6 motion-safe:group-hover:scale-105 w-12 h-12 rounded-full overflow-hidden shadow-sm shrink-0 border border-white"
                         >
-                            <Image src="/favicon.ico" alt="Nirashray Foundation Logo" width={48} height={48} className="w-full h-full object-cover" />
-                        </motion.div>
+                            <Image src={logo} preload alt="Nirashray Foundation Logo" width={48} height={48} className="w-full h-full object-cover" />
+                        </div>
                         <div>
                             <p className="font-serif font-bold text-brand-neutral-900 text-xl leading-tight tracking-tight group-hover:text-brand-accent-700 transition-colors">
                                 {siteName}
@@ -95,8 +91,7 @@ export function Navbar({ settings }: NavbarProps) {
                             >
                                 {link.label}
                                 {pathname === link.url && (
-                                    <motion.span
-                                        layoutId="nav-indicator"
+                                    <span
                                         className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full bg-brand-accent-500"
                                     />
                                 )}
@@ -111,11 +106,9 @@ export function Navbar({ settings }: NavbarProps) {
 
                     {/* CTA Buttons */}
                     <div className="hidden md:flex items-center gap-4">
-                        <Link href="/login">
-                            <Button variant="link" className="text-brand-neutral-600 hover:text-brand-neutral-900 font-medium px-4">
-                                Login
-                            </Button>
-                        </Link>
+                        <Button asChild variant="link" className="text-brand-neutral-600 hover:text-brand-neutral-900 font-medium px-4">
+                            <Link href="/login">Login</Link>
+                        </Button>
                         <Button asChild className={cn(homeManrope.className, "bg-[#ab3600] hover:bg-[#983000] text-white rounded-[8px] px-6 py-5 text-sm font-bold shadow-sm hover:shadow-md transition-all group border-none focus-visible:ring-[#ab3600]/40")}>
                             <Link href="/donate">
                                 <Heart className="w-4 h-4 mr-2 fill-white transition-transform group-hover:scale-110" />
@@ -131,8 +124,10 @@ export function Navbar({ settings }: NavbarProps) {
 
                     {/* Mobile Menu Toggle */}
                     <button
-                        className="md:hidden p-2 rounded-full text-brand-neutral-600 hover:bg-brand-neutral-100 transition-colors"
-                        onClick={() => setMobileOpen(!mobileOpen)}
+                        className="lg:hidden p-2 rounded-full text-brand-neutral-600 hover:bg-brand-neutral-100 transition-colors"
+                        onClick={() => setMobileMenuPath(mobileOpen ? null : pathname)}
+                        aria-expanded={mobileOpen}
+                        aria-controls="mobile-navigation"
                         aria-label="Toggle menu"
                     >
                         {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -141,16 +136,14 @@ export function Navbar({ settings }: NavbarProps) {
             </div>
 
             {/* Mobile Menu */}
-            <AnimatePresence>
+
                 {mobileOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                        className="md:hidden bg-[#fcf9f4] border-t border-brand-neutral-200/50 shadow-2xl overflow-hidden absolute w-full"
+                    <div
+                        className="lg:hidden bg-[#fcf9f4] border-t border-brand-neutral-200/50 shadow-2xl overflow-hidden absolute w-full"
                     >
-                        <nav className="container mx-auto px-6 py-6 flex flex-col gap-2">
+                        <nav id="mobile-navigation" className="container mx-auto px-6 py-6 flex flex-col gap-2" onClick={(event) => {
+                            if ((event.target as HTMLElement).closest("a")) setMobileMenuPath(null);
+                        }}>
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.url}
@@ -166,9 +159,7 @@ export function Navbar({ settings }: NavbarProps) {
                                 </Link>
                             ))}
                             <div className="flex flex-col gap-3 mt-6 pt-6 border-t border-brand-neutral-200/50">
-                                <Link href="/login">
-                                    <Button variant="outline" className="w-full rounded-[8px] py-6 text-base border-2">Login</Button>
-                                </Link>
+                                <Button asChild variant="outline" className="w-full rounded-[8px] py-6 text-base border-2"><Link href="/login">Login</Link></Button>
                                 <Button asChild className={cn(homeManrope.className, "w-full rounded-[8px] py-6 text-base bg-[#ab3600] hover:bg-[#983000] text-white font-bold shadow-sm focus-visible:ring-[#ab3600]/40")}>
                                     <Link href="/donate">
                                         <Heart className="w-4 h-4 mr-2 fill-white" />
@@ -182,9 +173,9 @@ export function Navbar({ settings }: NavbarProps) {
                                 </Button>
                             </div>
                         </nav>
-                    </motion.div>
+                    </div>
                 )}
-            </AnimatePresence>
+
         </header>
     );
 }

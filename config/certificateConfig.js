@@ -27,7 +27,7 @@ export const CERTIFICATE_CONFIG = {
       color: "#8B4513",
       textAlign: "center",
       letterSpacingPx: 0,
-      fontFamily: "'Great Vibes', 'Dancing Script', cursive",
+      fontFamily: "var(--font-certificate-script), cursive",
       pdfFontSizePt: 36,
       pdfFontFamily: "times",
       pdfFontStyle: "bolditalic",

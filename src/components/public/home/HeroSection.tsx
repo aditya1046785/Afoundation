@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import Link from "next/link";
 
 import {
@@ -128,8 +128,7 @@ function HeroMissionCard() {
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHGYZtTzlGXpQIhI5HlXA61OSk7DLL_aUwzHvfQzm2k9-iQj51xkmQKoT7g1SKnsS2IP1nF0BVjpA2mrhIOh1TftBqCLjIEgs1XkUmzF9L9xUF-GEl1HOI40-aJ_xxe8TQnYmsz0oWmhaBjD7FY78Bh4aRq7cB84LxWWZos8XqMuwNL2qG5BWQmH2-hRNIctLOUQFcW3n0kglOHwTBgVN06jMYFOu3xMqmnT0hoHV3"
               fill
-              preload
-              sizes="(min-width: 1024px) 448px, 100vw"
+              sizes="(min-width: 512px) 428px, calc(100vw - 70px)"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
 
@@ -198,7 +197,8 @@ export function HeroSection() {
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute inset-0 bg-[#fcf9f4]/90 z-10"></div>
           <Image
-            alt="Sacred Prayagraj Ghats and Sangam background"
+            alt=""
+            quality={50}
             className="w-full h-full object-cover opacity-15 filter blur-[1px] scale-105"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlqL1IgNu2ldHcBUm_SGRqjj5Ejs0fpuDXnYDcq9NvRIKSx27CLRVPpFJ_avprE0hlkUCXoWEI0oONz8OdbIwBSLOtQL3B8HcyAnqars51xxfBErSHSGLQ3F1RuCyqopqey2PZYxArf5GrPh27l6OAJen1BIqFNKFEzOc8W27cCJK1HvRR7z09HmVIl3Ep91Z2Rx8CL6hQI39mAfW8Cm-ASfKLeD0ufwOK5rrIpqn5"
             fill

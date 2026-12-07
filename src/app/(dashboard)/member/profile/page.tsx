@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import { User, Lock, Loader2, Save } from "lucide-react";
 import type { z } from "zod";
 import { CloudinaryUploadButton } from "@/components/ui/cloudinary-upload-button";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 
 type PasswordFormData = z.infer<typeof changePasswordSchema>;
 
@@ -102,7 +102,7 @@ export default function MemberProfilePage() {
                     <div className="flex items-center gap-4 rounded-xl border border-brand-neutral-100 bg-brand-neutral-50 p-4">
                         <div className="relative w-16 h-16 rounded-full overflow-hidden border border-brand-neutral-200 bg-white shrink-0">
                             {profileImage ? (
-                                <Image src={profileImage} alt="Profile" fill className="object-cover" />
+                                <Image src={profileImage} alt="Profile" fill sizes="64px" className="object-cover" />
                             ) : (
                                 <div className="w-full h-full flex items-center justify-center text-brand-neutral-400 text-xs font-semibold">No Photo</div>
                             )}

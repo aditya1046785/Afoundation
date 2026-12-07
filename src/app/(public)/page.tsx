@@ -32,7 +32,7 @@ export default async function HomePage() {
     const displaySettings = Object.fromEntries(Object.entries(settings).filter(([key]) => /^(team_section_|testimonials_|testimonial[1-3]_)/.test(key)));
 
     return (
-        <>
+        <div className="home-content">
             <HeroSection />
             <SacredPillarsSection />
             <SevaInActionSection />
@@ -42,6 +42,6 @@ export default async function HomePage() {
             {teamMembers.length > 0 && <TeamPreview settings={displaySettings} members={teamMembers} />}
             <PartnersSection partners={[...parsePartners(settings[PARTNERS_SETTING_KEY]), ...approvedPartners]} />
             <TestimonialsSection settings={displaySettings} />
-        </>
+        </div>
     );
 }

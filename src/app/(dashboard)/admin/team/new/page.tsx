@@ -15,7 +15,7 @@ import { ArrowLeft, Loader2, Save, Users, ImageIcon as ImageIconLine, Link as Li
 import { TEAM_CATEGORIES } from "@/lib/constants";
 import type { z } from "zod";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { CloudinaryUploadButton } from "@/components/ui/cloudinary-upload-button";
 
 type TeamFormData = z.input<typeof teamMemberSchema>;
@@ -182,7 +182,7 @@ export default function NewTeamMemberPage() {
                                         <div className="absolute inset-0 bg-gradient-to-tr from-amber-400 to-amber-200 rounded-full blur opacity-40 group-hover:opacity-60 transition-opacity duration-500" />
                                         <div className="w-32 h-32 rounded-full border-4 border-white shadow-xl shadow-amber-900/10 overflow-hidden bg-amber-50 relative">
                                             {photo ? (
-                                                <Image src={photo} alt="Preview" fill className="object-cover" />
+                                                <Image src={photo} alt="Preview" fill sizes="128px" className="object-cover" />
                                             ) : (
                                                 <div className="w-full h-full flex flex-col items-center justify-center text-amber-700/30 gap-1 bg-amber-50">
                                                     <Users className="w-8 h-8" />

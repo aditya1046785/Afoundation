@@ -1,23 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import { homeManrope, homeGaramond } from "@/components/public/home/homeFonts";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-
-
 
 const siteUrl = "https://www.nirashrayfoundation.in";
 
@@ -119,7 +103,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} ${homeManrope.variable} ${homeGaramond.variable}`}>
+    <html lang="en" className={`${homeManrope.variable} ${homeGaramond.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+      </head>
       <body className="min-h-screen bg-background font-sans antialiased">
           {children}
           <ToastProvider />

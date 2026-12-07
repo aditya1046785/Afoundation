@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
+import logo from "../../../public/logo.png";
 import { Heart, Mail, Phone, MapPin, Facebook, Instagram, Twitter, Linkedin, Youtube, MessageCircle } from "lucide-react";
 import { safeJsonParse } from "@/lib/utils";
 
@@ -47,7 +48,7 @@ export function Footer({ settings }: FooterProps) {
                     <div className="lg:col-span-4 lg:pr-8">
                         <div className="flex items-center gap-4 mb-6">
                             <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-brand-neutral-700">
-                                <Image src="/favicon.ico" alt={`${siteName} Logo`} width={48} height={48} className="w-full h-full object-cover" />
+                                <Image src={logo} alt={`${siteName} Logo`} width={48} height={48} className="w-full h-full object-cover" />
                             </div>
                             <span className="font-serif font-bold text-white text-2xl tracking-tight">{siteName}</span>
                         </div>

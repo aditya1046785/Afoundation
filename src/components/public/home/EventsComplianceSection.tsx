@@ -116,7 +116,7 @@ export function EventsComplianceSection() {
               </div>
             </div>
 
-            <div className="p-6 rounded-[8px] bg-gradient-to-r from-[#023727] to-[#1f4e3d] text-[#ffffff] flex flex-wrap gap-2 items-center justify-between gap-4 shadow-sm">
+            <div className="p-6 rounded-[8px] bg-[#023727] bg-gradient-to-r from-[#023727] to-[#1f4e3d] text-[#ffffff] flex flex-wrap gap-2 items-center justify-between gap-4 shadow-sm">
               <div className="space-y-1">
                 <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#ffdea6] uppercase tracking-wider">
                   24/7 Cattle Emergency &amp; Bhandara Helpline
@@ -162,7 +162,7 @@ export function EventsComplianceSection() {
                     <span className="text-xs leading-4 tracking-[0.04em] font-semibold text-[#1c1c19] block group-hover:text-[#023727] transition-colors">
                       Annual Financial Audit Report FY 2023-24
                     </span>
-                    <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#717974]">
+                    <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#5c665f]">
                       Audited by M/s R.K. Agrawal &amp; Co., Chartered
                       Accountants
                     </span>
@@ -170,7 +170,7 @@ export function EventsComplianceSection() {
                 </div>
                 <Download
                   aria-hidden="true"
-                  className="shrink-0 text-[#717974] group-hover:text-[#023727] size-[20px]"
+                  className="shrink-0 text-[#5c665f] group-hover:text-[#023727] size-[20px]"
                 />
               </Link>
               <Link
@@ -186,14 +186,14 @@ export function EventsComplianceSection() {
                     <span className="text-xs leading-4 tracking-[0.04em] font-semibold text-[#1c1c19] block group-hover:text-[#023727] transition-colors">
                       Income Tax Form 10AC (80G Approval)
                     </span>
-                    <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#717974]">
+                    <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#5c665f]">
                       Perpetual Validity U/S 80G(5) of Income Tax Act 1961
                     </span>
                   </div>
                 </div>
                 <Download
                   aria-hidden="true"
-                  className="shrink-0 text-[#717974] group-hover:text-[#023727] size-[20px]"
+                  className="shrink-0 text-[#5c665f] group-hover:text-[#023727] size-[20px]"
                 />
               </Link>
               <Link
@@ -209,14 +209,14 @@ export function EventsComplianceSection() {
                     <span className="text-xs leading-4 tracking-[0.04em] font-semibold text-[#1c1c19] block group-hover:text-[#023727] transition-colors">
                       DARPAN NITI Aayog Certificate
                     </span>
-                    <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#717974]">
+                    <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#5c665f]">
                       Unique Reg ID: UP/2025/0559454 Active Certification
                     </span>
                   </div>
                 </div>
                 <Download
                   aria-hidden="true"
-                  className="shrink-0 text-[#717974] group-hover:text-[#023727] size-[20px]"
+                  className="shrink-0 text-[#5c665f] group-hover:text-[#023727] size-[20px]"
                 />
               </Link>
               <Link
@@ -232,14 +232,14 @@ export function EventsComplianceSection() {
                     <span className="text-xs leading-4 tracking-[0.04em] font-semibold text-[#1c1c19] block group-hover:text-[#023727] transition-colors">
                       CSR-1 Registration Document
                     </span>
-                    <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#717974]">
+                    <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#5c665f]">
                       Ministry of Corporate Affairs Govt of India (Eligible)
                     </span>
                   </div>
                 </div>
                 <Download
                   aria-hidden="true"
-                  className="shrink-0 text-[#717974] group-hover:text-[#023727] size-[20px]"
+                  className="shrink-0 text-[#5c665f] group-hover:text-[#023727] size-[20px]"
                 />
               </Link>
             </div>

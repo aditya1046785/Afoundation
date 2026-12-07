@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "@/components/ui/site-image";
 import { useState, useRef, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
@@ -220,8 +221,7 @@ export default function EditCampaignPage() {
                             <div className="space-y-4">
                                 {formData.image ? (
                                     <div className="relative rounded-xl overflow-hidden border-2 border-brand-neutral-100 shadow-sm bg-brand-neutral-100 group">
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src={formData.image} alt="Preview" className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-700" />
+                                        <Image width={800} height={400} sizes="(min-width: 1024px) 400px, 100vw" src={formData.image} alt="Preview" className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-700" />
                                         <button
                                             type="button"
                                             onClick={() => setFormData({ ...formData, image: "" })}

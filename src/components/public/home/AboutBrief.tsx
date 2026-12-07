@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
+import storyFallback from "../../../../public/hero-bg.jpg";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -16,7 +17,7 @@ export function AboutBrief({ settings, galleryImages }: AboutBriefProps) {
     const eyebrow = settings.about_brief_eyebrow || "Our Story";
     const heading = settings.about_brief_heading || "Who We Are";
     const text = settings.about_brief_text || "";
-    const image = settings.about_brief_image || "/about-brief.jpg";
+    const image = settings.about_brief_image || "/hero-bg.jpg";
     const ctaText = settings.about_brief_cta_text || "Learn More About Us";
     const ctaLink = settings.about_brief_cta_link || "/about";
     const storyPhotos = useMemo(() => {
@@ -79,7 +80,8 @@ export function AboutBrief({ settings, galleryImages }: AboutBriefProps) {
                                 <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-brand-neutral-200 shadow-[0_18px_45px_-26px_rgba(15,23,42,0.55)] sm:rounded-[1.5rem] lg:aspect-[5/6]">
                                     <Image
                                         key={mainPhoto}
-                                        src={mainPhoto}
+                                        src={mainPhoto === "/hero-bg.jpg" ? storyFallback : mainPhoto}
+                                        placeholder={mainPhoto === "/hero-bg.jpg" ? "blur" : "empty"}
                                         alt="Nirashray Foundation community moment"
                                         fill
                                         className="object-cover transition-opacity duration-500"
@@ -113,7 +115,7 @@ export function AboutBrief({ settings, galleryImages }: AboutBriefProps) {
                                         >
                                             <span className="relative block h-full w-full overflow-hidden rounded-lg bg-brand-neutral-100">
                                                 <Image
-                                                    src={photo}
+                                                    src={photo === "/hero-bg.jpg" ? storyFallback : photo}
                                                     alt=""
                                                     fill
                                                     className="object-cover"

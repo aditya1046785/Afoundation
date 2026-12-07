@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 import { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { formatDate, estimateReadingTime } from "@/lib/utils";
 import { Calendar, Clock, Eye, Tag, ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -76,7 +76,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <div className="container mx-auto px-4 max-w-5xl -mt-16 relative z-20">
                     <div className="bg-white p-3 rounded-2xl shadow-2xl shadow-brand-neutral-900/10 border border-brand-neutral-100 transform -rotate-1 hover:rotate-0 transition-transform duration-700">
                         <div className="rounded-xl overflow-hidden aspect-video relative border border-brand-neutral-100">
-                            <Image src={post.featuredImage} alt={post.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 1000px" priority />
+                            <Image src={post.featuredImage} alt={post.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 1000px" preload />
                         </div>
                     </div>
                 </div>

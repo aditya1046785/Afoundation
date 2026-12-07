@@ -1,6 +1,6 @@
 "use client";
 /* Event cover URLs are supplied by admins and previewed without image optimization. */
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/ui/site-image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -200,7 +200,7 @@ export function EventEditor({ event }: { event?: EditableEvent }) {
           <div className="overflow-hidden rounded-2xl bg-[#18243c] text-white">
             {form.image ? (
               <>
-                <img
+                <Image width={800} height={450} sizes="(min-width: 1024px) 400px, 100vw"
                   src={form.image}
                   alt="Event cover preview"
                   className="h-52 w-full object-cover"

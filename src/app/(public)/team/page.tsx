@@ -1,7 +1,7 @@
 export const revalidate = 60;
 import { Metadata } from "next";
 import prisma from "@/lib/prisma";
-import Image from "next/image";
+import Image from "@/components/ui/site-image";
 import { getInitials } from "@/lib/utils";
 import { Instagram, Facebook, Twitter, Linkedin, Youtube } from "lucide-react";
 
