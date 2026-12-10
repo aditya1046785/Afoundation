@@ -8,6 +8,8 @@
    CUSTOM CSS VARIABLES — Brand Colors & Typography
    ============================================================ */
 :root {
+
+  zoom: 0.94;
   --primary: #023727;
   --primary-light: #396755;
   --primary-dark: #002116;
