@@ -1,0 +1,84 @@
+.success {
+    position: relative;
+    text-align: center;
+    scroll-margin-block: 8rem;
+    outline: none;
+    animation: arrive 650ms ease-out both;
+}
+
+.artwork {
+    overflow: hidden;
+    /* Fade into the actual page beneath, including its paper texture.
+       Intersecting the fades makes the corners especially soft. */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+        linear-gradient(to bottom, transparent, #000 7%, #000 76%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+        linear-gradient(to bottom, transparent, #000 7%, #000 76%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.details {
+    position: relative;
+    max-width: 28rem;
+    margin: 0 auto;
+    padding: 0 1rem 1.5rem;
+}
+
+.receipt {
+    margin: 0 0 1.5rem;
+    color: var(--interior-ink, #344d40);
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    text-wrap: pretty;
+}
+
+.donateAgain {
+    height: auto;
+    min-height: 3rem;
+    max-width: 100%;
+    padding: 0.875rem 1.75rem;
+    border: 1px solid #a9bba5;
+    border-radius: 999px !important;
+    background: transparent;
+    color: var(--interior-green, #073d2d);
+    box-shadow: none;
+    white-space: normal;
+}
+
+.donateAgain:hover {
+    border-color: var(--interior-green, #073d2d);
+    background: var(--interior-paper, #fffaf0);
+    color: var(--interior-green, #073d2d);
+}
+
+@media (max-width: 639px) {
+    .artwork {
+        /* Enlarge the center on phones without clipping the logo or wording. */
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+            linear-gradient(to bottom, transparent, #000 7%, #000 76%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+            linear-gradient(to bottom, transparent, #000 7%, #000 76%, transparent);
+    }
+
+    .image {
+        width: 180%;
+        max-width: none;
+        margin-left: -40%;
+    }
+}
+
+@keyframes arrive {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .success { animation: none; }
+}

@@ -6,17 +6,17 @@ import { FieldErrors, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { donationSchema } from "@/lib/validations";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { motion } from "framer-motion";
-import { Heart, Loader2, CheckCircle } from "lucide-react";
+import { Heart, Loader2 } from "lucide-react";
 import type { z } from "zod";
 import { usePaymentFlow } from "@/hooks/usePaymentFlow";
 import { crowdfundingCauses } from "./home/crowdfundingData";
 import { TaxBenefitChoice } from "./TaxBenefitChoice";
+import { DonationSuccess } from "./DonationSuccess";
 
 interface DonateFormProps {
     presetAmounts: number[];
@@ -230,29 +230,7 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
 
     // Requirement 9: UI me sirf status dekh ke render karo
     if (state.status === "success") {
-        return (
-            <motion.div
-                initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white/80 backdrop-blur-md rounded-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] p-12 text-center border border-white"
-            >
-                <div className="w-24 h-24 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center mx-auto mb-8 shadow-sm">
-                    <CheckCircle className="w-12 h-12 text-emerald-500" />
-                </div>
-                <h2 className="font-serif text-4xl font-bold text-brand-neutral-800 mb-4 tracking-tight">Thank You!</h2>
-                <p className="text-brand-neutral-500 text-lg mb-10 font-normal leading-relaxed max-w-md mx-auto">
-                    Your donation has been securely received. {wants80G ? "Your 80G receipt" : "Your donation receipt"} is available for download, and we will email it if delivery is available.
-                </p>
-                <Button
-                    onClick={() => reset()}
-                    variant="outline"
-                    className="rounded-full px-8 py-6 text-base font-medium text-brand-neutral-700 border-2 border-brand-neutral-200 hover:border-brand-neutral-800 hover:bg-transparent transition-all duration-300 shadow-none"
-                >
-                    Make Another Donation
-                </Button>
-            </motion.div>
-        );
+        return <DonationSuccess wants80G={wants80G} onReset={reset} />;
     }
 
     return (
