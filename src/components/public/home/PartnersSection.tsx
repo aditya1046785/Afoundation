@@ -20,7 +20,7 @@ export function PartnersSection({ partners }: { partners: Partner[] }) {
 
 
   return (
-    <section
+    <section data-home-section="partners"
       aria-labelledby="home-partners-heading"
       className={`${styles.section} ${homeManrope.variable} ${homeGaramond.variable}`}
     >

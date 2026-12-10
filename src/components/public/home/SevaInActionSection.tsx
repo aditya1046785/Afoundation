@@ -21,7 +21,7 @@ export function SevaInActionSection() {
     document.getElementById(`tab-btn-${tabs[next]}`)?.focus();
   }
   return (
-    <section
+    <section data-home-section="stories"
       className={`${styles.section} ${homeManrope.variable} ${homeGaramond.variable} w-full py-20 bg-[#f6f3ee]`}
     >
       <div className="max-w-7xl mx-auto px-6">

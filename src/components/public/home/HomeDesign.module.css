@@ -4,7 +4,7 @@
   scroll-margin-top: 156px;
 }
 .section :is(a, button, input):focus-visible {
-  outline: 2px solid #ab3600;
+  outline: 2px solid var(--home-accent, #ab3600);
   outline-offset: 4px;
 }
 .section button {
@@ -62,7 +62,7 @@
 }
 
 .teamViewport:focus-visible {
-  outline: 2px solid #ab3600;
+  outline: 2px solid var(--home-accent, #ab3600);
   outline-offset: 4px;
 }
 
@@ -162,7 +162,7 @@
 
 @media (max-width: 639px) {
   .chronicleGrid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .chronicleStory:first-child .chronicleImage { aspect-ratio: 5 / 4; border-top-right-radius: 56px; box-shadow: 8px 8px 0 #e2d9c7; }
+  .chronicleStory:first-child .chronicleImage { aspect-ratio: 5 / 4; border-top-right-radius: 56px; box-shadow: 8px 8px 0 #b5c6a5; }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -204,7 +204,7 @@
   box-shadow: 0 24px 32px -20px #002b2280, 0 6px 12px -6px #002b2240;
 }
 .chronicleStory:first-child .chronicleImage {
-  box-shadow: 12px 12px 0 #d8bb83, 0 30px 40px -22px #002b2299;
+  box-shadow: 12px 12px 0 #b5c6a5, 0 30px 40px -22px #002b2299;
 }
 .teamPortrait {
   box-shadow: 0 22px 30px -18px #002b2280, 0 5px 12px -6px #002b2240;
@@ -229,8 +229,8 @@
   --home-muted: #53665b;
   padding: clamp(24px, 4vw, 56px);
   border-radius: 32px;
-  background: #fcf7ee;
-  box-shadow: 0 32px 64px -32px #001b16b3;
+  background: #fffaef;
+  box-shadow: 0 36px 64px -24px #1e1322a6, 0 4px 16px #1e132226;
 }
 .eventsIntro { color: var(--home-muted, #414944); }
 
@@ -243,3 +243,8 @@
 .documentLink { background: var(--home-soft, #f6f3ee); }
 .documentLink:hover { background: color-mix(in srgb, var(--home-soft, #f6f3ee), white 8%); }
 .documentLink :is(span, svg) { color: var(--home-text, #414944); }
+
+.joinOption:nth-child(2) { border-radius: 28px; background: #fff6e64d; padding-inline: 24px; }
+@media (max-width: 767px) {
+  .joinOption:nth-child(2) { padding: 24px 12px; background: transparent; }
+}

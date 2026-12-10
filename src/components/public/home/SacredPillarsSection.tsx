@@ -11,7 +11,7 @@ export function SacredPillarsSection() {
   const totalDonors = crowdfundingCauses.reduce((sum, cause) => sum + cause.donors, 0);
 
   return (
-    <section aria-labelledby="sacred-pillars-heading" className={styles.section}>
+    <section data-home-section="causes" aria-labelledby="sacred-pillars-heading" className={styles.section}>
       <div className="max-w-7xl mx-auto px-6">
         <header className={styles.header}>
           <p className={styles.eyebrow}>Foundation Charters</p>

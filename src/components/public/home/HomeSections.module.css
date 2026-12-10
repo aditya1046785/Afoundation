@@ -12,13 +12,65 @@
   background: var(--home-surface);
 }
 .stack > * { position: relative; isolation: isolate; }
-.stack > :nth-child(even) {
-  --home-surface: #073d2d;
-  --home-heading: #fff5df;
-  --home-text: #e0eadd;
-  --home-muted: #b9cebd;
-  --home-accent: #f4c477;
-  --home-soft: #285744;
+/* Themes follow the purpose of a section, so optional CMS sections cannot
+   accidentally change the palette of everything below them. */
+.stack > [data-home-section="causes"] {
+  --home-surface: #103e40;
+  --home-heading: #fff6df;
+  --home-text: #e1eee5;
+  --home-muted: #c0d5ce;
+  --home-accent: #f3c77b;
+  --home-soft: #2e5855;
+  --home-halo: #4f878159;
+}
+.stack > [data-home-section="stories"] {
+  --home-surface: #e7eedf;
+  --home-soft: #d1dfc6;
+  --home-halo: #fff8e0b3;
+}
+.stack > [data-home-section="donation"] {
+  --home-surface: #392d43;
+  --home-heading: #fff6e9;
+  --home-text: #f0e6eb;
+  --home-muted: #d8c8d2;
+  --home-accent: #ffcf88;
+  --home-soft: #594459;
+  --home-halo: #a46b5f59;
+}
+.stack > [data-home-section="join"] {
+  --home-surface: #fae7d8;
+  --home-soft: #f0d2bb;
+  --home-halo: #fff8dd80;
+}
+.stack > [data-home-section="accountability"] {
+  --home-surface: #173e34;
+  --home-heading: #fff6df;
+  --home-text: #e1eee5;
+  --home-muted: #c0d5ce;
+  --home-accent: #f3c77b;
+  --home-soft: #31594c;
+}
+.stack > [data-home-section="team"] {
+  --home-surface: #eee9f3;
+  --home-heading: #303c39;
+  --home-text: #444d49;
+  --home-muted: #5b625f;
+  --home-soft: #ddd3e7;
+  --home-halo: #fff3dd80;
+}
+.stack > [data-home-section="partners"] {
+  --home-surface: #193f48;
+  --home-heading: #fff6df;
+  --home-text: #e1eee5;
+  --home-muted: #c0d5ce;
+  --home-accent: #f3c77b;
+  --home-soft: #325b61;
+  --home-halo: #4f878140;
+}
+.stack > [data-home-section="testimonials"] {
+  --home-surface: #f8ebc9;
+  --home-soft: #f0dcad;
+  --home-halo: #fffaf080;
 }
 .stack > section {
   position: relative;
@@ -26,7 +78,7 @@
   padding-block: 100px calc(100px + var(--home-radius));
   border: 0;
   border-radius: var(--home-radius) var(--home-radius) 0 0;
-  background: var(--home-surface);
+  background: radial-gradient(ellipse at 85% 10%, var(--home-halo, transparent), transparent 55%), var(--home-surface);
   color: var(--home-text);
   content-visibility: visible;
   contain-intrinsic-size: none;
@@ -42,4 +94,13 @@
 }
 @media print {
   .stack > section { margin-top: 0; padding-block: 32px; border-radius: 0; }
+}
+
+/* A quiet photographic layer grounds the accountability copy in the mission.
+   The dense tint keeps the image subordinate to text and document links. */
+.stack > [data-home-section="accountability"] {
+  background-image: linear-gradient(105deg, #173e34fa 15%, #173e34eb 70%, #173e34e8), url("/hero-bg.jpg");
+  background-position: center, center 42%;
+  background-size: cover;
+  background-repeat: no-repeat;
 }

@@ -12,7 +12,7 @@ import {
 
 export function EventsComplianceSection() {
   return (
-    <section
+    <section data-home-section="accountability"
       className={`${styles.section} ${homeManrope.variable} ${homeGaramond.variable} w-full py-20 bg-[#fcf9f4]`}
       id="events"
     >

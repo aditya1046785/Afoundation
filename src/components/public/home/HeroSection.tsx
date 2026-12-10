@@ -194,20 +194,8 @@ function HeroMissionCard() {
 export function HeroSection() {
   return (
     <div className={`${styles.hero}`}>
-      <section className="relative w-full pb-14 pt-28 lg:pb-20 overflow-hidden bg-gradient-to-b from-[#f6f3ee] via-[#fcf9f4] to-[#f6f3ee] border-b border-[#c0c8c3]/30">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute inset-0 bg-[#fcf9f4]/90 z-10"></div>
-          <Image
-            alt=""
-            quality={50}
-            className="w-full h-full object-cover opacity-15 filter blur-[1px] scale-105"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlqL1IgNu2ldHcBUm_SGRqjj5Ejs0fpuDXnYDcq9NvRIKSx27CLRVPpFJ_avprE0hlkUCXoWEI0oONz8OdbIwBSLOtQL3B8HcyAnqars51xxfBErSHSGLQ3F1RuCyqopqey2PZYxArf5GrPh27l6OAJen1BIqFNKFEzOc8W27cCJK1HvRR7z09HmVIl3Ep91Z2Rx8CL6hQI39mAfW8Cm-ASfKLeD0ufwOK5rrIpqn5"
-            fill
-            sizes="100vw"
-          />
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ffdea6]/30 rounded-[12px] filter blur-3xl pointer-events-none"></div>
-          <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#ffdbcf]/30 rounded-[12px] filter blur-3xl pointer-events-none"></div>
-        </div>
+      <section className={`${styles.heroSurface} relative w-full pb-14 pt-28 lg:pb-20 overflow-hidden`}>
+        <div className={styles.heroBackdrop} aria-hidden="true" />
 
         <div className="max-w-7xl mx-auto px-6 relative z-20">
           <HeroAccreditations />
@@ -258,7 +246,7 @@ export function HeroSection() {
                 </Link>
 
                 <Link
-                  className="inline-flex items-center gap-2.5 px-7 py-4 bg-[#023727] hover:bg-[#1f4e3d] text-[#ffffff] rounded-[8px] text-sm leading-5 tracking-[0.02em] font-bold shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-[0.98]"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 bg-[#e7eddf] hover:bg-[#d5e1ca] text-[#023727] rounded-[8px] text-sm leading-5 tracking-[0.02em] font-bold shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-[0.98]"
                   href="#onboarding-hub"
                 >
                   <IdCard aria-hidden="true" className="shrink-0 size-[22px]" />

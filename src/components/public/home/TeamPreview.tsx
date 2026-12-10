@@ -118,7 +118,7 @@ export function TeamPreview({ settings, members }: TeamPreviewProps) {
     settings.team_section_subtext || "The passionate people behind our mission";
 
   return (
-    <section
+    <section data-home-section="team"
       aria-labelledby="home-team-heading"
       className={`${styles.section} ${homeManrope.variable} ${homeGaramond.variable} bg-[#f6f3ee] py-20`}
     >

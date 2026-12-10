@@ -77,7 +77,7 @@ export function QuickDonationSection() {
     router.push(`/donate?${new URLSearchParams({ purpose: cause, amount })}`);
   }
   return (
-    <section
+    <section data-home-section="donation"
       className={`${styles.section} ${homeManrope.variable} ${homeGaramond.variable} w-full py-20 bg-[#fcf9f4]`}
       id="quick-donation"
     >

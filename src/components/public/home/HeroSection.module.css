@@ -26,7 +26,7 @@
 
 .missionFigure {
   position: relative;
-  filter: drop-shadow(0 24px 20px #02372726);
+  filter: drop-shadow(0 28px 24px #354d3238);
 }
 
 .missionFigure::before {
@@ -35,7 +35,7 @@
   z-index: -1;
   inset: -18px -14px 24%;
   border-radius: 50% 50% 8px 8px;
-  background: #d9ae62;
+  background: #e6ad58;
   transform: rotate(5deg);
 }
 
@@ -91,11 +91,22 @@
   margin: -48px -8px 0 24px;
   padding: 24px;
   border-radius: 4px 4px 32px 4px;
-  background: #fffdf8;
+  background: #fffaf0;
   box-shadow: 0 20px 40px -20px #02372766;
 }
 
 @media (max-width: 639px) {
   .missionComposition { max-width: 440px; padding-inline: 8px; }
   .missionCaption { margin-left: 12px; margin-right: 0; padding: 20px; }
+}
+
+/* Warm light welcomes the visitor; sage behind the photo separates the subject
+   from the surface without adding another visible container. */
+.heroSurface { background: #fff2db; }
+.heroBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 85% 45%, #c5d7b8 0, #dbe5c870 30%, transparent 60%),
+    radial-gradient(ellipse at 5% 5%, #f9d7aa80, transparent 50%);
 }

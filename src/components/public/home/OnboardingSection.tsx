@@ -12,7 +12,7 @@ import {
 
 export function OnboardingSection() {
   return (
-    <section
+    <section data-home-section="join"
       className={`${styles.section} ${homeManrope.variable} ${homeGaramond.variable} w-full py-20 bg-[#f6f3ee]`}
       id="onboarding-hub"
     >

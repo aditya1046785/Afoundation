@@ -5,7 +5,7 @@
   color: var(--home-muted, #5C5C5C);
   font-family: var(--font-home-body), sans-serif;
 }
-.section :is(a, button, input):focus-visible { outline: 2px solid #1F3D2B; outline-offset: 2px; }
+.section :is(a, button, input):focus-visible { outline: 2px solid var(--home-accent, #1F3D2B); outline-offset: 2px; }
 .header { text-align: center; margin-bottom: 24px; }
 .eyebrow { color: var(--home-accent, #A8431F); font-style: italic; margin-bottom: 8px; }
 .header h2, .body h3, .raised strong, .totals strong { font-family: var(--font-home-heading), serif; color: var(--home-heading, #1F3D2B); }
@@ -34,8 +34,8 @@
 .meta span { display: inline-flex; align-items: center; gap: 4px; }
 .meta strong { margin-left: auto; color: var(--home-heading, #1F3D2B); }
 .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.chips button { height: 38px; min-width: 0; padding: 0 3px; border: 1.5px solid #E8E0D2; border-radius: 999px; background: #FBF8F2; color: #1F3D2B; font-size: 14px; font-weight: 600; cursor: pointer; transition: color 200ms var(--ease), background 200ms var(--ease), border-color 200ms var(--ease); }
-.chips button[aria-pressed="true"] { background: #1F3D2B; border-color: #1F3D2B; color: white; }
+.chips button { height: 38px; min-width: 0; padding: 0 3px; border: 1.5px solid transparent; border-radius: 999px; background: #2e5855; color: #fff6df; font-size: 14px; font-weight: 600; cursor: pointer; transition: color 200ms var(--ease), background 200ms var(--ease), border-color 200ms var(--ease); }
+.chips button[aria-pressed="true"] { background: #f3c77b; border-color: #f3c77b; color: #173e34; }
 .customAmount { width: 100%; min-width: 0; height: 38px; padding: 0 12px; border: 1.5px solid #E8E0D2; border-radius: 12px; background: #FBF8F2; color: #1F3D2B; }
 .impact { display: grid; font-size: 13px; line-height: 1.5; font-style: italic; color: var(--home-accent, #A8431F); min-height: 1.5em; }
 .impact p, .ctaLabel > span { grid-area: 1 / 1; }
