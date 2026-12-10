@@ -61,6 +61,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<P
             donorEmail: donation.donorEmail,
             donorPhone: donation.donorPhone,
             donorPAN: donation.donorPAN,
+            wants80G: donation.wants80G,
             source: donation.source,
             paymentMode: donation.paymentMode,
             paymentReference: donation.paymentReference || donation.razorpayPaymentId || donation.razorpayOrderId || null,

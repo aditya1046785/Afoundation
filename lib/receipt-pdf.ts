@@ -1,7 +1,7 @@
 import "server-only";
 import { readFile } from "fs/promises";
 import path from "path";
-import { getSiteSettings } from "@/lib/site-settings";
+import { amountToWords } from "@/lib/utils";
 
 export type ReceiptPdfData = {
     receiptNumber: string;
@@ -9,164 +9,102 @@ export type ReceiptPdfData = {
     donorEmail: string;
     donorPhone?: string | null;
     donorPAN?: string | null;
+    wants80G?: boolean;
     amount: number;
     purpose?: string | null;
+    paymentMode?: "UPI" | "BANK_TRANSFER" | "CASH" | "CHEQUE" | "CARD" | "OTHER" | null;
     transactionId?: string | null;
     date: Date;
 };
 
+// The printed receipt is 1672 x 941 pixels. Keep its aspect ratio on an A4 landscape page.
+const TEMPLATE_WIDTH = 1672;
+const TEMPLATE_HEIGHT = 941;
+const PAGE_WIDTH = 297;
+const PAGE_HEIGHT = 210;
+const SCALE = PAGE_WIDTH / TEMPLATE_WIDTH;
+const TOP = (PAGE_HEIGHT - TEMPLATE_HEIGHT * SCALE) / 2;
+
 export async function generateReceiptPdfBuffer(receiptData: ReceiptPdfData): Promise<Buffer> {
     const { jsPDF } = await import("jspdf");
-    const settings = await getSiteSettings([
-        "site_name",
-        "site_tagline",
-        "contact_address",
-        "address_line1",
-        "address_line2",
-        "contact_phone",
-        "contact_email",
-        "registration_number",
-        "80g_registration_number",
-    ]);
+    const template = await readFile(path.join(process.cwd(), "public", "Watermark-Free Nirashray Donation Receipt.png"));
+    const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+    const x = (pixels: number) => pixels * SCALE;
+    const y = (pixels: number) => TOP + pixels * SCALE;
 
-    const organizationName = settings.site_name?.trim() || "Nirashray Foundation";
-    const organizationTagline = settings.site_tagline?.trim() || "Empowering Lives, Building Hope";
-    const registeredOffice = "Asrhi Lalganj-ajhara Pratapgarh UP 230132"; /*settings.contact_address?.trim() || [settings.address_line1?.trim(), settings.address_line2?.trim()].filter(Boolean).join(" ") */
-    const contactPhone = settings.contact_phone?.trim() || "";
-    const contactEmail = settings.contact_email?.trim() || "";
-    const registrationNumber = settings.registration_number?.trim() || "";
-    const eightGNumber = "U94990UP2025NPL218986";
+    pdf.addImage(`data:image/png;base64,${template.toString("base64")}`, "PNG", 0, TOP, PAGE_WIDTH, TEMPLATE_HEIGHT * SCALE);
+    pdf.setFont("helvetica", "normal");
+    pdf.setTextColor(24, 24, 24);
 
-    const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-    const pageWidth = pdf.internal.pageSize.getWidth();
+    // Each value sits just above its preprinted underline. Shrink long values to the field width.
+    const write = (value: string | null | undefined, left: number, baseline: number, right: number, size = 11) => {
+        const content = value?.trim();
+        if (!content) return;
+        pdf.setFontSize(size);
+        while (pdf.getTextWidth(content) > x(right - left) && size > 7) {
+            size -= 0.25;
+            pdf.setFontSize(size);
+        }
+        let fitted = content;
+        while (pdf.getTextWidth(fitted) > x(right - left) && fitted.length > 1) {
+            fitted = `${fitted.slice(0, -4).trimEnd()}...`;
+        }
+        pdf.text(fitted, x(left), y(baseline));
+    };
 
-    pdf.setFillColor(30, 64, 175);
-    pdf.rect(0, 0, pageWidth, 40, "F");
-
-    // Try rendering the foundation logo in the header; fallback to a branded badge.
-    const logoSize = 16;
-    const logoX = 10;
-    const logoY = 8;
-
-    try {
-        const logoPath = path.join(process.cwd(), "public", "favicon.ico");
-        const logoBuffer = await readFile(logoPath);
-        const logoDataUrl = `data:image/x-icon;base64,${logoBuffer.toString("base64")}`;
-        pdf.addImage(logoDataUrl, "ICO", logoX, logoY, logoSize, logoSize);
-    } catch {
-        pdf.setFillColor(255, 255, 255);
-        pdf.roundedRect(logoX, logoY, logoSize, logoSize, 2, 2, "F");
-        pdf.setTextColor(30, 64, 175);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(9);
-        pdf.text("NF", logoX + logoSize / 2, logoY + 10, { align: "center" });
+    // The artwork includes a fixed DON-2026- prefix. Use its blank suffix for 2026 receipts.
+    const prefix = "DON-2026-";
+    if (receiptData.receiptNumber.startsWith(prefix)) {
+        write(receiptData.receiptNumber.slice(prefix.length), 371, 342, 550);
+    } else {
+        // Older or future receipt numbers must show their actual year.
+        pdf.setFillColor(255, 252, 234);
+        pdf.rect(x(252), y(317), x(305), x(31), "F");
+        write(receiptData.receiptNumber, 256, 342, 550);
     }
 
-    pdf.setTextColor(255, 255, 255);
-    pdf.setFontSize(20);
-    pdf.setFont("helvetica", "bold");
-    pdf.text(organizationName.toUpperCase(), pageWidth / 2, 18, { align: "center" });
-    pdf.setFontSize(10);
-    pdf.setFont("helvetica", "normal");
-    pdf.text(organizationTagline, pageWidth / 2, 27, { align: "center" });
-    pdf.setFontSize(9);
-    pdf.text("Registered under Company Registration Act", pageWidth / 2, 35, { align: "center" });
+    // Clear the placeholder underscores inside the date box before adding the date.
+    pdf.setFillColor(254, 250, 232);
+    pdf.rect(x(1300), y(320), x(236), x(29), "F");
+    const date = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+    }).format(receiptData.date).replaceAll("/", " / ");
+    write(date, 1309, 342, 1533);
 
-    pdf.setTextColor(0, 0, 0);
-    pdf.setFontSize(16);
-    pdf.setFont("helvetica", "bold");
-    pdf.text("DONATION RECEIPT", pageWidth / 2, 55, { align: "center" });
+    const showPAN = receiptData.wants80G === true && Boolean(receiptData.donorPAN);
+    write(receiptData.donorName, 286, 456, showPAN ? 1190 : 1515, 11.5);
+    if (showPAN) write(`PAN: ${receiptData.donorPAN}`, 1210, 456, 1515, 10.5);
+    write(receiptData.donorPhone, 309, 499, 810);
+    write(receiptData.donorEmail, 922, 499, 1515);
+    write(receiptData.purpose || "General Donation", 362, 542, 1515);
 
-    pdf.setTextColor(75, 85, 99);
-    pdf.setFontSize(8.5);
-    pdf.setFont("helvetica", "normal");
-    const centerInfoLine = (label: string, value: string, y: number) => {
-        if (!value) return;
-        pdf.text(`${label}: ${value}`, pageWidth / 2, y, { align: "center", maxWidth: pageWidth - 30 });
-    };
+    const paiseTotal = Math.round(receiptData.amount * 100);
+    const rupees = Math.floor(paiseTotal / 100);
+    const paise = paiseTotal % 100;
+    const amount = new Intl.NumberFormat("en-IN", { minimumFractionDigits: paise ? 2 : 0, maximumFractionDigits: 2 }).format(receiptData.amount);
+    write(amount, 369, 584, 627, 12);
+    const rupeeWords = amountToWords(rupees).replace(/ Rupees Only$/, "");
+    const words = paise ? `${rupeeWords} and ${amountToWords(paise).replace(/ Rupees Only$/, "")} Paise Only` : `${rupeeWords} Only`;
+    write(words, 411, 626, 1515, 11);
 
-    centerInfoLine("Registered Office", registeredOffice, 61);
-    centerInfoLine("Contact", contactPhone, 66);
-    centerInfoLine("Email", contactEmail, 71);
-    centerInfoLine("Registration No.", registrationNumber, 76);
-    centerInfoLine("80G Reg. No.", eightGNumber, 81);
+    const mode = receiptData.paymentMode || "UPI";
+    const checkX = mode === "CASH" ? 333 : mode === "BANK_TRANSFER" ? 655 : mode === "CHEQUE" ? 867 : 458;
+    if (mode !== "OTHER") write("X", checkX, 667, checkX + 18, 10);
+    if (mode === "CARD") write("(Card)", 992, 667, 1138, 9);
+    if (mode === "OTHER") write("[X] Other", 992, 667, 1138, 9);
+    write(receiptData.transactionId, 400, 709, 1123, 10.5);
 
-    pdf.setFontSize(10);
-    pdf.setFont("helvetica", "normal");
-    pdf.setTextColor(100, 100, 100);
-    pdf.text(`Receipt No: ${receiptData.receiptNumber}`, 20, 89);
-    pdf.text(
-        `Date: ${receiptData.date.toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}`,
-        pageWidth - 20,
-        89,
-        { align: "right" }
-    );
+    // The artwork states 80G eligibility. Replace that line when the donor did not request it.
+    if (!receiptData.wants80G) {
+        pdf.setFillColor(255, 247, 216);
+        pdf.setDrawColor(194, 154, 68);
+        pdf.setLineWidth(0.18);
+        pdf.roundedRect(x(126), y(735), x(920), x(32), 1, 1, "FD");
+        write("Donation received. Section 80G tax deduction was not requested.", 143, 758, 1029, 9);
+    }
 
-    pdf.setDrawColor(30, 64, 175);
-    pdf.setLineWidth(0.5);
-    pdf.line(20, 95, pageWidth - 20, 95);
-
-    pdf.setTextColor(0, 0, 0);
-    pdf.setFontSize(12);
-    pdf.setFont("helvetica", "bold");
-    pdf.text("Donor Information", 20, 107);
-
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(10);
-    let y = 117;
-
-    const addRow = (label: string, value: string) => {
-        pdf.setFont("helvetica", "bold");
-        pdf.text(`${label}:`, 20, y);
-        pdf.setFont("helvetica", "normal");
-        pdf.text(value, 80, y);
-        y += 10;
-    };
-
-    addRow("Donor Name", receiptData.donorName);
-    addRow("Email", receiptData.donorEmail);
-    if (receiptData.donorPhone) addRow("Phone", receiptData.donorPhone);
-    if (receiptData.donorPAN) addRow("PAN Number", receiptData.donorPAN);
-    if (receiptData.transactionId) addRow("Transaction ID", receiptData.transactionId);
-    if (receiptData.purpose) addRow("Purpose", receiptData.purpose);
-
-    y += 5;
-    pdf.setFillColor(248, 250, 252);
-    pdf.setDrawColor(30, 64, 175);
-    pdf.setLineWidth(0.5);
-    pdf.roundedRect(20, y, pageWidth - 40, 25, 2, 2, "FD");
-
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(12);
-    pdf.setTextColor(30, 64, 175);
-    pdf.text("Amount Donated:", 30, y + 10);
-
-    pdf.setFontSize(16);
-    pdf.text(`INR ${receiptData.amount.toLocaleString("en-IN")}`, pageWidth / 2 + 20, y + 14, { align: "center" });
-
-    y += 40;
-    pdf.setTextColor(100, 100, 100);
-    pdf.setFont("helvetica", "italic");
-    pdf.setFontSize(9);
-    pdf.text(
-        "This receipt is valid for claiming tax exemption under Section 80G of the Income Tax Act, 1961.",
-        pageWidth / 2,
-        y,
-        { align: "center", maxWidth: pageWidth - 40 }
-    );
-
-    const pageHeight = pdf.internal.pageSize.getHeight();
-    pdf.setDrawColor(30, 64, 175);
-    pdf.setLineWidth(0.5);
-    pdf.line(20, pageHeight - 40, pageWidth - 20, pageHeight - 40);
-
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(9);
-    pdf.setTextColor(100, 100, 100);
-    pdf.text("Authorized Signatory", 20, pageHeight - 28);
-    pdf.text("Nirashray Foundation", 20, pageHeight - 20);
-    pdf.text("Thank you for your generous contribution!", pageWidth / 2, pageHeight - 15, { align: "center" });
-
-    const bytes = pdf.output("arraybuffer");
-    return Buffer.from(bytes);
+    return Buffer.from(pdf.output("arraybuffer"));
 }

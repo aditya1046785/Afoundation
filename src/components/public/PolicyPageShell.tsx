@@ -68,7 +68,7 @@ export function PolicyPageShell({
     const accentClasses = getAccentClasses(accent);
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-24">
+        <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-24">
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
                 style={{
@@ -104,7 +104,7 @@ export function PolicyPageShell({
                         {sections.map((section, index) => (
                             <div
                                 key={section.title}
-                                className="rounded-2xl bg-white/70 backdrop-blur-md border border-white p-7 md:p-9 shadow-[0_8px_30px_rgb(0,0,0,0.03)]"
+                                className="interior-card rounded-2xl bg-white/70 backdrop-blur-md border border-white p-7 md:p-9 shadow-[0_8px_30px_rgb(0,0,0,0.03)]"
                             >
                                 <div className="flex items-start gap-4 mb-5">
                                     <div

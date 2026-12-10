@@ -191,6 +191,7 @@ model Donation {
   donorEmail         String
   donorPhone         String?
   donorPAN           String?
+  wants80G           Boolean?      // Null for donations made before this choice existed
   memberId           String?
   referrerMemberId   String?
   referralCodeUsed   String?
@@ -215,6 +216,7 @@ model Donation {
 
   @@index([status, currency, paidAt])
   @@index([status, paidAt])
+  @@index([wants80G, createdAt])
   @@index([eventId, status])
   @@index([donorEmail])
   @@index([memberId])
@@ -232,6 +234,7 @@ model AutopaySubscription {
   donorEmail               String
   donorPhone               String?
   donorPAN                 String?
+  wants80G                 Boolean?         // Null for existing subscriptions
   amount                   Float
   frequency                AutopayFrequency
   currency                 String          @default("INR")

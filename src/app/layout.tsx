@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import { homeManrope, homeGaramond } from "@/components/public/home/homeFonts";
 import "./globals.css";
+import "./interior-theme.css";
 
 const siteUrl = "https://www.nirashrayfoundation.in";
 

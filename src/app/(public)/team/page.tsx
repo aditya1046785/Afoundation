@@ -61,7 +61,7 @@ export default async function TeamPage() {
     }));
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
+        <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
             {/* Subtle global paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
@@ -113,7 +113,7 @@ export default async function TeamPage() {
                                             {/* Decorative Background Frame */}
                                             <div className="absolute top-6 left-0 right-6 bottom-0 bg-brand-accent-50/50 rounded-2xl transition-transform duration-500 group-hover:translate-x-2 group-hover:-translate-y-2" />
 
-                                            <div className="relative aspect-[4/5] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl overflow-hidden border border-white z-10 group-hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all duration-500">
+                                            <div className="interior-photo relative aspect-[4/5] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl overflow-hidden border border-white z-10 group-hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all duration-500">
                                                 {member.safePhoto ? (
                                                     <Image src={member.safePhoto} alt={member.name} fill className="object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-700" sizes="(max-width: 768px) 100vw, 33vw" />
                                                 ) : (

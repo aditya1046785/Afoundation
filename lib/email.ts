@@ -73,6 +73,7 @@ export async function sendDonationReceiptEmail(
         date: string;
         purpose: string;
         transactionId: string;
+        wants80G?: boolean;
     },
     pdfBuffer?: Buffer
 ) {

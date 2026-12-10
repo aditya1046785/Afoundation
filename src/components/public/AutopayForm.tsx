@@ -15,6 +15,7 @@ import { motion } from "framer-motion";
 import { Heart, Loader2, CheckCircle, RotateCw } from "lucide-react";
 import type { z } from "zod";
 import { usePaymentFlow } from "@/hooks/usePaymentFlow";
+import { TaxBenefitChoice } from "./TaxBenefitChoice";
 
 interface AutopayFormProps {
     purposes: string[];
@@ -55,6 +56,7 @@ export function AutopayForm({ purposes }: AutopayFormProps) {
 
     const watchedAmount = watch("amount");
     const watchedFrequency = watch("frequency");
+    const wants80G = watch("wants80G");
 
     const submitLabel =
         watchedFrequency === "WEEKLY"
@@ -86,6 +88,7 @@ export function AutopayForm({ purposes }: AutopayFormProps) {
             frequency: data.frequency,
             donorName: data.donorName.trim(),
             donorEmail: data.donorEmail.trim(),
+            wants80G: data.wants80G,
         };
 
         const donorPhone = data.donorPhone?.trim();
@@ -95,7 +98,7 @@ export function AutopayForm({ purposes }: AutopayFormProps) {
         const cleanedReferralCode = data.referralCode?.trim();
 
         if (donorPhone) payload.donorPhone = donorPhone;
-        if (donorPAN) payload.donorPAN = donorPAN.toUpperCase();
+        if (data.wants80G && donorPAN) payload.donorPAN = donorPAN.toUpperCase();
         if (purpose) payload.purpose = purpose;
         if (message) payload.message = message;
         if (cleanedReferralCode) payload.referralCode = cleanedReferralCode;
@@ -116,7 +119,8 @@ export function AutopayForm({ purposes }: AutopayFormProps) {
                 body: JSON.stringify(payload),
             });
 
-            const responseData = await res.json();
+            const responseData = await res.json().catch(() => null);
+            if (!responseData || res.status >= 500) throw new Error("We could not start your subscription. Please try again.");
             const { success: ok, data: subscriptionData, error } = responseData;
             if (!ok || !subscriptionData) {
                 throw new Error(error || "Failed to create autopay subscription");
@@ -149,7 +153,8 @@ export function AutopayForm({ purposes }: AutopayFormProps) {
                     razorpaySignature: response.razorpay_signature,
                 }),
             });
-            const verifyData = await verifyRes.json();
+            const verifyData = await verifyRes.json().catch(() => null);
+            if (!verifyData || verifyRes.status >= 500) throw new Error("We could not confirm your subscription yet. Please contact support if you were charged.");
             if (!verifyData.success) {
                 throw new Error(
                     verifyData.error || "Subscription verification failed. Please contact support."
@@ -196,7 +201,7 @@ export function AutopayForm({ purposes }: AutopayFormProps) {
                     {watchedFrequency === "WEEKLY" ? "week" : watchedFrequency === "MONTHLY" ? "month" : "year"}.
                 </p>
                 <p className="text-brand-neutral-500 text-base mb-8">
-                    A confirmation email has been sent to your registered email address.
+                    {wants80G ? "Your future donation receipts will include your 80G details." : "Your future donations will receive regular receipts."}
                 </p>
                 <Button
                     onClick={() => reset()}
@@ -348,20 +353,18 @@ export function AutopayForm({ purposes }: AutopayFormProps) {
                                 </div>
                             </div>
 
-                            <div>
-                                <Label htmlFor="donorPAN" className="text-brand-neutral-700 text-sm mb-1 block">
-                                    PAN Card (Optional, for 80G tax benefit)
-                                </Label>
-                                <Input
-                                    id="donorPAN"
-                                    placeholder="ABCDE1234F"
-                                    {...register("donorPAN")}
-                                    className="h-11 rounded-lg border-brand-neutral-200 uppercase"
-                                />
-                                {errors.donorPAN && (
-                                    <p className="text-red-500 text-sm mt-1">{errors.donorPAN.message}</p>
-                                )}
-                            </div>
+                            <TaxBenefitChoice id="autopay" value={wants80G} onChange={(value) => {
+                                setValue("wants80G", value, { shouldValidate: true });
+                                if (!value) setValue("donorPAN", "", { shouldValidate: true });
+                            }} />
+                            {errors.wants80G && <p className="text-red-500 text-sm mt-1">Please choose whether you want the 80G benefit.</p>}
+                            {wants80G && <div>
+                                <Label htmlFor="donorPAN" className="text-brand-neutral-700 text-sm mb-1 block">PAN Number *</Label>
+                                <Input id="donorPAN" placeholder="ABCDE1234F" autoComplete="off" maxLength={10}
+                                    aria-invalid={!!errors.donorPAN} {...register("donorPAN")}
+                                    className="h-11 rounded-lg border-brand-neutral-200 uppercase" />
+                                {errors.donorPAN && <p className="text-red-500 text-sm mt-1">{errors.donorPAN.message}</p>}
+                            </div>}
 
                             <div>
                                 <Label htmlFor="message" className="text-brand-neutral-700 text-sm mb-1 block">

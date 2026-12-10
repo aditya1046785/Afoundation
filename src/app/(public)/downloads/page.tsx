@@ -23,7 +23,7 @@ export default async function DownloadsPage() {
     const categories = [...new Set(documents.map((d: DownloadDoc) => d.category))];
 
     return (
-        <div className="min-h-screen bg-[#fffcf5] relative overflow-hidden font-normal pt-20">
+        <div className="interior-page min-h-screen bg-[#fffcf5] relative overflow-hidden font-normal pt-20">
             {/* Subtle global paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
@@ -69,7 +69,7 @@ export default async function DownloadsPage() {
 
                             <div className="space-y-4">
                                 {documents.filter(d => d.category === category).map((doc) => (
-                                    <div key={doc.id} className="group bg-white rounded-2xl border border-brand-neutral-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:border-brand-accent-200/60 transition-all duration-300 gap-6">
+                                    <div key={doc.id} className="interior-card group bg-white rounded-2xl border border-brand-neutral-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:border-brand-accent-200/60 transition-all duration-300 gap-6">
                                         <div className="flex items-start md:items-center gap-6">
                                             <div className="w-14 h-14 rounded-2xl bg-brand-accent-50 border border-brand-accent-100 flex items-center justify-center shrink-0 group-hover:bg-brand-accent-100 transition-colors duration-300">
                                                 <FileText className="w-6 h-6 text-brand-accent-600" />

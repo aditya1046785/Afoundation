@@ -27,6 +27,7 @@ interface ReceiptItem {
     donorEmail: string;
     donorPhone: string | null;
     donorPAN: string | null;
+    wants80G: boolean | null;
     source: "ONLINE" | "OFFLINE" | "MANUAL";
     paymentMode: string | null;
     paymentReference: string | null;
@@ -53,6 +54,7 @@ interface ManualReceiptForm {
     donorEmail: string;
     donorPhone: string;
     donorPAN: string;
+    wants80G: boolean | null;
     amount: string;
     source: "MANUAL" | "OFFLINE";
     paymentMode: "UPI" | "BANK_TRANSFER" | "CASH" | "CHEQUE" | "CARD" | "OTHER";
@@ -67,6 +69,7 @@ const EMPTY_FORM: ManualReceiptForm = {
     donorEmail: "",
     donorPhone: "",
     donorPAN: "",
+    wants80G: null,
     amount: "",
     source: "MANUAL",
     paymentMode: "CASH",
@@ -161,6 +164,10 @@ export function ReceiptsClient() {
             toast.error("Transaction ID / reference is required for non-cash payments");
             return;
         }
+        if (form.wants80G === null) {
+            toast.error("Choose whether the donor wants the 80G benefit");
+            return;
+        }
 
         setIsSubmitting(true);
         try {
@@ -168,7 +175,8 @@ export function ReceiptsClient() {
                 donorName: form.donorName.trim(),
                 donorEmail: form.donorEmail.trim(),
                 donorPhone: form.donorPhone.trim() || undefined,
-                donorPAN: form.donorPAN.trim() || undefined,
+                donorPAN: form.wants80G ? form.donorPAN.trim().toUpperCase() : undefined,
+                wants80G: form.wants80G,
                 amount: amountNumber,
                 source: form.source,
                 paymentMode: form.paymentMode,
@@ -336,7 +344,12 @@ export function ReceiptsClient() {
                                 <Input placeholder="Donor Name *" value={form.donorName} onChange={(e) => handleFormChange("donorName", e.target.value)} />
                                 <Input placeholder="Donor Email *" type="email" value={form.donorEmail} onChange={(e) => handleFormChange("donorEmail", e.target.value)} />
                                 <Input placeholder="Donor Phone" value={form.donorPhone} onChange={(e) => handleFormChange("donorPhone", e.target.value)} />
-                                <Input placeholder="PAN Number" value={form.donorPAN} onChange={(e) => handleFormChange("donorPAN", e.target.value)} />
+                                <fieldset className="rounded-lg border p-3 text-sm">
+                                    <legend className="px-1 font-medium">Does the donor want the 80G tax benefit?</legend>
+                                    <label className="mr-4 inline-flex items-center gap-2"><input type="radio" name="manual-80g" checked={form.wants80G === true} onChange={() => handleFormChange("wants80G", true)} />Yes</label>
+                                    <label className="inline-flex items-center gap-2"><input type="radio" name="manual-80g" checked={form.wants80G === false} onChange={() => setForm((current) => ({ ...current, wants80G: false, donorPAN: "" }))} />No</label>
+                                </fieldset>
+                                {form.wants80G && <Input placeholder="PAN Number *" aria-label="PAN Number" maxLength={10} required value={form.donorPAN} onChange={(e) => handleFormChange("donorPAN", e.target.value)} />}
                                 <Input placeholder="Amount (INR) *" type="number" min="1" value={form.amount} onChange={(e) => handleFormChange("amount", e.target.value)} />
                                 <Input placeholder="Purpose" value={form.purpose} onChange={(e) => handleFormChange("purpose", e.target.value)} />
                                 <Select value={form.source} onValueChange={(value: "MANUAL" | "OFFLINE") => handleFormChange("source", value)}>

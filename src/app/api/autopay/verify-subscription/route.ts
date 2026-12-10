@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { verifyRazorpaySignature } from "@/lib/razorpay";
+import crypto from "node:crypto";
 
 // POST — Verify autopay subscription payment
 export async function POST(request: NextRequest) {
@@ -8,7 +8,7 @@ export async function POST(request: NextRequest) {
         const body = await request.json();
         const { subscriptionId, razorpayPaymentId, razorpaySignature } = body;
 
-        if (!subscriptionId || !razorpayPaymentId || !razorpaySignature) {
+        if (![subscriptionId, razorpayPaymentId, razorpaySignature].every((value) => typeof value === "string" && value.length > 0)) {
             return NextResponse.json(
                 { success: false, error: "Missing required fields" },
                 { status: 400 }
@@ -27,9 +27,22 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Verify signature (optional - Razorpay handles this)
-        // In production, you should verify the signature
-        // const isValid = verifyRazorpaySignature(subscription.razorpaySubscriptionId!, razorpayPaymentId, razorpaySignature);
+        const secret = process.env.RAZORPAY_KEY_SECRET;
+        if (!secret || !subscription.razorpaySubscriptionId) {
+            console.error("Missing Razorpay subscription verification configuration");
+            return NextResponse.json({ success: false, error: "Could not verify subscription" }, { status: 500 });
+        }
+        const expectedSignature = crypto.createHmac("sha256", secret)
+            .update(`${razorpayPaymentId}|${subscription.razorpaySubscriptionId}`)
+            .digest("hex");
+        const expected = Buffer.from(expectedSignature, "hex");
+        const received = Buffer.from(razorpaySignature, "hex");
+        if (received.length !== expected.length || !crypto.timingSafeEqual(received, expected)) {
+            return NextResponse.json({ success: false, error: "Invalid payment signature" }, { status: 400 });
+        }
+
+        const existingDonation = await prisma.donation.findFirst({ where: { razorpayPaymentId }, select: { id: true } });
+        if (existingDonation) return NextResponse.json({ success: true, data: { subscriptionId, status: subscription.status } });
 
         // Update subscription status to ACTIVE if not already
         const updatedSubscription = await prisma.autopaySubscription.update({
@@ -62,6 +75,7 @@ export async function POST(request: NextRequest) {
                 donorEmail: subscription.donorEmail,
                 donorPhone: subscription.donorPhone,
                 donorPAN: subscription.donorPAN,
+                wants80G: subscription.wants80G ?? Boolean(subscription.donorPAN),
                 purpose: subscription.purpose || "Autopay Recurring Donation",
                 message: subscription.message,
                 memberId: subscription.memberId,
@@ -87,9 +101,8 @@ export async function POST(request: NextRequest) {
         });
     } catch (error) {
         console.error("Error verifying autopay subscription:", error);
-        const errorMessage = error instanceof Error ? error.message : "Failed to verify subscription";
         return NextResponse.json(
-            { success: false, error: errorMessage },
+            { success: false, error: "Could not verify subscription. Please contact support if you were charged." },
             { status: 500 }
         );
     }

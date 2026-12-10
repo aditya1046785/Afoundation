@@ -16,6 +16,7 @@ import { Heart, Loader2, CheckCircle } from "lucide-react";
 import type { z } from "zod";
 import { usePaymentFlow } from "@/hooks/usePaymentFlow";
 import { crowdfundingCauses } from "./home/crowdfundingData";
+import { TaxBenefitChoice } from "./TaxBenefitChoice";
 
 interface DonateFormProps {
     presetAmounts: number[];
@@ -43,6 +44,7 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
     });
 
     const watchedAmount = watch("amount");
+    const wants80G = watch("wants80G");
     const referralCode = searchParams.get("ref")?.trim() || "";
     const campaignId = searchParams.get("campaign")?.trim() || "";
     const campaignTitle = searchParams.get("campaignTitle")?.trim() || "";
@@ -95,6 +97,9 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
             sessionStorage.removeItem("nirashray-quick-donation");
             const donor: unknown = JSON.parse(stored);
             if (!donor || typeof donor !== "object") return;
+            if (typeof (donor as Record<string, unknown>).wants80G === "boolean") {
+                setValue("wants80G", (donor as { wants80G: boolean }).wants80G);
+            }
             for (const field of ["donorName", "donorPhone", "donorEmail", "donorPAN"] as const) {
                 const value = (donor as Record<string, unknown>)[field];
                 if (typeof value === "string") setValue(field, value);
@@ -113,6 +118,7 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
             amount: data.amount,
             donorName: data.donorName.trim(),
             donorEmail: data.donorEmail.trim(),
+            wants80G: data.wants80G,
         };
 
         const donorPhone = data.donorPhone?.trim();
@@ -122,7 +128,7 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
         const cleanedReferralCode = data.referralCode?.trim();
 
         if (donorPhone) payload.donorPhone = donorPhone;
-        if (donorPAN) payload.donorPAN = donorPAN.toUpperCase();
+        if (data.wants80G && donorPAN) payload.donorPAN = donorPAN.toUpperCase();
         if (purpose) payload.purpose = purpose;
         if (message) payload.message = message;
         if (cleanedReferralCode) payload.referralCode = cleanedReferralCode;
@@ -154,7 +160,8 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
                 body: JSON.stringify(payload),
             });
 
-            const responseData = await res.json();
+            const responseData = await res.json().catch(() => null);
+            if (!responseData || res.status >= 500) throw new Error("We could not start your payment. Please try again.");
             const { success: ok, data: orderData, error } = responseData;
             if (!ok || !orderData) {
                 throw new Error(error || "Failed to create order");
@@ -185,7 +192,8 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(response),
             });
-            const verifyData = await verifyRes.json();
+            const verifyData = await verifyRes.json().catch(() => null);
+            if (!verifyData || verifyRes.status >= 500) throw new Error("We could not confirm your payment yet. Please contact support if you were charged.");
 
             if (!verifyData.success) {
                 throw new Error(verifyData.error || "Payment verification failed. Please contact support.");
@@ -234,7 +242,7 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
                 </div>
                 <h2 className="font-serif text-4xl font-bold text-brand-neutral-800 mb-4 tracking-tight">Thank You!</h2>
                 <p className="text-brand-neutral-500 text-lg mb-10 font-normal leading-relaxed max-w-md mx-auto">
-                    Your generous donation has been securely received. An official 80G receipt has been sent directly to your email address.
+                    Your donation has been securely received. {wants80G ? "Your 80G receipt" : "Your donation receipt"} is available for download, and we will email it if delivery is available.
                 </p>
                 <Button
                     onClick={() => reset()}
@@ -355,10 +363,18 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
                         <Input {...register("donorPhone")} type="tel" placeholder="10-digit mobile" className="h-12 rounded-xl bg-brand-neutral-50/50 border-brand-neutral-200 focus-visible:ring-brand-accent-500" />
                         {errors.donorPhone && <p className="text-red-500 text-xs mt-1.5 font-medium">{errors.donorPhone.message}</p>}
                     </div>
-                    <div>
-                        <Label className="text-xs font-semibold text-brand-neutral-500 mb-2 block tracking-widest uppercase">PAN Card (For 80G)</Label>
-                        <Input {...register("donorPAN")} placeholder="ABCDE1234F" className="uppercase h-12 rounded-xl bg-brand-neutral-50/50 border-brand-neutral-200 focus-visible:ring-brand-accent-500" />
+                    <div className="sm:col-span-2">
+                        <TaxBenefitChoice id="donation" value={wants80G} onChange={(value) => {
+                            setValue("wants80G", value, { shouldValidate: true });
+                            if (!value) setValue("donorPAN", "", { shouldValidate: true });
+                        }} />
+                        {errors.wants80G && <p className="text-red-500 text-xs mt-1.5 font-medium">Please choose whether you want the 80G benefit.</p>}
                     </div>
+                    {wants80G && <div className="sm:col-span-2">
+                        <Label htmlFor="donation-pan" className="text-xs font-semibold text-brand-neutral-500 mb-2 block tracking-widest uppercase">PAN Number *</Label>
+                        <Input id="donation-pan" {...register("donorPAN")} placeholder="ABCDE1234F" autoComplete="off" maxLength={10} aria-invalid={!!errors.donorPAN} className="uppercase h-12 rounded-xl bg-brand-neutral-50/50 border-brand-neutral-200 focus-visible:ring-brand-accent-500" />
+                        {errors.donorPAN && <p className="text-red-500 text-xs mt-1.5 font-medium">{errors.donorPAN.message}</p>}
+                    </div>}
                     <div className="sm:col-span-2">
                         <Label className="text-xs font-semibold text-brand-neutral-500 mb-2 block tracking-widest uppercase">Personal Message (Optional)</Label>
                         <Textarea {...register("message")} placeholder="Add a note to your donation..." rows={3} className="rounded-xl bg-brand-neutral-50/50 border-brand-neutral-200 focus-visible:ring-brand-accent-500 resize-none" />

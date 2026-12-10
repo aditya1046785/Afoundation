@@ -30,7 +30,7 @@ export default async function AlbumPage({ params }: Props) {
     if (!album) notFound();
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden">
+        <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden">
             {/* Background Texture */}
             <div className="fixed inset-0 pointer-events-none opacity-[0.03] mix-blend-multiply transition-opacity duration-1000" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }} />
 
@@ -55,9 +55,9 @@ export default async function AlbumPage({ params }: Props) {
                 ) : (
                     <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
                         {album.photos.map((photo) => (
-                            <div key={photo.id} className="break-inside-avoid group bg-white p-3 rounded-lg shadow-xl shadow-brand-neutral-200/50 border border-brand-neutral-100 relative overflow-hidden transition-all duration-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-accent-900/10">
+                            <div key={photo.id} className="interior-card break-inside-avoid group bg-white p-3 rounded-lg shadow-xl shadow-brand-neutral-200/50 border border-brand-neutral-100 relative overflow-hidden transition-all duration-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-accent-900/10">
                                 <div className="absolute inset-0 bg-gradient-to-br from-brand-accent-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-10" />
-                                <div className="relative overflow-hidden rounded border border-brand-neutral-100">
+                                <div className="interior-photo interior-photo--alternate relative overflow-hidden rounded border border-brand-neutral-100">
                                     <Image
                                         src={photo.imageUrl}
                                         alt={photo.caption || album.title}

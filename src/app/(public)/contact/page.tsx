@@ -13,7 +13,7 @@ export default async function ContactPage() {
     const settings = await getAllSiteSettings();
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
+        <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
             {/* Subtle paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
@@ -45,7 +45,7 @@ export default async function ContactPage() {
             <div className="container mx-auto px-6 max-w-7xl py-20 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                     {/* Contact Form Container Area */}
-                    <div className="lg:col-span-7 xl:col-span-8 bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-white p-8 md:p-12 relative overflow-hidden group">
+                    <div className="interior-card lg:col-span-7 xl:col-span-8 bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-white p-8 md:p-12 relative overflow-hidden group">
                         <div className="absolute top-[-20%] left-[-10%] w-[400px] h-[400px] bg-brand-accent-50/50 rounded-full blur-[80px] pointer-events-none" />
                         <div className="relative z-10">
                             <h2 className="font-serif text-3xl font-bold text-brand-neutral-800 mb-8 tracking-tight">Send a Message</h2>
@@ -69,7 +69,7 @@ export default async function ContactPage() {
                             const iconColor = isAmber ? "text-brand-accent-500" : "text-brand-neutral-600";
 
                             return (
-                                <div key={item.label} className="group bg-white rounded-3xl shadow-[0_4px_20px_rgb(0,0,0,0.02)] p-6 border border-brand-neutral-100 hover:shadow-[0_8px_30px_rgb(0,0,0,0.05)] transition-all duration-300">
+                                <div key={item.label} className="interior-card group bg-white rounded-3xl shadow-[0_4px_20px_rgb(0,0,0,0.02)] p-6 border border-brand-neutral-100 hover:shadow-[0_8px_30px_rgb(0,0,0,0.05)] transition-all duration-300">
                                     <div className="flex items-start gap-5">
                                         <div className={`w-14 h-14 rounded-2xl ${iconBg} border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300`}>
                                             <Icon className={`w-6 h-6 ${iconColor}`} />

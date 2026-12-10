@@ -1,0 +1,225 @@
+/* Interior routes borrow the homepage's palette, editorial type and layered surfaces.
+   All rules are scoped so the homepage keeps its own composition. */
+.interior-page {
+  --interior-cream: #fff2db;
+  --interior-sage: #e7eedf;
+  --interior-paper: #fffaf0;
+  --interior-green: #073d2d;
+  --interior-ink: #344d40;
+  --interior-rust: #a83d16;
+  background: var(--interior-sage) !important;
+  color: var(--interior-ink);
+  font-family: var(--font-home-body), sans-serif;
+  isolation: isolate;
+}
+
+.interior-page > :is(div, header):nth-child(2) {
+  z-index: 1;
+  background: radial-gradient(ellipse at 84% 25%, #c5d7b880, transparent 54%),
+    radial-gradient(ellipse at 9% 14%, #f9d7aa99, transparent 55%),
+    var(--interior-cream) !important;
+  border: 0;
+  border-radius: 0 0 64px 64px;
+  box-shadow: 0 18px 40px -35px #002b2280;
+}
+
+.interior-page > :is(div, header):nth-child(2) h1 {
+  color: var(--interior-green);
+  font-family: var(--font-home-heading), Georgia, serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.interior-page > :is(div, header):nth-child(2) p:not([class*="absolute"]) {
+  color: var(--interior-ink);
+}
+
+.interior-page > :is(div, header):nth-child(2) p:first-child,
+.interior-page > :is(div, header):nth-child(2) a:first-child {
+  color: var(--interior-rust);
+}
+
+.interior-page > .container,
+.interior-page > article.container,
+.interior-page > section.container {
+  position: relative;
+  z-index: 0;
+}
+
+.interior-page :is(h2, h3):not(.text-white) {
+  font-family: var(--font-home-heading), Georgia, serif;
+  text-wrap: balance;
+}
+
+.interior-page :is(input, textarea, select) {
+  border-color: #c3d0c3;
+  border-radius: 12px;
+  background-color: #fffdf7;
+}
+
+.interior-page :is(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--interior-rust);
+  outline-offset: 3px;
+}
+
+.interior-page :is(button, a[class*="bg-"]):not([class*="rounded-full"]) {
+  border-radius: 12px;
+  transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.interior-page :is(button, a[class*="bg-"]):not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.interior-page :is(article, .interior-card) {
+  scroll-margin-top: 140px;
+}
+
+.interior-page .interior-card {
+  background: var(--interior-paper);
+  border: 1px solid #d5dfce;
+  border-radius: 28px;
+  box-shadow: 0 24px 40px -30px #002b2266, 0 5px 16px -10px #002b222e;
+}
+
+.interior-page .interior-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 48% 48% 8px 8px;
+  box-shadow: 0 28px 38px -25px #002b2299, 0 8px 16px -10px #002b2255;
+}
+
+.interior-page .interior-photo img {
+  filter: saturate(.88) contrast(1.04);
+  transition: transform 700ms ease, filter 700ms ease;
+}
+
+.interior-page .interior-photo:hover img {
+  filter: saturate(1) contrast(1.02);
+}
+
+.interior-page .group:nth-child(even) .interior-photo,
+.interior-page .interior-photo--alternate {
+  border-radius: 8px 64px 8px 64px;
+}
+
+.interior-page .interior-photo[style*="mask-image"] {
+  aspect-ratio: 4 / 5;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+.interior-page .prose,
+.interior-page .prose-ngo {
+  color: var(--interior-ink);
+}
+
+.interior-page .prose :is(h1, h2, h3),
+.interior-page .prose-ngo :is(h1, h2, h3) {
+  color: var(--interior-green);
+  font-family: var(--font-home-heading), Georgia, serif;
+}
+
+.interior-page .prose :is(a, blockquote),
+.interior-page .prose-ngo a {
+  color: var(--interior-rust);
+}
+
+/* About's full-width chapters use the same overlapping section rhythm. */
+.interior-page > section:not(.container) {
+  position: relative;
+  z-index: 2;
+  margin-top: -40px;
+  padding-top: 120px;
+  border-radius: 56px 56px 0 0;
+  box-shadow: 0 -12px 36px -30px #001c1580;
+}
+
+.interior-page > section:not(.container):nth-of-type(1) { background: #e7eedf; }
+.interior-page > section:not(.container):nth-of-type(2) { background: #fffaf0; }
+.interior-page > section:not(.container):nth-of-type(3) { background: #eee9f3; }
+.interior-page > section:not(.container):nth-of-type(4) { background: #173e34; }
+
+.interior-page > section:not(.container):nth-of-type(4) :is(h2, p, span) {
+  color: #fff6df;
+}
+
+.interior-standalone,
+.auth-theme {
+  background: radial-gradient(ellipse at 82% 20%, #c5d7b880, transparent 54%),
+    radial-gradient(ellipse at 12% 80%, #f9d7aa88, transparent 55%), #fff2db !important;
+  font-family: var(--font-home-body), sans-serif;
+}
+
+.site-state {
+  background: radial-gradient(ellipse at 80% 20%, #c5d7b880, transparent 55%), #fff2db;
+  color: #344d40;
+  font-family: var(--font-home-body), sans-serif;
+}
+
+.site-state-card {
+  background: #fffaf0;
+  border: 1px solid #d5dfce;
+  border-radius: 32px;
+  box-shadow: 0 30px 60px -35px #002b2280;
+}
+
+.auth-theme > div:last-child > div[class*="bg-white"],
+.interior-standalone > div:last-child > div[class*="bg-white"] {
+  background: #fffaf0;
+  border: 1px solid #d5dfce;
+  border-radius: 32px;
+  box-shadow: 0 30px 60px -35px #002b2280;
+}
+
+.auth-theme :is(input, textarea, select) {
+  background: #fffdf7;
+  border-color: #c3d0c3;
+  border-radius: 12px;
+}
+
+.auth-theme :is(a, button, input, textarea, select):focus-visible,
+.interior-standalone :is(a, button):focus-visible {
+  outline: 2px solid #a83d16;
+  outline-offset: 3px;
+}
+
+.workspace-theme {
+  font-family: var(--font-home-body), sans-serif;
+  background: #e7eedf;
+}
+
+.workspace-theme > div > main {
+  background: radial-gradient(ellipse at 88% 4%, #fff2db99, transparent 48%), #e7eedf;
+}
+
+.workspace-theme main :is(h1, h2, h3) {
+  font-family: var(--font-home-heading), Georgia, serif;
+}
+
+.workspace-theme main > div > section:first-child,
+.workspace-theme main [data-slot="card"] {
+  border-radius: 24px;
+  box-shadow: 0 20px 38px -28px #002b2266;
+}
+
+.workspace-theme main :is(button, input, textarea, select):focus-visible {
+  outline: 2px solid #a83d16;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .interior-page > :is(div, header):nth-child(2) { border-radius: 0 0 40px 40px; }
+  .interior-page > section:not(.container) { margin-top: -24px; padding-top: 88px; border-radius: 40px 40px 0 0; }
+  .interior-page .interior-photo--alternate { border-radius: 8px 48px 8px 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interior-page .interior-photo img,
+  .interior-page :is(button, a[class*="bg-"]) { transition: none; }
+  .interior-page :is(button, a[class*="bg-"]):hover { transform: none; }
+}
+
+@media print {
+  .interior-page > section:not(.container) { margin-top: 0; padding-top: 32px; border-radius: 0; }
+}

@@ -134,6 +134,7 @@ export async function GET(request: NextRequest) {
         donorEmail: row.donorEmail,
         donorPhone: row.donorPhone,
         donorPAN: row.donorPAN,
+        wants80G: row.wants80G,
         source: row.source,
         paymentMode: row.paymentMode,
         paymentReference: row.paymentReference || row.razorpayPaymentId || row.razorpayOrderId || null,
@@ -196,7 +197,7 @@ export async function POST(request: NextRequest) {
 
         const data = validation.data;
         const donorPhone = normalizeOptionalString(data.donorPhone);
-        const donorPAN = normalizeOptionalString(data.donorPAN);
+        const donorPAN = data.wants80G ? normalizeOptionalString(data.donorPAN)?.toUpperCase() : null;
         const purpose = normalizeOptionalString(data.purpose);
         const notes = normalizeOptionalString(data.notes);
         const receivedBy = normalizeOptionalString(data.receivedBy) || session.user.name || null;
@@ -264,6 +265,7 @@ export async function POST(request: NextRequest) {
                 donorEmail: data.donorEmail,
                 donorPhone,
                 donorPAN,
+                wants80G: data.wants80G,
                 memberId,
                 referrerMemberId,
                 receiptNumber,

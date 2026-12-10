@@ -18,6 +18,7 @@ interface DonationReceiptProps {
     purpose: string;
     date: string;
     transactionId: string;
+    wants80G?: boolean;
 }
 
 export function DonationReceiptEmail({
@@ -27,6 +28,7 @@ export function DonationReceiptEmail({
     purpose,
     date,
     transactionId,
+    wants80G,
 }: DonationReceiptProps) {
     return (
         <Html>
@@ -62,9 +64,9 @@ export function DonationReceiptEmail({
                             <Text style={detailValue}>{transactionId}</Text>
                         </Section>
 
-                        <Text style={textStyle}>
+                        {wants80G && <Text style={textStyle}>
                             This receipt is eligible for tax exemption under Section 80G of the Income Tax Act.
-                        </Text>
+                        </Text>}
 
                         <Text style={footerTextStyle}>
                             With gratitude,<br />

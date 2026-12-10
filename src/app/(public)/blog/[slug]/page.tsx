@@ -38,7 +38,7 @@ export default async function BlogPostPage({ params }: Props) {
     });
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden">
+        <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden">
             {/* Background Texture */}
             <div className="fixed inset-0 pointer-events-none opacity-[0.03] mix-blend-multiply transition-opacity duration-1000" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }} />
 
@@ -75,7 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
             {post.featuredImage && (
                 <div className="container mx-auto px-4 max-w-5xl -mt-16 relative z-20">
                     <div className="bg-white p-3 rounded-2xl shadow-2xl shadow-brand-neutral-900/10 border border-brand-neutral-100 transform -rotate-1 hover:rotate-0 transition-transform duration-700">
-                        <div className="rounded-xl overflow-hidden aspect-video relative border border-brand-neutral-100">
+                        <div className="interior-photo interior-photo--alternate rounded-xl overflow-hidden aspect-video relative border border-brand-neutral-100">
                             <Image src={post.featuredImage} alt={post.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 1000px" preload />
                         </div>
                     </div>

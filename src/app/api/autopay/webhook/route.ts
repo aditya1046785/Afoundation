@@ -251,6 +251,7 @@ export async function POST(request: NextRequest) {
                                         donorEmail: subscription.donorEmail,
                                         donorPhone: subscription.donorPhone,
                                         donorPAN: subscription.donorPAN,
+                                        wants80G: subscription.wants80G ?? Boolean(subscription.donorPAN),
                                         purpose: subscription.purpose || `Autopay ${subscription.frequency.toLowerCase()} donation`,
                                         message: subscription.message,
                                         memberId: subscription.memberId,
@@ -274,6 +275,7 @@ export async function POST(request: NextRequest) {
                                             date: new Date().toISOString(),
                                             purpose: subscription.purpose || "Autopay Donation",
                                             transactionId: paymentId,
+                                            wants80G: subscription.wants80G ?? Boolean(subscription.donorPAN),
                                         });
                                     } catch (emailErr) {
                                         console.error("[Webhook] Failed to send receipt email:", emailErr);

@@ -31,7 +31,7 @@ export default async function PendingApprovalPage() {
     }
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] flex items-center justify-center p-4 relative overflow-hidden font-normal">
+        <div className="interior-standalone min-h-screen bg-[#fcf9f4] flex items-center justify-center p-4 relative overflow-hidden font-normal">
             <div className="absolute inset-0 opacity-[0.22] pointer-events-none mix-blend-multiply" style={{
                 backgroundImage: `radial-gradient(circle at 20% 20%, rgba(251,191,36,0.25), transparent 30%), radial-gradient(circle at 80% 30%, rgba(59,130,246,0.18), transparent 28%), radial-gradient(circle at 50% 80%, rgba(16,185,129,0.16), transparent 30%)`,
             }} />

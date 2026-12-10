@@ -32,7 +32,7 @@ export default async function EventsPage() {
 
     const EventCard = ({ event, isPast }: { event: EventType; isPast?: boolean }) => (
         <div className={`group flex flex-col pt-4 ${isPast ? "opacity-75 hover:opacity-100 transition-opacity" : ""}`}>
-            <div className={`aspect-[4/3] relative bg-[#fcf9f4] ${isPast ? "rounded-2xl grayscale hover:grayscale-0 transition-all" : "rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-4 border-white group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] group-hover:-translate-y-2"} overflow-hidden mb-8 transition-all duration-500`}>
+            <div className={`interior-photo aspect-[4/3] relative bg-[#fcf9f4] ${isPast ? "rounded-2xl grayscale hover:grayscale-0 transition-all" : "rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-4 border-white group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] group-hover:-translate-y-2"} overflow-hidden mb-8 transition-all duration-500`}>
                 {event.image ? (
                     <Image src={event.image} alt={event.title} fill className={`object-cover ${isPast ? "" : "group-hover:scale-105 transition-transform duration-700 ease-out"}`} sizes="(max-width: 768px) 100vw, 33vw" />
                 ) : (
@@ -61,14 +61,14 @@ export default async function EventsPage() {
                 )}
                 {!isPast && event.endDate && <>
                     <p className="mb-3 text-sm text-slate-500">Ends {event.endDate.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</p>
-                    <a href={`/donate?event=${encodeURIComponent(event.id)}`} className="mb-4 inline-block rounded-xl bg-[#18243c] px-5 py-3 text-center font-semibold text-white">Donate ₹{event.minimumDonation.toLocaleString("en-IN")} or more & join</a>
+                    <a href={`/donate?event=${encodeURIComponent(event.id)}`} className="mb-4 inline-block rounded-xl bg-[#073d2d] px-5 py-3 text-center font-semibold text-white">Donate ₹{event.minimumDonation.toLocaleString("en-IN")} or more & join</a>
                 </>}
             </div>
         </div>
     );
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
+        <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
             {/* Subtle global paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"

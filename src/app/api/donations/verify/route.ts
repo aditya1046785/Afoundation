@@ -149,6 +149,7 @@ export async function POST(request: NextRequest) {
             date: (updatedDonation.paidAt || now).toISOString(),
             purpose: updatedDonation.purpose || "General Donation",
             transactionId: razorpay_payment_id,
+            wants80G: updatedDonation.wants80G === true,
         });
 
         return NextResponse.json({

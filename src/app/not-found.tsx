@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
     return (
-        <div className="min-h-screen bg-white flex items-center justify-center">
-            <div className="text-center max-w-md mx-auto px-4">
+        <div className="site-state min-h-screen flex items-center justify-center px-4">
+            <div className="site-state-card text-center max-w-md mx-auto px-8 py-12">
                 <div className="mb-8">
                     <span className="text-8xl font-serif font-bold text-gradient">404</span>
                 </div>
@@ -17,7 +17,7 @@ export default function NotFound() {
                 </p>
                 <div className="flex items-center justify-center gap-3">
                     <Link href="/">
-                        <Button className="bg-blue-800 hover:bg-blue-900 text-white">
+                        <Button className="bg-[#073d2d] hover:bg-[#175846] text-white">
                             <Home className="w-4 h-4 mr-2" /> Go Home
                         </Button>
                     </Link>

@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import Image from "@/components/ui/site-image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Calendar, Clock, Search, Tag, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -23,25 +22,30 @@ export default function BlogPage() {
     const [loading, setLoading] = useState(true);
     const pageSize = 9;
 
-    const fetchPosts = useCallback(async () => {
-        setLoading(true);
+    useEffect(() => {
+        const controller = new AbortController();
         const params = new URLSearchParams({ page: page.toString(), pageSize: pageSize.toString() });
-        const res = await fetch(`/api/blog?${params}`);
-        const data = await res.json();
-        if (data.success) {
-            setPosts(data.data.posts);
-            setTotal(data.data.total);
-        }
-        setLoading(false);
+        fetch(`/api/blog?${params}`, { signal: controller.signal })
+            .then((res) => res.json())
+            .then((data) => {
+                if (data.success) {
+                    setPosts(data.data.posts);
+                    setTotal(data.data.total);
+                }
+                setLoading(false);
+            })
+            .catch((error) => {
+                if (error instanceof DOMException && error.name === "AbortError") return;
+                setLoading(false);
+            });
+        return () => controller.abort();
     }, [page]);
-
-    useEffect(() => { fetchPosts(); }, [fetchPosts]);
 
     const totalPages = Math.ceil(total / pageSize);
     const filtered = search ? posts.filter(p => p.title.toLowerCase().includes(search.toLowerCase())) : posts;
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
+        <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
             {/* Subtle global paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
@@ -98,16 +102,13 @@ export default function BlogPage() {
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                        {filtered.map((post, idx) => (
-                            <motion.article
+                        {filtered.map((post) => (
+                            <article
                                 key={post.id}
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: idx * 0.1, duration: 0.8 }}
                                 className="group flex flex-col"
                             >
                                 {/* Artistic Floating Image */}
-                                <div className="aspect-[4/3] relative bg-[#fcf9f4] rounded-2xl overflow-hidden mb-8 shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-4 border-white group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] group-hover:-translate-y-2 transition-all duration-500">
+                                <div className="interior-photo aspect-[4/3] relative bg-[#fcf9f4] rounded-2xl overflow-hidden mb-8 shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-4 border-white group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] group-hover:-translate-y-2 transition-all duration-500">
                                     {post.featuredImage ? (
                                         <Image src={post.featuredImage} alt={post.title} fill
                                             className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
@@ -142,7 +143,7 @@ export default function BlogPage() {
                                         </Link>
                                     </div>
                                 </div>
-                            </motion.article>
+                            </article>
                         ))}
                     </div>
                 )}
@@ -153,7 +154,7 @@ export default function BlogPage() {
                          <Button
                             variant="ghost"
                             className="rounded-[8px] border border-brand-neutral-200 hover:border-brand-neutral-800 text-brand-neutral-600 hover:bg-transparent"
-                            onClick={() => setPage(p => Math.max(1, p - 1))}
+                            onClick={() => { setLoading(true); setPage(p => Math.max(1, p - 1)); }}
                             disabled={page === 1}
                         >
                             Previous
@@ -162,7 +163,7 @@ export default function BlogPage() {
                         <Button
                             variant="ghost"
                             className="rounded-[8px] border border-brand-neutral-200 hover:border-brand-neutral-800 text-brand-neutral-600 hover:bg-transparent"
-                            onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+                            onClick={() => { setLoading(true); setPage(p => Math.min(totalPages, p + 1)); }}
                             disabled={page === totalPages}
                         >
                             Next

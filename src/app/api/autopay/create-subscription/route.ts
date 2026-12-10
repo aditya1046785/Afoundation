@@ -157,6 +157,7 @@ export async function POST(request: NextRequest) {
             donorEmail,
             donorPhone,
             donorPAN,
+            wants80G,
             purpose,
             message,
             referralCode,
@@ -237,7 +238,8 @@ export async function POST(request: NextRequest) {
                 donorName: normalizedName,
                 donorEmail: normalizedEmail,
                 donorPhone: normalizedPhone,
-                donorPAN,
+                donorPAN: wants80G ? donorPAN!.trim().toUpperCase() : null,
+                wants80G,
                 amount,
                 frequency: frequency as "WEEKLY" | "MONTHLY",
                 currency: "INR",
@@ -267,9 +269,8 @@ export async function POST(request: NextRequest) {
         });
     } catch (error) {
         console.error("Error creating autopay subscription:", error);
-        const errorMessage = getErrorMessage(error);
         return NextResponse.json(
-            { success: false, error: errorMessage },
+            { success: false, error: "We could not create your subscription. Please try again." },
             { status: 500 }
         );
     }

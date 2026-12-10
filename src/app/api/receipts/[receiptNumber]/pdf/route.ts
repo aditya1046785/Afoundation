@@ -18,7 +18,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<Pa
         return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
     }
 
-    const donation = (await prisma.donation.findUnique({
+    const donation = await prisma.donation.findUnique({
         where: { receiptNumber },
         select: {
             receiptNumber: true,
@@ -26,8 +26,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<Pa
             donorEmail: true,
             donorPhone: true,
             donorPAN: true,
+            wants80G: true,
             amount: true,
             purpose: true,
+            paymentMode: true,
             status: true,
             paymentReference: true,
             razorpayPaymentId: true,
@@ -35,7 +37,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<Pa
             paidAt: true,
             createdAt: true,
         },
-    } as any)) as any;
+    });
 
     if (!donation) {
         return NextResponse.json({ success: false, error: "Receipt not found" }, { status: 404 });
@@ -54,8 +56,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<Pa
         donorEmail: donation.donorEmail,
         donorPhone: donation.donorPhone,
         donorPAN: donation.donorPAN,
+        wants80G: donation.wants80G === true,
         amount: donation.amount,
         purpose: donation.purpose,
+        paymentMode: donation.paymentMode,
         transactionId: donation.paymentReference || donation.razorpayPaymentId || donation.razorpayOrderId || null,
         date: donation.paidAt || donation.createdAt,
     });

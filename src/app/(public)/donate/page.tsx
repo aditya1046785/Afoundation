@@ -18,7 +18,7 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
     const purposes = (settings.donate_purposes || "General Fund").split(",");
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
+        <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
             {/* Subtle paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
@@ -58,7 +58,7 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
                     {/* Sidebar */}
                     <div className="lg:col-span-5 xl:col-span-4 space-y-8">
                         {/* Trust badges */}
-                        <div className="bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-8 border border-white/50 relative overflow-hidden group hover:bg-white/80 transition-all duration-500">
+                        <div className="interior-card bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-8 border border-white/50 relative overflow-hidden group hover:bg-white/80 transition-all duration-500">
                             <div className="absolute -right-10 -top-10 w-40 h-40 bg-brand-accent-50 rounded-full blur-3xl group-hover:bg-brand-accent-100 transition-colors duration-500" />
                             <h3 className="font-serif text-2xl font-bold text-brand-neutral-800 mb-6 flex items-center gap-3 relative z-10">
                                 <Shield className="w-6 h-6 text-brand-accent-500" />
@@ -81,7 +81,7 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
                         </div>
 
                         {/* Bank details for manual transfer */}
-                        <div className="bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-8 border border-white/50 relative overflow-hidden group hover:bg-white/80 transition-all duration-500">
+                        <div className="interior-card bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-8 border border-white/50 relative overflow-hidden group hover:bg-white/80 transition-all duration-500">
                             <h3 className="font-serif text-2xl font-bold text-brand-neutral-800 mb-4 flex items-center gap-3 relative z-10">
                                 <FileText className="w-6 h-6 text-brand-accent-500" />
                                 Offline Donation

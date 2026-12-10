@@ -14,7 +14,7 @@ export default async function AboutPage() {
     const settings = await getAllSiteSettings();
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-24">
+        <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-24">
             {/* Subtle global paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
@@ -54,7 +54,7 @@ export default async function AboutPage() {
                         <div className="lg:col-span-6 flex justify-center">
                             {/* SVG Masked Image */}
                             <div
-                                className="relative w-full aspect-square max-w-lg"
+                                className="interior-photo relative w-full aspect-square max-w-lg"
                                 style={{
                                     WebkitMaskImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M39.6,-66.6C52.4,-57.4,64.8,-47.9,73.1,-35.1C81.4,-22.4,85.6,-6.4,84.1,9.4C82.7,25.3,75.6,41,64.2,52C52.9,63.1,37.3,69.5,21.9,73.8C6.6,78.2,-8.6,80.6,-22.8,77C-37,73.4,-50.2,63.8,-61.6,51.8C-73,39.9,-82.6,25.6,-86.3,10C-90.1,-5.5,-88,-22.3,-79.6,-36.1C-71.1,-49.9,-56.3,-60.7,-41.8,-69.1C-27.4,-77.6,-13.7,-83.8,-0.2,-83.4C13.2,-83.1,26.8,-75.9,39.6,-66.6Z' transform='translate(100 100)' /%3E%3C/svg%3E")`,
                                     WebkitMaskSize: "contain",
@@ -112,7 +112,7 @@ export default async function AboutPage() {
                         ].map((item, idx) => {
                             const Icon = item.icon;
                             return (
-                                <div key={item.title} className="relative group p-10 bg-white/40 backdrop-blur-md rounded-2xl border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.02)] transition-all duration-500 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:bg-white/80">
+                                <div key={item.title} className="interior-card relative group p-10 bg-white/40 backdrop-blur-md rounded-2xl border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.02)] transition-all duration-500 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:bg-white/80">
                                     <div className="absolute -top-10 -right-4 font-serif text-[120px] font-bold text-brand-neutral-900/[0.03] select-none group-hover:-translate-y-2 transition-transform duration-500">
                                         0{idx + 1}
                                     </div>
@@ -150,7 +150,7 @@ export default async function AboutPage() {
                         ].map((item) => {
                             const Icon = item.icon;
                             return (
-                                <div key={item.text} className="flex items-start gap-5 p-6 rounded-2xl bg-white border border-brand-neutral-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_4px_20px_rgb(0,0,0,0.05)] transition-all duration-300">
+                                <div key={item.text} className="interior-card flex items-start gap-5 p-6 rounded-2xl bg-white border border-brand-neutral-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_4px_20px_rgb(0,0,0,0.05)] transition-all duration-300">
                                     <div className="w-10 h-10 rounded-full bg-brand-accent-50 flex items-center justify-center shrink-0">
                                         <Icon className="w-5 h-5 text-brand-accent-500" />
                                     </div>

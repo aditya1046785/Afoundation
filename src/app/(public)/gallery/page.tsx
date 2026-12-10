@@ -18,7 +18,7 @@ export default async function GalleryPage() {
     });
 
     return (
-        <div className="min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
+        <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
             {/* Subtle global paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
@@ -62,7 +62,7 @@ export default async function GalleryPage() {
 
                             return (
                                 <Link key={album.id} href={`/gallery/${album.slug}`} className="group flex flex-col">
-                                    <div className={`relative aspect-[4/3] bg-white p-3 md:p-4 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.03)] border border-brand-neutral-100 group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] transition-all duration-700 ${rotation}`}>
+                                    <div className={`interior-photo relative aspect-[4/3] bg-white p-3 md:p-4 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.03)] border border-brand-neutral-100 group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] transition-all duration-700 ${rotation}`}>
                                         <div className="relative w-full h-full overflow-hidden rounded-lg bg-brand-neutral-50">
                                             {cover ? (
                                                 <Image src={cover} alt={album.title} fill

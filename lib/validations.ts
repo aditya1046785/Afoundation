@@ -77,6 +77,14 @@ export const memberProfileSchema = z.object({
 // DONATION SCHEMAS
 // ============================================================
 
+const panForTaxBenefit = (data: { wants80G: boolean; donorPAN?: string }, ctx: z.RefinementCtx) => {
+    if (data.wants80G && !data.donorPAN?.trim()) {
+        ctx.addIssue({ code: "custom", path: ["donorPAN"], message: "PAN is required for the 80G tax benefit" });
+    } else if (data.wants80G && !/^[A-Z]{5}[0-9]{4}[A-Z]$/i.test(data.donorPAN!.trim())) {
+        ctx.addIssue({ code: "custom", path: ["donorPAN"], message: "Enter a valid 10-character PAN" });
+    }
+};
+
 export const donationSchema = z.object({
     amount: z.number().min(1, "Amount must be at least ₹1"),
     donorName: z.string().min(2, "Name must be at least 2 characters"),
@@ -89,6 +97,7 @@ export const donationSchema = z.object({
             "Enter a valid 10-digit Indian phone number"
         ),
     donorPAN: z.string().optional(),
+    wants80G: z.boolean(),
     purpose: z.string().optional(),
     message: z.string().optional(),
     referralCode: z.string().trim().optional(),
@@ -96,7 +105,7 @@ export const donationSchema = z.object({
     donationType: z.enum(["general", "crowdfunding"]).optional(),
     crowdfundingCampaignId: z.string().trim().optional(),
     crowdfundingCampaignTitle: z.string().trim().optional(),
-});
+}).superRefine(panForTaxBenefit);
 
 export const manualDonationSchema = z.object({
     amount: z.number().min(1, "Amount must be at least ₹1"),
@@ -108,6 +117,7 @@ export const manualDonationSchema = z.object({
         .optional()
         .or(z.literal("")),
     donorPAN: z.string().optional(),
+    wants80G: z.boolean(),
     source: z.enum(["OFFLINE", "MANUAL"]).default("MANUAL"),
     paymentMode: z.enum(["UPI", "BANK_TRANSFER", "CASH", "CHEQUE", "CARD", "OTHER"]),
     paymentReference: z.string().trim().optional(),
@@ -118,6 +128,7 @@ export const manualDonationSchema = z.object({
     referrerMemberId: z.string().trim().optional(),
     memberId: z.string().trim().optional(),
 }).superRefine((data, ctx) => {
+    panForTaxBenefit(data, ctx);
     const paymentReference = data.paymentReference?.trim() || "";
 
     if (data.paymentMode !== "CASH" && !paymentReference) {
@@ -146,10 +157,11 @@ export const autopaySchema = z.object({
             "Enter a valid 10-digit Indian phone number"
         ),
     donorPAN: z.string().optional(),
+    wants80G: z.boolean(),
     purpose: z.string().optional(),
     message: z.string().optional(),
     referralCode: z.string().trim().optional(),
-});
+}).superRefine(panForTaxBenefit);
 
 // ============================================================
 // CONTACT SCHEMA

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
     return (
-        <div className="min-h-screen bg-[#fcf9f4] flex items-center justify-center p-4 relative overflow-hidden font-normal pt-20">
+        <div className="auth-theme min-h-screen bg-[#fcf9f4] flex items-center justify-center p-4 relative overflow-hidden font-normal pt-20">
             {/* Subtle paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed z-0"

@@ -46,15 +46,17 @@ export function QuickDonationSection() {
   const router = useRouter();
   const [cause, setCause] = useState("Gauseva Chara");
   const [amount, setAmount] = useState("1100");
+  const [wants80G, setWants80G] = useState<boolean | null>(null);
   const numericAmount = Number(amount);
   const formattedAmount = (
     Number.isFinite(numericAmount) ? numericAmount : 0
   ).toLocaleString("en-IN");
   const impactDescription =
     causeDescriptions[cause]?.[numericAmount] ||
-    `Your sacred contribution of ₹${formattedAmount} empowers ${cause} directly. Full 80G tax receipt will be issued.`;
+    `Your sacred contribution of ₹${formattedAmount} empowers ${cause} directly. You can choose an 80G receipt at checkout.`;
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (wants80G === null) return;
     if (
       !Number.isFinite(numericAmount) ||
       numericAmount < 100 ||
@@ -68,9 +70,10 @@ export function QuickDonationSection() {
         String(data.get(key) || "").trim(),
       ]),
     );
+    if (!wants80G) donor.donorPAN = "";
     // Keep donor details out of URLs and clear them when the checkout consumes them.
     try {
-      sessionStorage.setItem("nirashray-quick-donation", JSON.stringify(donor));
+      sessionStorage.setItem("nirashray-quick-donation", JSON.stringify({ ...donor, wants80G }));
     } catch {
       /* Checkout can collect details if browser storage is disabled. */
     }
@@ -87,7 +90,7 @@ export function QuickDonationSection() {
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-[#ffdbcf]/50 text-[#ab3600] text-xs leading-4 tracking-[0.04em] font-bold mb-3">
               <BadgeCheck aria-hidden="true" className="shrink-0 size-[16px]" />
               <span>
-                All Indian Donations Eligible for 50% 80G Tax Exemption
+                80G tax benefit available on request
               </span>
             </div>
             <h2 className="font-[family-name:var(--font-home-heading)] text-[32px] leading-10 sm:text-5xl sm:leading-[56px] tracking-[-0.015em] font-semibold text-[#023727]">
@@ -95,8 +98,7 @@ export function QuickDonationSection() {
             </h2>
             <p className="text-sm leading-5 text-[#414944] mt-2">
               Your sacred offering directly funds feed, medicine, tuition kits,
-              and hot meals. Instant 80G tax receipt dispatched to your WhatsApp
-              &amp; Email.
+              and hot meals. Choose an 80G receipt at checkout if you need the tax benefit.
             </p>
           </div>
 
@@ -235,7 +237,7 @@ export function QuickDonationSection() {
                     className="block text-[11px] leading-[14px] tracking-[0.06em] text-[#414944] mb-1 font-semibold"
                     htmlFor="quick-donorName"
                   >
-                    Full Name (As per PAN card for 80G)
+                    Full Name
                   </label>
                   <input
                     className="w-full px-4 py-2.5 bg-[#ffffff] rounded-[4px] text-sm leading-5 text-[#1c1c19] placeholder:text-[#5c665f] focus:outline-none focus:bg-[#f6f3ee] shadow-sm"
@@ -263,6 +265,13 @@ export function QuickDonationSection() {
                   />
                 </div>
               </div>
+              <fieldset className="rounded-lg border border-[#d8d4cd] p-3 text-sm text-[#1c1c19]">
+                <legend className="px-1 font-semibold">Do you want the 80G tax benefit?</legend>
+                <div className="flex flex-wrap gap-4">
+                  <label className="flex items-center gap-2"><input type="radio" name="quick-80g" required checked={wants80G === true} onChange={() => setWants80G(true)} />Yes, I want an 80G receipt</label>
+                  <label className="flex items-center gap-2"><input type="radio" name="quick-80g" required checked={wants80G === false} onChange={() => setWants80G(false)} />No, a regular receipt is fine</label>
+                </div>
+              </fieldset>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
@@ -285,7 +294,7 @@ export function QuickDonationSection() {
                     className="block text-[11px] leading-[14px] tracking-[0.06em] text-[#414944] mb-1 font-semibold"
                     htmlFor="quick-donorPAN"
                   >
-                    PAN Number (Optional, for 80G filing)
+                    PAN Number {wants80G ? "*" : ""}
                   </label>
                   <input
                     className="w-full px-4 py-2.5 bg-[#ffffff] rounded-[4px] text-sm leading-5 text-[#1c1c19] placeholder:text-[#5c665f] focus:outline-none focus:bg-[#f6f3ee] uppercase shadow-sm"
@@ -293,6 +302,10 @@ export function QuickDonationSection() {
                     type="text"
                     id="quick-donorPAN"
                     name="donorPAN"
+                    required={wants80G === true}
+                    disabled={wants80G !== true}
+                    maxLength={10}
+                    pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]"
                   />
                 </div>
               </div>
