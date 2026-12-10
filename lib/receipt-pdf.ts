@@ -77,9 +77,7 @@ export async function generateReceiptPdfBuffer(receiptData: ReceiptPdfData): Pro
     }).format(receiptData.date).replaceAll("/", " / ");
     write(date, 1309, 342, 1533);
 
-    const showPAN = receiptData.wants80G === true && Boolean(receiptData.donorPAN);
-    write(receiptData.donorName, 286, 456, showPAN ? 1190 : 1515, 11.5);
-    if (showPAN) write(`PAN: ${receiptData.donorPAN}`, 1210, 456, 1515, 10.5);
+    write(receiptData.donorName, 286, 456, 1515, 11.5);
     write(receiptData.donorPhone, 309, 499, 810);
     write(receiptData.donorEmail, 922, 499, 1515);
     write(receiptData.purpose || "General Donation", 362, 542, 1515);
@@ -89,6 +87,9 @@ export async function generateReceiptPdfBuffer(receiptData: ReceiptPdfData): Pro
     const paise = paiseTotal % 100;
     const amount = new Intl.NumberFormat("en-IN", { minimumFractionDigits: paise ? 2 : 0, maximumFractionDigits: 2 }).format(receiptData.amount);
     write(amount, 369, 584, 627, 12);
+    if (receiptData.wants80G && receiptData.donorPAN?.trim()) {
+        write(receiptData.donorPAN, 1003, 584, 1515, 11);
+    }
     const rupeeWords = amountToWords(rupees).replace(/ Rupees Only$/, "");
     const words = paise ? `${rupeeWords} and ${amountToWords(paise).replace(/ Rupees Only$/, "")} Paise Only` : `${rupeeWords} Only`;
     write(words, 411, 626, 1515, 11);
