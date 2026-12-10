@@ -2,6 +2,8 @@ import "server-only";
 import { readFile } from "fs/promises";
 import path from "path";
 import { amountToWords } from "@/lib/utils";
+import { getReceiptPaymentMark } from "@/lib/receipt-payment-mark";
+import type { DonationPaymentMode, DonationSource } from "@/types";
 
 export type ReceiptPdfData = {
     receiptNumber: string;
@@ -12,7 +14,8 @@ export type ReceiptPdfData = {
     wants80G?: boolean;
     amount: number;
     purpose?: string | null;
-    paymentMode?: "UPI" | "BANK_TRANSFER" | "CASH" | "CHEQUE" | "CARD" | "OTHER" | null;
+    source: DonationSource;
+    paymentMode?: DonationPaymentMode | null;
     transactionId?: string | null;
     date: Date;
 };
@@ -90,11 +93,15 @@ export async function generateReceiptPdfBuffer(receiptData: ReceiptPdfData): Pro
     const words = paise ? `${rupeeWords} and ${amountToWords(paise).replace(/ Rupees Only$/, "")} Paise Only` : `${rupeeWords} Only`;
     write(words, 411, 626, 1515, 11);
 
-    const mode = receiptData.paymentMode || "UPI";
-    const checkX = mode === "CASH" ? 333 : mode === "BANK_TRANSFER" ? 655 : mode === "CHEQUE" ? 867 : 458;
-    if (mode !== "OTHER") write("X", checkX, 667, checkX + 18, 10);
-    if (mode === "CARD") write("(Card)", 992, 667, 1138, 9);
-    if (mode === "OTHER") write("[X] Other", 992, 667, 1138, 9);
+    const paymentMark = getReceiptPaymentMark(receiptData.source, receiptData.paymentMode ?? null);
+    const checkX = paymentMark === "CASH" ? 333
+        : paymentMark === "UPI_ONLINE" ? 458
+            : paymentMark === "BANK_TRANSFER" ? 655
+                : paymentMark === "CHEQUE" ? 867
+                    : null;
+    if (checkX !== null) write("X", checkX, 667, checkX + 18, 10);
+    if (paymentMark === "CARD") write("[X] Card", 992, 667, 1138, 9);
+    if (paymentMark === "OTHER") write("[X] Other", 992, 667, 1138, 9);
     write(receiptData.transactionId, 400, 709, 1123, 10.5);
 
     // The artwork states 80G eligibility. Replace that line when the donor did not request it.
