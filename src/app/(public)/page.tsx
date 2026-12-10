@@ -13,6 +13,8 @@ import { QuickDonationSection } from "@/components/public/home/QuickDonationSect
 import { OnboardingSection } from "@/components/public/home/OnboardingSection";
 import { EventsComplianceSection } from "@/components/public/home/EventsComplianceSection";
 
+import homeStyles from "@/components/public/home/HomeSections.module.css";
+
 export const metadata: Metadata = {
     title: "Home | Nirashray Foundation",
     description: "Nirashray Foundation — Empowering Lives, Building Hope. Join us in making a difference through education, healthcare, and community development.",
@@ -32,7 +34,7 @@ export default async function HomePage() {
     const displaySettings = Object.fromEntries(Object.entries(settings).filter(([key]) => /^(team_section_|testimonials_|testimonial[1-3]_)/.test(key)));
 
     return (
-        <div className="home-content">
+        <div className={`home-content ${homeStyles.stack}`}>
             <HeroSection />
             <SacredPillarsSection />
             <SevaInActionSection />

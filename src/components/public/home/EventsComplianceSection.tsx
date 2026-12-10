@@ -20,7 +20,7 @@ export function EventsComplianceSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 space-y-8">
             <div>
-              <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#ab3600] uppercase tracking-wider">
+              <span className={`${styles.sectionEyebrow} text-[11px] leading-[14px] tracking-[0.06em] font-bold uppercase tracking-wider`}>
                 Teerth Calendar
               </span>
               <h2 className="font-[family-name:var(--font-home-heading)] text-[26px] sm:text-4xl tracking-[-0.01em] font-medium text-[#023727] mt-1">
@@ -28,7 +28,7 @@ export function EventsComplianceSection() {
               </h2>
             </div>
             <div className="space-y-4">
-              <div className="bg-[#ffffff] rounded-[8px] p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-5 hover:bg-[#f6f3ee] transition-colors">
+              <div className={`${styles.eventRow} flex flex-col sm:flex-row items-start sm:items-center gap-5`}>
                 <div className="bg-[#023727] text-[#ffffff] rounded-[4px] p-3 text-center shrink-0 w-16">
                   <span className="font-[family-name:var(--font-home-heading)] text-[22px] leading-[30px] block font-bold leading-none">
                     14
@@ -57,7 +57,7 @@ export function EventsComplianceSection() {
                 </Link>
               </div>
 
-              <div className="bg-[#ffffff] rounded-[8px] p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-5 hover:bg-[#f6f3ee] transition-colors">
+              <div className={`${styles.eventRow} flex flex-col sm:flex-row items-start sm:items-center gap-5`}>
                 <div className="bg-[#ab3600] text-[#ffffff] rounded-[4px] p-3 text-center shrink-0 w-16">
                   <span className="font-[family-name:var(--font-home-heading)] text-[22px] leading-[30px] block font-bold leading-none">
                     28
@@ -86,7 +86,7 @@ export function EventsComplianceSection() {
                 </Link>
               </div>
 
-              <div className="bg-[#ffffff] rounded-[8px] p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-5 hover:bg-[#f6f3ee] transition-colors">
+              <div className={`${styles.eventRow} flex flex-col sm:flex-row items-start sm:items-center gap-5`}>
                 <div className="bg-[#5c4100] text-[#e2ab36] rounded-[4px] p-3 text-center shrink-0 w-16">
                   <span className="font-[family-name:var(--font-home-heading)] text-[22px] leading-[30px] block font-bold leading-none">
                     12
@@ -136,21 +136,21 @@ export function EventsComplianceSection() {
 
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#ab3600] uppercase tracking-wider">
+              <span className={`${styles.sectionEyebrow} text-[11px] leading-[14px] tracking-[0.06em] font-bold uppercase tracking-wider`}>
                 Uncompromising Governance
               </span>
               <h2 className="font-[family-name:var(--font-home-heading)] text-[26px] sm:text-4xl tracking-[-0.01em] font-medium text-[#023727] mt-1">
                 Statutory &amp; Audit Transparency
               </h2>
-              <p className="text-sm leading-5 text-[#414944] mt-2">
+              <p className={`${styles.eventsIntro} text-sm leading-5 mt-2`}>
                 We uphold highest standards of civic accountability. Every
                 ledger, expenditure invoice, and tax certification is available
                 for public download.
               </p>
             </div>
-            <div className="bg-[#ffffff] rounded-[8px] shadow-sm p-6 space-y-4">
+            <div className={`${styles.documentList} space-y-4`}>
               <Link
-                className="flex flex-wrap gap-2 items-center justify-between p-3.5 rounded-[4px] bg-[#f6f3ee] hover:bg-[#f0ede9] transition-colors group"
+                className={`${styles.documentLink} flex flex-wrap gap-2 items-center justify-between p-3.5 rounded-[4px] transition-colors group`}
                 href="/downloads"
               >
                 <div className="flex items-center gap-3">
@@ -174,7 +174,7 @@ export function EventsComplianceSection() {
                 />
               </Link>
               <Link
-                className="flex flex-wrap gap-2 items-center justify-between p-3.5 rounded-[4px] bg-[#f6f3ee] hover:bg-[#f0ede9] transition-colors group"
+                className={`${styles.documentLink} flex flex-wrap gap-2 items-center justify-between p-3.5 rounded-[4px] transition-colors group`}
                 href="/downloads"
               >
                 <div className="flex items-center gap-3">
@@ -197,7 +197,7 @@ export function EventsComplianceSection() {
                 />
               </Link>
               <Link
-                className="flex flex-wrap gap-2 items-center justify-between p-3.5 rounded-[4px] bg-[#f6f3ee] hover:bg-[#f0ede9] transition-colors group"
+                className={`${styles.documentLink} flex flex-wrap gap-2 items-center justify-between p-3.5 rounded-[4px] transition-colors group`}
                 href="/downloads"
               >
                 <div className="flex items-center gap-3">
@@ -220,7 +220,7 @@ export function EventsComplianceSection() {
                 />
               </Link>
               <Link
-                className="flex flex-wrap gap-2 items-center justify-between p-3.5 rounded-[4px] bg-[#f6f3ee] hover:bg-[#f0ede9] transition-colors group"
+                className={`${styles.documentLink} flex flex-wrap gap-2 items-center justify-between p-3.5 rounded-[4px] transition-colors group`}
                 href="/downloads"
               >
                 <div className="flex items-center gap-3">

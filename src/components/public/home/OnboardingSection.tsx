@@ -30,7 +30,7 @@ export function OnboardingSection() {
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-[#ffffff] rounded-2xl shadow-sm p-8 flex flex-col justify-between hover:shadow-md transition-all">
+          <div className={styles.joinOption}>
             <div className="space-y-4">
               <div className="w-14 h-14 rounded-[8px] bg-[#023727]/10 flex items-center justify-center">
                 <ShieldUser
@@ -84,7 +84,7 @@ export function OnboardingSection() {
             </div>
           </div>
 
-          <div className="bg-[#ffffff] rounded-2xl shadow-md p-8 flex flex-col justify-between relative overflow-hidden">
+          <div className={styles.joinOption}>
             <div className="absolute top-0 right-0 bg-[#ab3600] text-[#ffffff] px-3 py-1 text-[11px] leading-[14px] tracking-[0.06em] font-bold uppercase rounded-bl-lg">
               High Need
             </div>
@@ -141,7 +141,7 @@ export function OnboardingSection() {
             </div>
           </div>
 
-          <div className="bg-[#ffffff] rounded-2xl shadow-sm p-8 flex flex-col justify-between hover:shadow-md transition-all">
+          <div className={styles.joinOption}>
             <div className="space-y-4">
               <div className="w-14 h-14 rounded-[8px] bg-[#f0ede9] flex items-center justify-center">
                 <UserCog

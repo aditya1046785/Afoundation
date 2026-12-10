@@ -63,26 +63,6 @@ body {
   color: var(--foreground);
 }
 
-/* Keep off-screen homepage sections in the document and accessibility tree,
-   while avoiding their layout/paint work until the visitor approaches them. */
-.home-content > section:not(#events) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 1000px;
-}
-
-@media (min-width: 1024px) {
-  .home-content > section:not(#events) {
-    contain-intrinsic-size: auto 700px;
-  }
-}
-
-@media print {
-  .home-content > section:not(#events) {
-    content-visibility: visible;
-    contain-intrinsic-size: none;
-  }
-}
-
 /* Font utilities */
 .font-heading {
   font-family: var(--font-home-heading), Georgia, serif;

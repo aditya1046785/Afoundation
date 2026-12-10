@@ -186,7 +186,7 @@ export function TeamPreview({ settings, members }: TeamPreviewProps) {
               key={member.id}
               className={`group ${styles.teamCard}`}
             >
-              <div className="absolute inset-0 overflow-hidden bg-[#e5e2dd]">
+              <div className={styles.teamPortrait}>
                 {member.photo ? (
                   <Image
                     src={member.photo}
@@ -203,13 +203,13 @@ export function TeamPreview({ settings, members }: TeamPreviewProps) {
                   </div>
                 )}
                 {member.category && (
-                  <span className="absolute top-4 left-4 right-4 w-fit max-w-[calc(100%-2rem)] rounded-[4px] border border-[#c0c8c3]/40 bg-[#fcf9f4]/95 px-3 py-1.5 text-[11px] font-semibold leading-4 tracking-wide text-[#023727] backdrop-blur-sm">
+                  <span className={styles.teamCategory}>
                     {member.category}
                   </span>
                 )}
               </div>
 
-              <div className="relative mt-auto flex flex-col border-t border-white/70 bg-white/95 px-4 py-3 backdrop-blur-md">
+              <div className={styles.teamCaption}>
                 <h3 className="font-[family-name:var(--font-home-heading)] text-[22px] font-semibold leading-6 text-[#023727]">
                   {member.name}
                 </h3>

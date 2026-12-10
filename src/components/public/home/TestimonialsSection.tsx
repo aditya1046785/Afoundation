@@ -42,8 +42,8 @@ export function TestimonialsSection({ settings }: TestimonialsProps) {
 
             <div className="container mx-auto px-6 max-w-5xl relative z-10">
                 <div className="text-center mb-16">
-                    <p className="font-serif italic text-brand-accent-600 text-xl tracking-wide mb-4">{eyebrow}</p>
-                    <h2 className="font-serif text-4xl lg:text-5xl font-bold text-brand-neutral-800 relative inline-block">
+                    <p className="font-serif italic text-[var(--home-accent)] text-xl tracking-wide mb-4">{eyebrow}</p>
+                    <h2 className="font-serif text-4xl lg:text-5xl font-bold text-[var(--home-heading)] relative inline-block">
                         {heading}
                         <svg className="absolute -bottom-1 -left-1 w-[110%] h-3 text-brand-accent-300 stroke-current opacity-80" viewBox="0 0 100 10" preserveAspectRatio="none">
                             <path d="M0,5 Q50,-2 100,5" fill="none" strokeWidth="4" strokeLinecap="round" />
@@ -53,7 +53,7 @@ export function TestimonialsSection({ settings }: TestimonialsProps) {
 
                 <div className="relative">
                     <div className="text-center px-4 md:px-12">
-                            <p className="text-brand-neutral-700 text-2xl md:text-4xl font-serif italic leading-relaxed mb-10 text-balance max-w-4xl mx-auto font-normal">
+                            <p className="text-[var(--home-text)] text-2xl md:text-4xl font-serif italic leading-relaxed mb-10 text-balance max-w-4xl mx-auto font-normal">
                                 &ldquo;{active.quote}&rdquo;
                             </p>
 
@@ -84,8 +84,8 @@ export function TestimonialsSection({ settings }: TestimonialsProps) {
                                     </div>
                                 </div>
                                 <div className="mt-2">
-                                    <p className="font-serif font-bold text-brand-neutral-800 text-xl mb-1">{active.name}</p>
-                                    <p className="text-brand-neutral-500 text-sm tracking-widest uppercase font-medium">{active.designation}</p>
+                                    <p className="font-serif font-bold text-[var(--home-heading)] text-xl mb-1">{active.name}</p>
+                                    <p className="text-[var(--home-muted)] text-sm tracking-widest uppercase font-medium">{active.designation}</p>
                                 </div>
                             </div>
                     </div>
@@ -95,7 +95,7 @@ export function TestimonialsSection({ settings }: TestimonialsProps) {
                         <div className="flex justify-center gap-6 mt-16 items-center">
                             <button
                                 onClick={prev}
-                                className="w-12 h-12 rounded-full border border-brand-neutral-200 hover:border-brand-neutral-800 hover:bg-brand-neutral-800 text-brand-neutral-500 hover:text-white flex items-center justify-center transition-all duration-300"
+                                className="w-12 h-12 rounded-full border border-brand-neutral-200 hover:border-brand-neutral-800 hover:bg-brand-neutral-800 text-[var(--home-muted)] hover:text-white flex items-center justify-center transition-all duration-300"
                             >
                                 <ChevronLeft className="w-5 h-5" />
                             </button>
@@ -110,7 +110,7 @@ export function TestimonialsSection({ settings }: TestimonialsProps) {
                             </div>
                             <button
                                 onClick={next}
-                                className="w-12 h-12 rounded-full border border-brand-neutral-200 hover:border-brand-neutral-800 hover:bg-brand-neutral-800 text-brand-neutral-500 hover:text-white flex items-center justify-center transition-all duration-300"
+                                className="w-12 h-12 rounded-full border border-brand-neutral-200 hover:border-brand-neutral-800 hover:bg-brand-neutral-800 text-[var(--home-muted)] hover:text-white flex items-center justify-center transition-all duration-300"
                             >
                                 <ChevronRight className="w-5 h-5" />
                             </button>

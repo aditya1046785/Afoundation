@@ -82,7 +82,7 @@ export function QuickDonationSection() {
       id="quick-donation"
     >
       <div className="max-w-5xl mx-auto px-6">
-        <div className="bg-[#ffffff] rounded-2xl shadow-xl p-5 sm:p-8 lg:p-12 relative overflow-hidden">
+        <div className={styles.donationPanel}>
           <div className="text-center max-w-2xl mx-auto mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-[#ffdbcf]/50 text-[#ab3600] text-xs leading-4 tracking-[0.04em] font-bold mb-3">
               <BadgeCheck aria-hidden="true" className="shrink-0 size-[16px]" />

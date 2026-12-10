@@ -119,20 +119,21 @@ function HeroTrustPillars() {
 
 function HeroMissionCard() {
   return (
-    <div className="lg:col-span-5 flex justify-center w-full">
-      <div className="w-full max-w-md rounded-3xl p-2.5 bg-gradient-to-b from-[#e5a93c]/80 via-[#f7bd48]/40 to-[#ab3600]/60 shadow-[0_20px_50px_rgba(31,25,22,0.18)]">
-        <div className="bg-[#ffffff] rounded-[22px] overflow-hidden shadow-inner flex flex-col border border-[#c0c8c3]/40">
-          <div className="relative h-72 sm:h-80 overflow-hidden bg-[#023727]">
+    <div className={`lg:col-span-5 ${styles.missionComposition}`}>
+      <div className={styles.missionFigure}>
+        <div className={styles.missionInner}>
+          <div className={styles.missionPhoto}>
             <Image
               alt="Nirashray Foundation field operations across Prayagraj and Kashi"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              className={styles.missionImage}
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHGYZtTzlGXpQIhI5HlXA61OSk7DLL_aUwzHvfQzm2k9-iQj51xkmQKoT7g1SKnsS2IP1nF0BVjpA2mrhIOh1TftBqCLjIEgs1XkUmzF9L9xUF-GEl1HOI40-aJ_xxe8TQnYmsz0oWmhaBjD7FY78Bh4aRq7cB84LxWWZos8XqMuwNL2qG5BWQmH2-hRNIctLOUQFcW3n0kglOHwTBgVN06jMYFOu3xMqmnT0hoHV3"
               fill
-              sizes="(min-width: 512px) 428px, calc(100vw - 70px)"
+              sizes="(min-width: 1024px) 460px, (min-width: 560px) 480px, calc(100vw - 64px)"
+              priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
 
-            <div className="absolute top-3.5 left-3.5 bg-[#ffffff] px-3.5 py-1.5 rounded-[12px] flex items-center gap-1.5 text-[#ab3600] shadow-md border border-[#c0c8c3]/40">
+            <div className={styles.missionLabel}>
               <HandHeart
                 aria-hidden="true"
                 className="shrink-0 size-[16px] text-[#ab3600]"
@@ -142,13 +143,13 @@ function HeroMissionCard() {
               </span>
             </div>
 
-            <div className="absolute bottom-3 right-3.5 bg-[#023727]/90 backdrop-blur-md px-3 py-1 rounded-[4px] text-[#bbedd6] text-[11px] leading-[14px] tracking-[0.06em] flex items-center gap-1.5 border border-[#1f4e3d]">
+            <div className={styles.missionStatus}>
               <span className="w-2 h-2 rounded-[12px] bg-[#f7bd48] motion-safe:animate-pulse"></span>
               <span>सक्रिय क्षेत्र सेवाएँ • UP &amp; Bihar</span>
             </div>
           </div>
 
-          <div className="p-6 space-y-3.5 text-left">
+          <div className={`${styles.missionCaption} space-y-3.5 text-left`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-[22px] leading-[30px] text-[#023727] font-bold">
                 श्री काशी-प्रयाग समग्र सेवा प्रकल्प

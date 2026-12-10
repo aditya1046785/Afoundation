@@ -1,0 +1,45 @@
+/* Each layer overlaps the reserved tail of the preceding section. The actual
+   preceding surface stays visible through the next layer's rounded corners. */
+.stack {
+  --home-radius: 64px;
+  --home-surface: #fcf7ee;
+  --home-heading: #073d2d;
+  --home-text: #344d40;
+  --home-muted: #53665b;
+  --home-accent: #a83d16;
+  --home-soft: #ede3d2;
+  isolation: isolate;
+  background: var(--home-surface);
+}
+.stack > * { position: relative; isolation: isolate; }
+.stack > :nth-child(even) {
+  --home-surface: #073d2d;
+  --home-heading: #fff5df;
+  --home-text: #e0eadd;
+  --home-muted: #b9cebd;
+  --home-accent: #f4c477;
+  --home-soft: #285744;
+}
+.stack > section {
+  position: relative;
+  margin-top: calc(-1 * var(--home-radius));
+  padding-block: 100px calc(100px + var(--home-radius));
+  border: 0;
+  border-radius: var(--home-radius) var(--home-radius) 0 0;
+  background: var(--home-surface);
+  color: var(--home-text);
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+  box-shadow: 0 -12px 36px -28px #001c1580;
+}
+.stack > section:last-child { padding-bottom: 100px; }
+.stack > :first-child > section { padding-bottom: calc(80px + var(--home-radius)); border-bottom: 0; }
+@media (max-width: 767px) {
+  .stack { --home-radius: 40px; }
+  .stack > section { padding-block: 64px calc(64px + var(--home-radius)); }
+  .stack > section:last-child { padding-bottom: 64px; }
+  .stack > :first-child > section { padding-bottom: calc(64px + var(--home-radius)); }
+}
+@media print {
+  .stack > section { margin-top: 0; padding-block: 32px; border-radius: 0; }
+}

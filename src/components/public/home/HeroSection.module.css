@@ -14,3 +14,88 @@
   outline: 3px solid #ab3600;
   outline-offset: 4px;
 }
+
+.missionComposition {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 24px 16px 0;
+}
+
+.missionFigure {
+  position: relative;
+  filter: drop-shadow(0 24px 20px #02372726);
+}
+
+.missionFigure::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18px -14px 24%;
+  border-radius: 50% 50% 8px 8px;
+  background: #d9ae62;
+  transform: rotate(5deg);
+}
+
+.missionInner {
+  position: relative;
+}
+
+.missionPhoto {
+  position: relative;
+  aspect-ratio: 4 / 4.5;
+  overflow: hidden;
+  border-radius: 50% 50% 8px 8px;
+  background: #023727;
+}
+
+.missionImage {
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.missionLabel {
+  position: absolute;
+  top: 28%;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  text-shadow: 0 1px 8px #000;
+}
+
+.missionLabel span {
+  color: inherit;
+}
+
+.missionStatus {
+  position: absolute;
+  bottom: 70px;
+  inset-inline: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.missionCaption {
+  position: relative;
+  margin: -48px -8px 0 24px;
+  padding: 24px;
+  border-radius: 4px 4px 32px 4px;
+  background: #fffdf8;
+  box-shadow: 0 20px 40px -20px #02372766;
+}
+
+@media (max-width: 639px) {
+  .missionComposition { max-width: 440px; padding-inline: 8px; }
+  .missionCaption { margin-left: 12px; margin-right: 0; padding: 20px; }
+}
