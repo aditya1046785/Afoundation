@@ -110,3 +110,18 @@
   background: radial-gradient(ellipse at 85% 45%, #c5d7b8 0, #dbe5c870 30%, transparent 60%),
     radial-gradient(ellipse at 5% 5%, #f9d7aa80, transparent 50%);
 }
+
+/* Native scroll timelines keep the decorative photo motion off React renders. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    .missionImage {
+      animation: heroPhotoDrift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 900px;
+    }
+  }
+}
+@keyframes heroPhotoDrift {
+  from { transform: scale(1.04) translateY(0); }
+  to { transform: scale(1.1) translateY(12px); }
+}

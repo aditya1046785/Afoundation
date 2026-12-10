@@ -13,6 +13,7 @@ import { QuickDonationSection } from "@/components/public/home/QuickDonationSect
 import { OnboardingSection } from "@/components/public/home/OnboardingSection";
 import { EventsComplianceSection } from "@/components/public/home/EventsComplianceSection";
 
+import { HomeMotion } from "@/components/public/home/HomeMotion";
 import homeStyles from "@/components/public/home/HomeSections.module.css";
 
 export const metadata: Metadata = {
@@ -35,6 +36,7 @@ export default async function HomePage() {
 
     return (
         <div className={`home-content ${homeStyles.stack}`}>
+            <HomeMotion />
             <HeroSection />
             <SacredPillarsSection />
             <SevaInActionSection />

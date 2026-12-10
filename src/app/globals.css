@@ -596,3 +596,6 @@ body {
     html { scroll-behavior: auto; }
   }
 }
+
+/* Lenis owns wheel interpolation; avoid competing native smooth scrolling. */
+html.lenis { scroll-behavior: auto; }
