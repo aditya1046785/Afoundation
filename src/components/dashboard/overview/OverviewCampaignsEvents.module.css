@@ -1,0 +1,48 @@
+.campaigns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.campaign { display: block; padding: 16px; background: #fafbf7; border: 1px solid #e9ede3; border-radius: 10px; color: var(--ink); }
+.category { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #8d7542; }
+.campaign h3 { font-size: 13px; font-weight: 600; line-height: 1.5; margin: 6px 0 18px; overflow-wrap: anywhere; }
+.progressLabels { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11px; flex-wrap: wrap; }
+.progressLabels strong { font-size: 14px; font-weight: 600; }
+.progressLabels strong span { font-size: 10px; font-weight: 400; color: var(--muted); }
+.progressLabels b { font-size: 11px; font-weight: 500; color: #4d795c; }
+.progress { height: 5px; background: #e6ebdf; border-radius: 5px; overflow: hidden; margin: 10px 0; }
+.progress > div { height: 100%; background: #598769; border-radius: 5px; }
+.campaign p { font-size: 10px; line-height: 1.5; color: var(--muted); margin: 0; }
+.campaigns > div { grid-column: 1/-1; }
+.events > a { display: flex; align-items: flex-start; gap: 13px; padding: 17px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.events > a:first-child { padding-top: 0; }
+.dateBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 47px;
+  padding: 8px 5px;
+  background: #f1f2e9;
+  border-radius: 8px;
+  text-transform: uppercase;
+  font-size: 9px;
+  gap: 2px;
+  color: #71806a;
+}
+.dateBadge b { font-size: 23px; font-weight: 500; line-height: 1; color: var(--ink); }
+.events > a > span:nth-child(2) { flex: 1; min-width: 0; }
+.events h3 { font-size: 13px; font-weight: 600; margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.events p { font-size: 11px; color: var(--muted); margin: 5px 0; overflow-wrap: anywhere; }
+.events small { font-size: 10px; color: #52745e; display: flex; gap: 5px; align-items: center; }
+.events > a > svg { flex-shrink: 0; margin-top: 4px; }
+.textLink { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: #35694d; padding: 16px 0 0; min-height: 44px; }
+@media (max-width: 1150px) {
+  .campaigns { grid-template-columns: 1fr; }
+}
+@media (max-width: 950px) {
+  .campaigns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .campaigns { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .campaign { transition: background 0.2s, box-shadow 0.2s; }
+  .campaign:hover { box-shadow: 0 5px 20px #173e310a; background: #f6f9f2; }
+}

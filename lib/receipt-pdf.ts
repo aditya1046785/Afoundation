@@ -1,8 +1,11 @@
 import "server-only";
 import { readFile } from "fs/promises";
 import path from "path";
-import { amountToWords } from "@/lib/utils";
-import { getReceiptPaymentMark } from "@/lib/receipt-payment-mark";
+import {
+    formatReceiptAmountAndWords,
+    formatReceiptPdfDate,
+    getReceiptPaymentCheckPosition,
+} from "@/src/logic/document-export";
 import type { DonationPaymentMode, DonationSource } from "@/types";
 
 export type ReceiptPdfData = {
@@ -69,40 +72,23 @@ export async function generateReceiptPdfBuffer(receiptData: ReceiptPdfData): Pro
     // Clear the placeholder underscores inside the date box before adding the date.
     pdf.setFillColor(254, 250, 232);
     pdf.rect(x(1300), y(320), x(236), x(29), "F");
-    const date = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Kolkata",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-    }).format(receiptData.date).replaceAll("/", " / ");
-    write(date, 1309, 342, 1533);
+    write(formatReceiptPdfDate(receiptData.date), 1309, 342, 1533);
 
     write(receiptData.donorName, 286, 456, 1515, 11.5);
     write(receiptData.donorPhone, 309, 499, 810);
     write(receiptData.donorEmail, 922, 499, 1515);
     write(receiptData.purpose || "General Donation", 362, 542, 1515);
 
-    const paiseTotal = Math.round(receiptData.amount * 100);
-    const rupees = Math.floor(paiseTotal / 100);
-    const paise = paiseTotal % 100;
-    const amount = new Intl.NumberFormat("en-IN", { minimumFractionDigits: paise ? 2 : 0, maximumFractionDigits: 2 }).format(receiptData.amount);
-    write(amount, 369, 584, 627, 12);
+    const { formattedAmount, words } = formatReceiptAmountAndWords(receiptData.amount);
+    write(formattedAmount, 369, 584, 627, 12);
     if (receiptData.wants80G && receiptData.donorPAN?.trim()) {
         write(receiptData.donorPAN, 1003, 584, 1515, 11);
     }
-    const rupeeWords = amountToWords(rupees).replace(/ Rupees Only$/, "");
-    const words = paise ? `${rupeeWords} and ${amountToWords(paise).replace(/ Rupees Only$/, "")} Paise Only` : `${rupeeWords} Only`;
     write(words, 411, 626, 1515, 11);
 
-    const paymentMark = getReceiptPaymentMark(receiptData.source, receiptData.paymentMode ?? null);
-    const checkX = paymentMark === "CASH" ? 333
-        : paymentMark === "UPI_ONLINE" ? 458
-            : paymentMark === "BANK_TRANSFER" ? 655
-                : paymentMark === "CHEQUE" ? 867
-                    : null;
+    const { checkX, textMark } = getReceiptPaymentCheckPosition(receiptData.source, receiptData.paymentMode ?? null);
     if (checkX !== null) write("X", checkX, 667, checkX + 18, 10);
-    if (paymentMark === "CARD") write("[X] Card", 992, 667, 1138, 9);
-    if (paymentMark === "OTHER") write("[X] Other", 992, 667, 1138, 9);
+    if (textMark) write(textMark, 992, 667, 1138, 9);
     write(receiptData.transactionId, 400, 709, 1123, 10.5);
 
     // The artwork states 80G eligibility. Replace that line when the donor did not request it.

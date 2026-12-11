@@ -1,9 +1,9 @@
 export const revalidate = 60;
 import { Metadata } from "next";
-import prisma from "@/lib/prisma";
 import Image from "@/components/ui/site-image";
 import Link from "next/link";
 import { Images } from "lucide-react";
+import { listPublicGalleryAlbums } from "@/logic/gallery";
 
 export const metadata: Metadata = {
     title: "Gallery",
@@ -11,15 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default async function GalleryPage() {
-    const albums = await prisma.galleryAlbum.findMany({
-        where: { isVisible: true },
-        include: { _count: { select: { photos: true } }, photos: { take: 1, orderBy: { displayOrder: "asc" } } },
-        orderBy: [{ isFeatured: "desc" }, { displayOrder: "asc" }],
-    });
+    const albums = await listPublicGalleryAlbums();
 
     return (
         <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
-            {/* Subtle global paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
                 style={{
@@ -27,14 +22,10 @@ export default async function GalleryPage() {
                 }}
             />
 
-            {/* Banner Section */}
             <div className="relative py-24 text-center border-b border-brand-accent-200/40">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-emerald-50/50 rounded-full mix-blend-multiply filter blur-[100px] pointer-events-none" />
-
                 <div className="container mx-auto px-6 max-w-4xl relative z-10">
-                    <p className="font-serif italic text-brand-accent-600 text-xl tracking-wide mb-4">
-                        Visual Journey
-                    </p>
+                    <p className="font-serif italic text-brand-accent-600 text-xl tracking-wide mb-4">Visual Journey</p>
                     <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6 text-brand-neutral-800 tracking-tight relative inline-block">
                         Photo Gallery
                         <svg className="absolute -bottom-1 -left-1 w-[110%] h-3 text-brand-accent-300 stroke-current opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none">
@@ -57,7 +48,6 @@ export default async function GalleryPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14">
                         {albums.map((album, idx) => {
                             const cover = album.coverImage || album.photos[0]?.imageUrl;
-                            // Alternate slight rotation for artistic feel
                             const rotation = idx % 2 === 0 ? "hover:rotate-1" : "hover:-rotate-1";
 
                             return (
@@ -73,9 +63,7 @@ export default async function GalleryPage() {
                                                     <Images className="w-10 h-10 text-brand-neutral-200" />
                                                 </div>
                                             )}
-                                            {/* Subtle overlay */}
                                             <div className="absolute inset-0 bg-brand-neutral-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
                                             {album.isFeatured && (
                                                 <span className="absolute top-4 right-4 bg-brand-accent-500/90 backdrop-blur-sm text-white text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full font-bold shadow-sm">
                                                     Featured
@@ -88,7 +76,7 @@ export default async function GalleryPage() {
                                             {album.title}
                                         </h3>
                                         <p className="text-brand-neutral-500 text-sm tracking-widest uppercase font-medium">
-                                            {album._count.photos} {album._count.photos === 1 ? 'Photograph' : 'Photographs'}
+                                            {album._count.photos} {album._count.photos === 1 ? "Photograph" : "Photographs"}
                                         </p>
                                     </div>
                                 </Link>

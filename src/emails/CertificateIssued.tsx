@@ -9,6 +9,8 @@ import {
     Text,
 } from "@react-email/components";
 
+import { srcEmailStyles } from "./emailStyles";
+
 interface CertificateIssuedProps {
     name: string;
     certificateType: string;
@@ -48,16 +50,16 @@ export function CertificateIssuedEmail({ name, certificateType, certificateNo }:
     );
 }
 
-const bodyStyle = { backgroundColor: "#f8fafc", fontFamily: "'Inter', system-ui, sans-serif" };
-const containerStyle = { maxWidth: "560px", margin: "0 auto", padding: "20px" };
-const headerStyle = { backgroundColor: "#059669", padding: "32px", borderRadius: "12px 12px 0 0", textAlign: "center" as const };
-const titleStyle = { color: "#fff", fontSize: "22px", fontWeight: "bold", margin: "0" };
-const contentStyle = { backgroundColor: "#fff", padding: "32px", borderRadius: "0 0 12px 12px" };
-const greetingStyle = { fontSize: "16px", fontWeight: "600", color: "#1e293b" };
-const textStyle = { fontSize: "14px", color: "#475569", lineHeight: "1.6" };
-const detailsBoxStyle = { backgroundColor: "#f8fafc", borderRadius: "8px", padding: "20px", margin: "16px 0" };
-const detailLabel = { fontSize: "11px", color: "#94a3b8", textTransform: "uppercase" as const, letterSpacing: "0.5px", margin: "0" };
-const detailValue = { fontSize: "20px", fontWeight: "600", color: "#1e293b", margin: "4px 0" };
-const footerTextStyle = { fontSize: "14px", color: "#64748b", marginTop: "24px" };
+const bodyStyle = srcEmailStyles.body;
+const containerStyle = srcEmailStyles.container;
+const headerStyle = { ...srcEmailStyles.header, backgroundColor: "#059669" };
+const titleStyle = srcEmailStyles.title;
+const contentStyle = srcEmailStyles.content;
+const greetingStyle = srcEmailStyles.greeting;
+const textStyle = srcEmailStyles.text;
+const detailsBoxStyle = srcEmailStyles.detailsBox;
+const detailLabel = srcEmailStyles.detailLabel;
+const detailValue = { ...srcEmailStyles.detailValue, fontSize: "20px", margin: "4px 0" };
+const footerTextStyle = srcEmailStyles.footerText;
 
 export default CertificateIssuedEmail;

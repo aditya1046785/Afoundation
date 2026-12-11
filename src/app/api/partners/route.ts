@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
-import { updateSiteSetting } from "@/lib/site-settings";
-import { PARTNERS_SETTING_KEY, partnersSchema } from "@/lib/partners";
+import { partnersSchema } from "@/lib/partners";
+import { saveCuratedPartners } from "@/logic/partners";
 
 export async function PUT(request: NextRequest) {
   const session = await auth();
@@ -15,9 +14,7 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ success: false, error: result.error.issues[0]?.message || "Invalid partners." }, { status: 400 });
   }
   try {
-    await updateSiteSetting(PARTNERS_SETTING_KEY, JSON.stringify(result.data));
-    revalidatePath("/");
-    revalidatePath("/admin/partners");
+    await saveCuratedPartners(result.data);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Save partners error:", error);

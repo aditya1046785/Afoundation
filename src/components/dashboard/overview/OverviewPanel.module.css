@@ -1,0 +1,70 @@
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  min-width: 0;
+}
+.panelHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 21px;
+}
+.panelHeading h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 23px;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin: 0;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #758276;
+  margin: 0 0 9px;
+}
+.panelHeading .eyebrow { font-size: 9px; letter-spacing: 1.5px; }
+.iconLink {
+  border: 1px solid var(--line);
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+.iconLink:hover { background: #f0f4ed; }
+.chartHint { font-size: 10px; line-height: 1.6; color: var(--muted); margin: 16px 0 0; }
+.empty {
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  color: #758371;
+  padding: 20px;
+}
+.empty p { font-size: 12px; line-height: 1.6; max-width: 300px; margin: 0; }
+@media (min-width: 1500px) {
+  .panel { padding: 28px; }
+}
+@media (max-width: 1150px) {
+  .panel { padding: 20px; }
+  .panelHeading h2 { font-size: 21px; }
+}
+@media (max-width: 480px) {
+  .panel { padding: 18px 15px; border-radius: 11px; }
+  .panelHeading h2 { font-size: 21px; }
+  .eyebrow { font-size: 8px; letter-spacing: 1.2px; }
+  .panelHeading .eyebrow { font-size: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iconLink { transition: background 0.2s, box-shadow 0.2s; }
+}

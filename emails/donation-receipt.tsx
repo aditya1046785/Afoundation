@@ -10,6 +10,7 @@ import {
     Section,
 } from "@react-email/components";
 import { format } from "date-fns";
+import { rootEmailStyles } from "./emailStyles";
 
 interface DonationReceiptEmailProps {
     donorName: string;
@@ -82,20 +83,20 @@ export default function DonationReceiptEmail({
     );
 }
 
-const bodyStyle = { backgroundColor: "#F8FAFC", fontFamily: "Inter, sans-serif" };
-const containerStyle = { margin: "0 auto", maxWidth: "600px" };
-const headerStyle = { backgroundColor: "#1E40AF", padding: "30px 40px", textAlign: "center" as const };
-const orgNameStyle = { color: "#ffffff", fontSize: "24px", fontWeight: "bold", margin: "0" };
-const taglineStyle = { color: "#93C5FD", fontSize: "14px", margin: "5px 0 0" };
-const contentStyle = { backgroundColor: "#ffffff", padding: "40px" };
-const h2Style = { color: "#1E40AF", fontSize: "22px", marginBottom: "24px" };
-const textStyle = { color: "#374151", fontSize: "15px", lineHeight: "1.6", marginBottom: "16px" };
+const bodyStyle = rootEmailStyles.body;
+const containerStyle = rootEmailStyles.container;
+const headerStyle = rootEmailStyles.header;
+const orgNameStyle = rootEmailStyles.orgName;
+const taglineStyle = rootEmailStyles.tagline;
+const contentStyle = rootEmailStyles.content;
+const h2Style = rootEmailStyles.h2;
+const textStyle = rootEmailStyles.text;
 const receiptBoxStyle = { backgroundColor: "#EFF6FF", border: "1px solid #BFDBFE", borderRadius: "8px", padding: "20px", margin: "24px 0" };
 const receiptTitleStyle = { color: "#1E40AF", fontSize: "16px", fontWeight: "bold", marginBottom: "12px" };
 const receiptRowStyle = { color: "#374151", fontSize: "14px", margin: "6px 0" };
 const infoTextStyle = { color: "#6B7280", fontSize: "13px", fontStyle: "italic", marginBottom: "24px" };
-const buttonStyle = { backgroundColor: "#1E40AF", color: "#ffffff", fontWeight: "bold", padding: "14px 28px", borderRadius: "8px", textDecoration: "none", display: "inline-block" };
-const hrStyle = { borderColor: "#E5E7EB", margin: "32px 0" };
-const quoteStyle = { color: "#6B7280", fontSize: "14px", fontStyle: "italic", textAlign: "center" as const };
-const footerStyle = { backgroundColor: "#F3F4F6", padding: "20px 40px", textAlign: "center" as const };
-const footerSmallStyle = { color: "#9CA3AF", fontSize: "12px" };
+const buttonStyle = rootEmailStyles.button;
+const hrStyle = rootEmailStyles.hr;
+const quoteStyle = rootEmailStyles.quote;
+const footerStyle = rootEmailStyles.footer;
+const footerSmallStyle = rootEmailStyles.footerSmall;

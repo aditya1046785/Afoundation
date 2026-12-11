@@ -1,27 +1,3 @@
-import "next-auth";
-import "next-auth/jwt";
+import "../../types/next-auth";
 
-declare module "next-auth" {
-    interface User {
-        id: string;
-        role: string;
-        isApproved?: boolean;
-    }
-
-    interface Session {
-        user: User & {
-            id: string;
-            role: string;
-            isApproved: boolean;
-        };
-    }
-}
-
-declare module "next-auth/jwt" {
-    interface JWT {
-        id: string;
-        role: string;
-        isApproved?: boolean;
-        statusCheckedAt?: number;
-    }
-}
+export {};

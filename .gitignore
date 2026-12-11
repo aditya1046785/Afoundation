@@ -27,8 +27,7 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Package manager locks (keep only one)
-package-lock.json
+# Alternative package manager locks (npm lockfile is tracked)
 yarn.lock
 pnpm-lock.yaml
 
@@ -44,6 +43,17 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local agent and cloud tooling
+AGENTS.md
+.agents/
+.aws/
+.codex
+
+# Keep only the public README and file map in Markdown
+*.md
+!/README.md
+!/docs/FILE_MAP.md
 
 # Misc
 *.log

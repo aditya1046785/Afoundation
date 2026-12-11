@@ -1,0 +1,23 @@
+export const rootEmailStyles = {
+    body: { backgroundColor: "#F8FAFC", fontFamily: "Inter, sans-serif" },
+    container: { margin: "0 auto", maxWidth: "600px" },
+    header: { backgroundColor: "#1E40AF", padding: "30px 40px", textAlign: "center" as const },
+    orgName: { color: "#ffffff", fontSize: "24px", fontWeight: "bold", margin: "0" },
+    tagline: { color: "#93C5FD", fontSize: "14px", margin: "5px 0 0" },
+    content: { backgroundColor: "#ffffff", padding: "40px" },
+    h2: { color: "#1E40AF", fontSize: "22px", marginBottom: "24px" },
+    text: { color: "#374151", fontSize: "15px", lineHeight: "1.6", marginBottom: "16px" },
+    button: {
+        backgroundColor: "#1E40AF",
+        color: "#ffffff",
+        fontWeight: "bold",
+        padding: "14px 28px",
+        borderRadius: "8px",
+        textDecoration: "none",
+        display: "inline-block",
+    },
+    hr: { borderColor: "#E5E7EB", margin: "32px 0" },
+    quote: { color: "#6B7280", fontSize: "14px", fontStyle: "italic", textAlign: "center" as const },
+    footer: { backgroundColor: "#F3F4F6", padding: "20px 40px", textAlign: "center" as const },
+    footerSmall: { color: "#9CA3AF", fontSize: "12px" },
+};

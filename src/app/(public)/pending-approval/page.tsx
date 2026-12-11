@@ -4,7 +4,7 @@ import { CheckCircle2, Mail, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import prisma from "@/lib/prisma";
+import { getApprovedMember } from "@/logic/member-access";
 
 export const metadata: Metadata = {
     title: "Approval Pending | Nirashray Foundation",
@@ -14,19 +14,11 @@ export const metadata: Metadata = {
 export default async function PendingApprovalPage() {
     const session = await auth();
 
-    // If not logged in, redirect to login
     if (!session?.user) {
         redirect("/login");
     }
 
-    // Check current approval status from database
-    const member = await prisma.member.findUnique({
-        where: { userId: session.user.id },
-        select: { isApproved: true },
-    });
-
-    // If member is now approved, redirect to login to refresh session
-    if (member?.isApproved) {
+    if (await getApprovedMember(session.user.id)) {
         redirect("/login");
     }
 

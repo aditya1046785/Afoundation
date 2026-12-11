@@ -1,9 +1,9 @@
 export const revalidate = 60;
 import { Metadata } from "next";
-import prisma from "@/lib/prisma";
 import Image from "@/components/ui/site-image";
 import { formatDate } from "@/lib/utils";
 import { Calendar, MapPin, Clock } from "lucide-react";
+import { getPublicEventsPageData } from "@/logic/events";
 
 export const metadata: Metadata = {
     title: "Events",
@@ -16,21 +16,8 @@ interface EventType {
     isPublished: boolean; endDate: Date | null; minimumDonation: number;
 }
 
-export default async function EventsPage() {
-    const now = new Date();
-    const [upcoming, past]: [EventType[], EventType[]] = await Promise.all([
-        prisma.event.findMany({
-            where: { isPublished: true, OR: [{ endDate: { gt: now } }, { endDate: null, date: { gte: now } }] },
-            orderBy: { date: "asc" },
-        }),
-        prisma.event.findMany({
-            where: { isPublished: true, OR: [{ endDate: { lte: now } }, { endDate: null, date: { lt: now } }] },
-            orderBy: { date: "desc" },
-            take: 12,
-        }),
-    ]);
-
-    const EventCard = ({ event, isPast }: { event: EventType; isPast?: boolean }) => (
+function EventCard({ event, now, isPast }: { event: EventType; now: Date; isPast?: boolean }) {
+    return (
         <div className={`group flex flex-col pt-4 ${isPast ? "opacity-75 hover:opacity-100 transition-opacity" : ""}`}>
             <div className={`interior-photo aspect-[4/3] relative bg-[#fcf9f4] ${isPast ? "rounded-2xl grayscale hover:grayscale-0 transition-all" : "rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-4 border-white group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] group-hover:-translate-y-2"} overflow-hidden mb-8 transition-all duration-500`}>
                 {event.image ? (
@@ -48,28 +35,32 @@ export default async function EventsPage() {
             </div>
             <div className={`flex-1 flex flex-col pl-4 border-l ${isPast ? "border-brand-neutral-200" : "border-brand-accent-200/50 group-hover:border-brand-accent-400"} transition-colors duration-500`}>
                 <h3 className={`font-serif font-bold text-brand-neutral-800 mb-4 leading-snug line-clamp-2 ${isPast ? "text-xl" : "text-2xl group-hover:text-brand-accent-700 transition-colors"}`}>{event.title}</h3>
-
                 <div className={`flex flex-col gap-2 font-medium tracking-widest uppercase mb-4 ${isPast ? "text-[10px] text-brand-neutral-500" : "text-xs text-brand-accent-600"}`}>
                     <span className="flex items-center gap-2"><Calendar className="w-3.5 h-3.5" />{formatDate(event.date)}</span>
                     <span className="flex items-center gap-2"><Clock className="w-3.5 h-3.5" />{event.time}</span>
                     <span className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5" />{event.venue}</span>
                 </div>
                 {!isPast && (
-                    <div
-                        className="text-brand-neutral-500 text-base mb-6 line-clamp-3 font-normal leading-relaxed flex-1 prose-sm prose-slate prose-p:my-0 prose-headings:my-0"
-                    >{event.description.replace(/<[^>]*>/g, " ")}</div>
+                    <div className="text-brand-neutral-500 text-base mb-6 line-clamp-3 font-normal leading-relaxed flex-1 prose-sm prose-slate prose-p:my-0 prose-headings:my-0">
+                        {event.description.replace(/<[^>]*>/g, " ")}
+                    </div>
                 )}
-                {!isPast && event.endDate && <>
-                    <p className="mb-3 text-sm text-slate-500">Ends {event.endDate.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</p>
-                    <a href={`/donate?event=${encodeURIComponent(event.id)}`} className="mb-4 inline-block rounded-xl bg-[#073d2d] px-5 py-3 text-center font-semibold text-white">Donate ₹{event.minimumDonation.toLocaleString("en-IN")} or more & join</a>
-                </>}
+                {!isPast && event.endDate && (
+                    <>
+                        <p className="mb-3 text-sm text-slate-500">Ends {event.endDate.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</p>
+                        <a href={`/donate?event=${encodeURIComponent(event.id)}`} className="mb-4 inline-block rounded-xl bg-[#073d2d] px-5 py-3 text-center font-semibold text-white">Donate ₹{event.minimumDonation.toLocaleString("en-IN")} or more & join</a>
+                    </>
+                )}
             </div>
         </div>
     );
+}
+
+export default async function EventsPage() {
+    const { now, upcoming, past } = await getPublicEventsPageData();
 
     return (
         <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
-            {/* Subtle global paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
                 style={{
@@ -77,14 +68,10 @@ export default async function EventsPage() {
                 }}
             />
 
-            {/* Banner Section */}
             <div className="relative py-24 text-center border-b border-brand-accent-200/40">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-brand-neutral-50/50 rounded-full mix-blend-multiply filter blur-[100px] pointer-events-none" />
-
                 <div className="container mx-auto px-6 max-w-4xl relative z-10">
-                    <p className="font-serif italic text-brand-accent-600 text-xl tracking-wide mb-4">
-                        Happenings
-                    </p>
+                    <p className="font-serif italic text-brand-accent-600 text-xl tracking-wide mb-4">Happenings</p>
                     <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6 text-brand-neutral-800 tracking-tight relative inline-block">
                         Events
                         <svg className="absolute -bottom-1 -left-1 w-[110%] h-3 text-brand-accent-300 stroke-current opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none">
@@ -98,7 +85,6 @@ export default async function EventsPage() {
             </div>
 
             <div className="container mx-auto px-6 max-w-7xl py-16 relative z-10">
-                {/* Upcoming */}
                 <h2 className="font-serif text-3xl font-bold text-brand-neutral-800 mb-10 tracking-tight border-b-2 border-brand-accent-100 inline-block">Future Focus</h2>
                 {upcoming.length === 0 ? (
                     <div className="text-center py-20 bg-white/40 rounded-2xl border border-white/50 backdrop-blur-sm mb-16">
@@ -107,16 +93,15 @@ export default async function EventsPage() {
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14 mb-24">
-                        {upcoming.map((event) => <EventCard key={event.id} event={event} />)}
+                        {upcoming.map((event) => <EventCard key={event.id} event={event} now={now} />)}
                     </div>
                 )}
 
-                {/* Past */}
                 {past.length > 0 && (
                     <>
                         <h2 className="font-serif text-3xl font-bold text-brand-neutral-400 mb-10 tracking-tight border-b-2 border-brand-neutral-100 inline-block">Past Archives</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 opacity-80">
-                            {past.map((event) => <EventCard key={event.id} event={event} isPast />)}
+                            {past.map((event) => <EventCard key={event.id} event={event} now={now} isPast />)}
                         </div>
                     </>
                 )}

@@ -1,0 +1,126 @@
+.teamToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.teamControl {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #02372730;
+  border-radius: 50%;
+  background: #fcf9f4;
+  color: #023727;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.teamControl:hover {
+  background: #023727;
+  color: #fff;
+}
+
+.teamViewport {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 20px 12px 36px;
+  scrollbar-width: thin;
+  scrollbar-color: #02372755 #e5e2dd;
+  border-radius: 8px;
+}
+
+.teamViewport:focus-visible {
+  outline: 2px solid var(--home-accent, #ab3600);
+  outline-offset: 4px;
+}
+
+.teamCard {
+  position: relative;
+  align-self: flex-start;
+  display: flex;
+  flex: 0 0 290px;
+  flex-direction: column;
+  background: transparent;
+  transition: transform 250ms ease;
+}
+
+.teamPortrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 48% 48% 8px 8px;
+  background: #e5e2dd;
+}
+
+.teamCard:nth-child(even) .teamPortrait {
+  border-radius: 8px 64px 8px 64px;
+}
+
+.teamCategory {
+  position: absolute;
+  bottom: 40px;
+  left: 16px;
+  max-width: calc(100% - 32px);
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: #fcf9f4f2;
+  color: #023727;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.teamCaption {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: -24px 0 0 20px;
+  padding: 18px 12px 0 18px;
+  background: #f6f3ee;
+  border-radius: 20px 0 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .teamCard:hover {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .teamCard {
+    flex-basis: 280px;
+  }
+}
+
+@media (max-width: 639px) {
+  .teamToolbar {
+    flex-wrap: wrap;
+  }
+
+  .teamCard {
+    flex-basis: 78vw;
+    max-width: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teamCard,
+  .teamControl {
+    transition: none;
+  }
+}
+
+.teamPortrait {
+  box-shadow: 0 22px 30px -18px #002b2280, 0 5px 12px -6px #002b2240;
+}
+.teamCaption { background: var(--home-surface, #f6f3ee); }
+.teamCaption h3 { color: var(--home-heading, #023727); }
+.teamCaption p { color: var(--home-accent, #ab3600); }
+.teamToolbar p { color: var(--home-text, #414944); }
+.teamToolbar p span { color: var(--home-muted, #5c665f); }

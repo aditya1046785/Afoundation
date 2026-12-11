@@ -8,14 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { usePaymentFlow } from "@/hooks/usePaymentFlow";
+import {
+  buildPartnerRazorpayOptions,
+  submitPartnerApplication,
+  validatePartnerLogoFile,
+  verifyPartnerApplicationPayment,
+} from "@/logic/partner-ui";
 import styles from "./PartnersSection.module.css";
-
-async function submitApplication(form: FormData) {
-  const response = await fetch("/api/partners/apply", { method: "POST", body: form });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "Unable to submit application.");
-  return result;
-}
 
 export function PartnerApplicationForm({ initiallyOpen = false }: { initiallyOpen?: boolean }) {
   const [open, setOpen] = useState(initiallyOpen);
@@ -26,23 +25,10 @@ export function PartnerApplicationForm({ initiallyOpen = false }: { initiallyOpe
   const lock = useRef(false);
   const router = useRouter();
   const payment = usePaymentFlow<FormData>({
-    createOrder: async (form) => {
-      const result = await submitApplication(form);
-      return { orderId: result.orderId, razorpayOptions: {
-        key: result.key, order_id: result.orderId, amount: result.amount, currency: "INR",
-        name: "Nirashray Foundation", description: "Company partnership — ₹1,100",
-        prefill: { name: String(form.get("name")), email: String(form.get("email")), contact: String(form.get("phone") || "") },
-        theme: { color: "#023727" },
-      } };
-    },
-    verifyPayment: async (response) => {
-      const verification = await fetch("/api/partners/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(response) });
-      const result = await verification.json();
-      if (!verification.ok) throw new Error(result.error);
-      return { paymentId: response.razorpay_payment_id };
-    },
+    createOrder: async (form) => buildPartnerRazorpayOptions(await submitPartnerApplication(form), form),
+    verifyPayment: verifyPartnerApplicationPayment,
     onSuccess: () => { setMessage("Thank you! Your payment is confirmed and your company is now listed among our partners."); router.refresh(); },
-    onError: (error) => setError(error.message),
+    onError: (err) => setError(err.message),
   });
   const busy = submitting || payment.isSubmitting && payment.state.status !== "success";
   const verificationFailed = payment.state.status === "error" && !payment.state.retryable;
@@ -53,18 +39,18 @@ export function PartnerApplicationForm({ initiallyOpen = false }: { initiallyOpe
     lock.current = true;
     setError("");
     const form = new FormData(event.currentTarget);
-    const logo = form.get("logo");
-    if (!(logo instanceof File) || !logo.size || logo.size > 2 * 1024 * 1024) {
-      setError("Please upload a company logo under 2 MB."); lock.current = false; return;
+    const logoError = validatePartnerLogoFile(form.get("logo"));
+    if (logoError) {
+      setError(logoError); lock.current = false; return;
     }
     try {
       if (mode === "PAID") await payment.startPayment(form);
       else {
         setSubmitting(true);
-        await submitApplication(form);
+        await submitPartnerApplication(form);
         setMessage("Your partnership request has been submitted. Our team will review it before your company appears on the homepage.");
       }
-    } catch (error) { setError(error instanceof Error ? error.message : "Please try again."); }
+    } catch (err) { setError(err instanceof Error ? err.message : "Please try again."); }
     finally { setSubmitting(false); lock.current = false; }
   }
 

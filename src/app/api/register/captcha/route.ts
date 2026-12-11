@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { createCaptchaChallenge } from "@/lib/security";
+import { generateCaptchaChallenge } from "@/logic/captcha";
 
 export async function GET() {
-    const challenge = createCaptchaChallenge();
-    return NextResponse.json({ success: true, data: challenge });
+  const challenge = generateCaptchaChallenge();
+  return NextResponse.json({ success: true, data: challenge });
 }

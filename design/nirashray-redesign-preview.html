@@ -3,578 +3,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nirashray — proposed donor journey</title>
-<style>
-    :root {
-        --ink: #163d30;
-        --paper: #fcf9f4;
-        --accent: #ab3600;
-        --line: #d4d9cf;
-        --muted: #536257
-    }
-
-    * {
-        box-sizing: border-box
-    }
-
-    body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font: 16px/1.6 system-ui, sans-serif
-    }
-
-    button,
-    input,
-    select {
-        font: inherit
-    }
-
-    button,
-    a,
-    input,
-    select {
-        outline-offset: 5px
-    }
-
-    a {
-        color: inherit
-    }
-
-    button {
-        cursor: pointer
-    }
-
-    h1,
-    h2,
-    h3 {
-        font-family: Georgia, serif;
-        line-height: 1.1;
-        font-weight: 500
-    }
-
-    h1 {
-        font-size: clamp(38px, 5vw, 68px);
-        margin: 15px 0 24px;
-        letter-spacing: -.035em
-    }
-
-    h2 {
-        font-size: clamp(30px, 3vw, 44px);
-        margin: 10px 0 24px
-    }
-
-    h3 {
-        font-size: 27px;
-        margin: 18px 0 12px
-    }
-
-    p {
-        margin: 0 0 20px
-    }
-
-    .review {
-        background: #e9ebdf;
-        padding: 12px 24px;
-        font-size: 13px;
-        border-bottom: 1px solid var(--line)
-    }
-
-    .wrap {
-        max-width: 1200px;
-        margin: auto;
-        padding: 0 32px
-    }
-
-    .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        padding-top: 24px;
-        padding-bottom: 24px
-    }
-
-    .brand {
-        font: 700 25px Georgia, serif
-    }
-
-    .links {
-        display: flex;
-        gap: 22px;
-        align-items: center;
-        font-size: 14px
-    }
-
-    .links a {
-        text-decoration: none
-    }
-
-    .btn {
-        border: 1px solid var(--accent);
-        border-radius: 6px;
-        background: var(--accent);
-        color: white;
-        padding: 13px 22px;
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        text-decoration: none;
-        font-weight: 650;
-        min-height: 48px
-    }
-
-    .secondary {
-        color: var(--ink);
-        background: transparent;
-        border-color: var(--line)
-    }
-
-    .eyebrow {
-        text-transform: uppercase;
-        letter-spacing: .15em;
-        font-size: 12px;
-        font-weight: 700
-    }
-
-    .hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 64px;
-        align-items: center;
-        padding-top: 38px;
-        padding-bottom: 48px
-    }
-
-    .actions {
-        display: flex;
-        gap: 14px;
-        flex-wrap: wrap
-    }
-
-    .media {
-        background: #e5e7d9;
-        min-height: 350px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 36px;
-        border: 1px dashed #89977f;
-        border-radius: 4px;
-        text-align: center;
-        color: #45563f
-    }
-
-    .media strong {
-        display: block;
-        font: 28px/1.2 Georgia, serif;
-        margin-bottom: 14px
-    }
-
-    .media small {
-        display: block;
-        max-width: 340px
-    }
-
-    .note {
-        font-size: 13px;
-        color: var(--muted);
-        border-left: 2px solid #b87942;
-        padding: 8px 14px;
-        margin: 16px 0
-    }
-
-    .evidence {
-        display: flex;
-        justify-content: space-between;
-        gap: 22px;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        padding: 20px 0;
-        font-size: 14px
-    }
-
-    .section {
-        padding-top: 66px;
-        padding-bottom: 66px
-    }
-
-    .grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 28px
-    }
-
-    .card .media {
-        min-height: 200px;
-        padding: 24px
-    }
-
-    .card p {
-        color: var(--muted)
-    }
-
-    .card a {
-        font-weight: 650;
-        text-underline-offset: 5px
-    }
-
-    .story {
-        display: grid;
-        grid-template-columns: 1.1fr 1fr;
-        gap: 56px;
-        align-items: center
-    }
-
-    .story .media {
-        background: #d7decd;
-        min-height: 340px
-    }
-
-    .dark {
-        background: var(--ink);
-        color: var(--paper)
-    }
-
-    .dark .note {
-        color: #d2ddcf
-    }
-
-    .dark a {
-        color: #fff
-    }
-
-    .panel {
-        background: white;
-        border: 1px solid var(--line);
-        padding: 30px;
-        border-radius: 8px
-    }
-
-    .donor {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 64px
-    }
-
-    .choices {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin: 10px 0 24px
-    }
-
-    .choices button {
-        background: white;
-        border: 1px solid #a6b0a4;
-        padding: 10px 16px;
-        min-height: 46px;
-        border-radius: 5px;
-        color: var(--ink)
-    }
-
-    .choices button[aria-pressed=true] {
-        background: var(--ink);
-        color: white;
-        border-color: var(--ink)
-    }
-
-    label {
-        display: block;
-        font-weight: 600;
-        font-size: 14px;
-        margin: 14px 0 6px
-    }
-
-    select,
-    input {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #9ba596;
-        border-radius: 4px;
-        color: var(--ink);
-        background: white
-    }
-
-    .full {
-        width: 100%
-    }
-
-    .proof {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 45px
-    }
-
-    .docs a {
-        display: block;
-        padding: 16px 0;
-        border-bottom: 1px solid var(--line)
-    }
-
-    details {
-        border-bottom: 1px solid var(--line);
-        padding: 18px 0
-    }
-
-    summary {
-        cursor: pointer;
-        font-weight: 600
-    }
-
-    details p {
-        margin: 12px 0 0;
-        color: var(--muted)
-    }
-
-    footer {
-        padding: 35px 0 80px;
-        border-top: 1px solid var(--line)
-    }
-
-    .mobilebar {
-        display: none
-    }
-
-    .checkout {
-        max-width: 650px;
-        margin: 40px auto 90px;
-        padding: 0 24px
-    }
-
-    [hidden] {
-        display: none !important
-    }
-
-    .status {
-        background: #e9ebdf;
-        padding: 14px;
-        margin-top: 18px
-    }
-
-    .audit {
-        background: #f0eee4;
-        padding: 24px;
-        border: 1px solid var(--line)
-    }
-
-    .audit li {
-        margin: 10px 0
-    }
-
-    small {
-        font-size: 13px
-    }
-
-    .caption {
-        font-size: 13px;
-        color: var(--muted);
-        margin-top: 8px
-    }
-
-    .menu {
-        display: none
-    }
-
-    @media(max-width:760px) {
-        .wrap {
-            padding-left: 22px;
-            padding-right: 22px
-        }
-
-        .nav {
-            padding-top: 16px;
-            padding-bottom: 16px
-        }
-
-        .links a:not(.btn) {
-            display: none
-        }
-
-        .brand {
-            font-size: 21px
-        }
-
-        .links .btn {
-            padding: 9px 16px
-        }
-
-        .hero {
-            display: flex;
-            flex-direction: column;
-            gap: 26px;
-            padding-top: 16px;
-            padding-bottom: 32px
-        }
-
-        .hero h1 {
-            margin: 10px 0 16px
-        }
-
-        .hero p {
-            font-size: 15px
-        }
-
-        .hero .media {
-            min-height: 185px;
-            width: 100%;
-            padding: 20px
-        }
-
-        .hero .media strong {
-            font-size: 23px
-        }
-
-        .hero .note {
-            display: none
-        }
-
-        .evidence {
-            display: grid;
-            gap: 10px
-        }
-
-        .grid,
-        .story,
-        .donor,
-        .proof {
-            grid-template-columns: 1fr;
-            gap: 30px
-        }
-
-        .section {
-            padding-top: 44px;
-            padding-bottom: 44px
-        }
-
-        .panel {
-            padding: 22px
-        }
-
-        .mobilebar {
-            display: flex;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 10px 20px;
-            background: var(--paper);
-            border-top: 1px solid var(--line);
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px
-        }
-
-        .mobilebar small {
-            font-size: 12px
-        }
-
-        .story .media {
-            min-height: 240px
-        }
-    }
-
-    @media(prefers-reduced-motion:no-preference) {
-        html {
-            scroll-behavior: smooth
-        }
-    }
-</style>
+<link rel="stylesheet" href="./nirashray-redesign-preview.css">
 
 <body>
-    <div class="review"><strong>DESIGN PROPOSAL · 03 DEC 2026</strong> — Annotated wireframe. Media boxes specify real
-        assets to collect. Copy is proposed; facts, costs and documents require verification. No payments are processed.
-    </div>
+    <div class="review"><strong>DESIGN PROPOSAL · 03 DEC 2026</strong> — Annotated wireframe. Media boxes specify real assets to collect. Copy is proposed; facts, costs and documents require verification. No payments are processed.</div>
     <header class="wrap nav"><a class="brand" href="#" aria-label="Nirashray home">Nirashray</a>
-        <nav class="links" aria-label="Main"><a href="#work">Our work</a><a href="#proof">Impact & trust</a><a
-                href="#story">Our story</a><a class="btn" href="#give">Donate</a></nav>
+        <nav class="links" aria-label="Main"><a href="#work">Our work</a><a href="#proof">Impact & trust</a><a href="#story">Our story</a><a class="btn" href="#give">Donate</a></nav>
     </header>
     <main id="home">
         <section class="wrap hero">
             <div><span class="eyebrow">Education · Gau seva · Annakshetra</span>
                 <h1>Care today.<br>Hope for tomorrow.</h1>
-                <p>Help girls learn, give rescued cows lifelong care, and bring nourishing meals to people who need
-                    them.</p>
-                <div class="actions"><a class="btn" href="#give">Choose your seva →</a><a class="btn secondary"
-                        href="#story">See the work</a></div>
-                <div class="note">01 / Lead with the mission and one giving action. This short headline replaces the
-                    current keyword-heavy title. Location appears once verified.</div>
+                <p>Help girls learn, give rescued cows lifelong care, and bring nourishing meals to people who need them.</p>
+                <div class="actions"><a class="btn" href="#give">Choose your seva →</a><a class="btn secondary" href="#story">See the work</a></div>
+                <div class="note">01 / Lead with the mission and one giving action. This short headline replaces the current keyword-heavy title. Location appears once verified.</div>
             </div>
             <div>
                 <div class="media">
-                    <div><strong>One real moment of care.</strong><small>HERO PHOTO · A Nirashray volunteer serving a
-                            meal at eye level. Natural light; clear faces with consent; meaningful action. Separate
-                            mobile crop.</small></div>
+                    <div><strong>One real moment of care.</strong><small>HERO PHOTO · A Nirashray volunteer serving a meal at eye level. Natural light; clear faces with consent; meaningful action. Separate mobile crop.</small></div>
                 </div>
                 <p class="caption">Production caption: actual activity · location · month/year.</p>
             </div>
         </section>
         <div class="wrap">
-            <div class="evidence"><span>Organization identity → linked registration</span><span>How funds are used →
-                    latest report</span><span>Donation help → named contact</span></div>
-            <p class="caption">02 / Wireframe labels only. Replace with verified, linked evidence; omit anything
-                unavailable.</p>
+            <div class="evidence"><span>Organization identity → linked registration</span><span>How funds are used → latest report</span><span>Donation help → named contact</span></div>
+            <p class="caption">02 / Wireframe labels only. Replace with verified, linked evidence; omit anything unavailable.</p>
         </div>
         <section id="work" class="wrap section"><span class="eyebrow">Three ways to make care possible</span>
             <h2>Where would you like to help?</h2>
             <div class="grid">
                 <article class="card">
                     <div class="media">
-                        <div><strong>Learning in progress</strong><small>Real student and teacher; consented classroom
-                                photograph.</small></div>
+                        <div><strong>Learning in progress</strong><small>Real student and teacher; consented classroom photograph.</small></div>
                     </div>
                     <h3>A chance to learn.</h3>
-                    <p>Girls’ education: show the current learning need, who delivers the programme, and its next
-                        milestone.</p><a href="#give" data-cause="Girls’ education">Support girls’ education →</a>
+                    <p>Girls’ education: show the current learning need, who delivers the programme, and its next milestone.</p><a href="#give" data-cause="Girls’ education">Support girls’ education →</a>
                 </article>
                 <article class="card">
                     <div class="media">
-                        <div><strong>Care, every day</strong><small>Real caretaker feeding or treating a rescued cow. No
-                                distress-led imagery.</small></div>
+                        <div><strong>Care, every day</strong><small>Real caretaker feeding or treating a rescued cow. No distress-led imagery.</small></div>
                     </div>
                     <h3>A life cared for.</h3>
-                    <p>Gau seva: explain feed, shelter and veterinary care, supported by a dated field update.</p><a
-                        href="#give" data-cause="Cow care">Support cow care →</a>
+                    <p>Gau seva: explain feed, shelter and veterinary care, supported by a dated field update.</p><a href="#give" data-cause="Cow care">Support cow care →</a>
                 </article>
                 <article class="card">
                     <div class="media">
-                        <div><strong>A meal shared</strong><small>Real cooking and serving activity, photographed
-                                respectfully.</small></div>
+                        <div><strong>A meal shared</strong><small>Real cooking and serving activity, photographed respectfully.</small></div>
                     </div>
                     <h3>A nourishing meal.</h3>
-                    <p>Annakshetra: name the current service location and actual dates; distinguish seasonal camps from
-                        ongoing work.</p><a href="#give" data-cause="Community meals">Support community meals →</a>
+                    <p>Annakshetra: name the current service location and actual dates; distinguish seasonal camps from ongoing work.</p><a href="#give" data-cause="Community meals">Support community meals →</a>
                 </article>
             </div>
-            <div class="note">03 / Each production card opens its own programme page. Show one current need, one
-                verified outcome, one CTA. Progress bars appear only for reconciled campaigns.</div>
+            <div class="note">03 / Each production card opens its own programme page. Show one current need, one verified outcome, one CTA. Progress bars appear only for reconciled campaigns.</div>
         </section>
         <section id="story" class="dark">
             <div class="wrap section story">
                 <div class="media">
-                    <div><strong>▶ A day of seva</strong><small>VIDEO PLACEMENT · 60–90 seconds. Real locations, workers
-                            and beneficiaries; captions in Hindi and English. Load the player only after the visitor
-                            presses play.</small></div>
+                    <div><strong>▶ A day of seva</strong><small>VIDEO PLACEMENT · 60–90 seconds. Real locations, workers and beneficiaries; captions in Hindi and English. Load the player only after the visitor presses play.</small></div>
                 </div>
                 <div><span class="eyebrow">See what your support makes possible</span>
                     <h2>Meet the people<br>doing the work.</h2>
-                    <p>Follow one real activity from preparation to delivery. Explain the need, show the work, then
-                        report the outcome.</p>
-                    <p>A short, approved quote from a teacher, caretaker or volunteer belongs here, with their name and
-                        role.</p>
-                    <div class="note">04 / Video follows the cause overview and precedes the main ask. No autoplay
-                        audio. On mobile, poster first, story second. Transcript remains available.</div>
+                    <p>Follow one real activity from preparation to delivery. Explain the need, show the work, then report the outcome.</p>
+                    <p>A short, approved quote from a teacher, caretaker or volunteer belongs here, with their name and role.</p>
+                    <div class="note">04 / Video follows the cause overview and precedes the main ask. No autoplay audio. On mobile, poster first, story second. Transcript remains available.</div>
                 </div>
             </div>
         </section>
         <section id="give" class="wrap section donor">
             <div><span class="eyebrow">Your seva starts here</span>
                 <h2>Choose a cause.<br>Help it continue.</h2>
-                <p>One clear donation component used across the site. A programme-page visitor arrives with the cause
-                    already selected.</p>
-                <div class="note">05 / Collect amount and frequency here. Collect donor details once at checkout. These
-                    amounts are illustrative choices, not claims about what they purchase.</div>
-                <p><strong>Monthly giving:</strong> explain the actual billing schedule, receipt delivery and
-                    cancellation process before authorization.</p>
+                <p>One clear donation component used across the site. A programme-page visitor arrives with the cause already selected.</p>
+                <div class="note">05 / Collect amount and frequency here. Collect donor details once at checkout. These amounts are illustrative choices, not claims about what they purchase.</div>
+                <p><strong>Monthly giving:</strong> explain the actual billing schedule, receipt delivery and cancellation process before authorization.</p>
             </div>
             <form class="panel" id="donation"><label for="cause">I’d like to support</label><select id="cause">
                     <option>Where most needed</option>
@@ -582,32 +82,20 @@
                     <option>Cow care</option>
                     <option>Community meals</option>
                 </select><label>How often?</label>
-                <div class="choices" id="frequency" role="group" aria-label="Donation frequency"><button type="button"
-                        aria-pressed="true" data-value="once">Give once</button><button type="button"
-                        aria-pressed="false" data-value="monthly">Give monthly</button></div><label>Choose an
-                    amount</label>
-                <div class="choices" id="amounts" role="group" aria-label="Suggested amounts"><button type="button"
-                        aria-pressed="true" data-value="500">₹500</button><button type="button" aria-pressed="false"
-                        data-value="1100">₹1,100</button><button type="button" aria-pressed="false"
-                        data-value="2500">₹2,500</button></div><label for="amount">Amount in rupees</label><input
-                    id="amount" type="number" inputmode="numeric" value="500" min="1" step="1" required>
-                <p class="caption" id="frequency-note">A single contribution.</p><button class="btn full"
-                    type="submit">Continue to your details →</button>
+                <div class="choices" id="frequency" role="group" aria-label="Donation frequency"><button type="button" aria-pressed="true" data-value="once">Give once</button><button type="button" aria-pressed="false" data-value="monthly">Give monthly</button></div><label>Choose an amount</label>
+                <div class="choices" id="amounts" role="group" aria-label="Suggested amounts"><button type="button" aria-pressed="true" data-value="500">₹500</button><button type="button" aria-pressed="false" data-value="1100">₹1,100</button><button type="button" aria-pressed="false" data-value="2500">₹2,500</button></div><label for="amount">Amount in rupees</label><input id="amount" type="number" inputmode="numeric" value="500" min="1" step="1" required>
+                <p class="caption" id="frequency-note">A single contribution.</p><button class="btn full" type="submit">Continue to your details →</button>
                 <p class="caption">Prototype only · No account needed in the proposed flow.</p>
             </form>
         </section>
         <section id="proof" class="wrap section proof">
             <div><span class="eyebrow">Trust you can inspect</span>
                 <h2>See where<br>your support goes.</h2>
-                <p>Publish the reporting period, programme spending and actual results together. Link each number to its
-                    source.</p>
-                <div class="note">06 / Replace slogans such as “100% transparent” with dated evidence. No invented
-                    totals, ratings, endorsements or promises.</div>
+                <p>Publish the reporting period, programme spending and actual results together. Link each number to its source.</p>
+                <div class="note">06 / Replace slogans such as “100% transparent” with dated evidence. No invented totals, ratings, endorsements or promises.</div>
             </div>
             <div class="panel docs"><strong>Evidence module · content required</strong>
-                <p>Latest annual report · period and PDF size<br>Registration · document and identity<br>Donation
-                    receipt information<br>Programme spending and updates</p><small>In production these are direct
-                    document links. This prototype intentionally does not invent files.</small>
+                <p>Latest annual report · period and PDF size<br>Registration · document and identity<br>Donation receipt information<br>Programme spending and updates</p><small>In production these are direct document links. This prototype intentionally does not invent files.</small>
             </div>
         </section>
         <section class="wrap section"><span class="eyebrow">From the field</span>
@@ -626,25 +114,21 @@
                     <p>Service date and location, reconciled meal count, and team account.</p>
                 </article>
             </div>
-            <div class="note">07 / Three selected updates from the CMS. Events move out of “upcoming” after their date.
-                No duplicate image marquees or automatically advancing stories.</div>
+            <div class="note">07 / Three selected updates from the CMS. Events move out of “upcoming” after their date. No duplicate image marquees or automatically advancing stories.</div>
         </section>
         <section class="wrap section">
             <h2>Before you give</h2>
             <details>
                 <summary>How will my donation be used?</summary>
-                <p>Production answer must explain restricted programme gifts versus general support, including what
-                    happens if a campaign is fully funded.</p>
+                <p>Production answer must explain restricted programme gifts versus general support, including what happens if a campaign is fully funded.</p>
             </details>
             <details>
                 <summary>What receipt will I receive?</summary>
-                <p>Explain the actual receipt delivery channel, timing and applicable documentation. Link verified
-                    eligibility information.</p>
+                <p>Explain the actual receipt delivery channel, timing and applicable documentation. Link verified eligibility information.</p>
             </details>
             <details>
                 <summary>How do monthly donations work?</summary>
-                <p>State authorization, billing frequency, cancellation steps and whom to contact for help. Test those
-                    actions before publishing promises.</p>
+                <p>State authorization, billing frequency, cancellation steps and whom to contact for help. Test those actions before publishing promises.</p>
             </details>
             <details>
                 <summary>Can I visit or volunteer?</summary>
@@ -661,46 +145,25 @@
                 <li>Align About, updates, gallery, events, contact and volunteer flows.</li>
                 <li>Validate mobile, keyboard, performance, receipts and analytics before rollout.</li>
             </ol>
-            <p>Success is measured through confirmed donations per visitor, checkout completion, recurring retention and
-                reduced support friction. A visual proposal alone cannot establish conversion lift.</p>
+            <p>Success is measured through confirmed donations per visitor, checkout completion, recurring retention and reduced support friction. A visual proposal alone cannot establish conversion lift.</p>
         </section>
     </main>
-    <section id="checkout" class="checkout" hidden tabindex="-1"><button id="back" class="btn secondary">← Back to your
-            selection</button>
+    <section id="checkout" class="checkout" hidden tabindex="-1"><button id="back" class="btn secondary">← Back to your selection</button>
         <h1>Your donation</h1>
         <div class="panel">
             <p id="summary" aria-live="polite"></p>
             <p><strong>Checkout layout proposal</strong></p>
-            <p>1. Name and receipt delivery details<br>2. Additional receipt information when applicable<br>3. Explicit
-                recurring authorization, when selected<br>4. Review amount, cause and frequency<br>5. Proceed to the
-                existing payment provider</p>
-            <div class="note">No personal information is collected in this preview.</div><button id="simulate"
-                class="btn full">Preview confirmation state</button>
-            <div id="confirmation" class="status" hidden role="status"><strong>Confirmation layout — demonstration
-                    only</strong><br>Production: show confirmed payment reference, amount and purpose; receipt status
-                with retry/help; optional update consent. Pending and failed payments receive distinct screens. No
-                donation has occurred.</div>
+            <p>1. Name and receipt delivery details<br>2. Additional receipt information when applicable<br>3. Explicit recurring authorization, when selected<br>4. Review amount, cause and frequency<br>5. Proceed to the existing payment provider</p>
+            <div class="note">No personal information is collected in this preview.</div><button id="simulate" class="btn full">Preview confirmation state</button>
+            <div id="confirmation" class="status" hidden role="status"><strong>Confirmation layout — demonstration only</strong><br>Production: show confirmed payment reference, amount and purpose; receipt status with retry/help; optional update consent. Pending and failed payments receive distinct screens. No donation has occurred.</div>
         </div>
     </section>
     <footer class="wrap"><strong>Nirashray Foundation · Proposed design direction</strong>
         <p>Compassion through real work. Confidence through evidence. Continuity through considered giving.</p>
-        <small>Reference studied: <a href="https://gausevadham.org/">Gau Seva Dham homepage</a> and <a
-                href="https://gausevadham.org/our_campaigns/monthly_donation">monthly donation page</a>. Original
-            structure proposed for Nirashray’s three-part mission.</small>
+        <small>Reference studied: <a href="https://gausevadham.org/">Gau Seva Dham homepage</a> and <a href="https://gausevadham.org/our_campaigns/monthly_donation">monthly donation page</a>. Original structure proposed for Nirashray’s three-part mission.</small>
     </footer>
-    <div class="mobilebar" id="mobilebar"><small>Education · Care · Meals</small><a class="btn" href="#give">Donate
-            →</a></div>
-    <script>
-        let frequency = 'once'; const amount = document.querySelector('#amount');
-        document.querySelectorAll('#frequency button').forEach(b => b.onclick = () => { frequency = b.dataset.value; document.querySelectorAll('#frequency button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.querySelector('#frequency-note').textContent = frequency === 'monthly' ? 'A recurring monthly contribution; authorization required at checkout.' : 'A single contribution.'; });
-        document.querySelectorAll('#amounts button').forEach(b => b.onclick = () => { amount.value = b.dataset.value; syncAmount(); });
-        function syncAmount() { document.querySelectorAll('#amounts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === amount.value))); } amount.oninput = syncAmount;
-        document.querySelectorAll('[data-cause]').forEach(a => a.onclick = () => document.querySelector('#cause').value = a.dataset.cause);
-        document.querySelector('#donation').onsubmit = e => { e.preventDefault(); document.querySelector('#summary').textContent = '₹' + Number(amount.value).toLocaleString('en-IN') + (frequency === 'monthly' ? ' every month' : ' once') + ' · ' + document.querySelector('#cause').value; document.querySelector('#home').hidden = true; document.querySelector('#checkout').hidden = false; document.querySelector('#mobilebar').hidden = true; document.querySelector('#confirmation').hidden = true; document.querySelector('#checkout').focus(); window.scrollTo(0, 0); };
-        document.querySelector('#back').onclick = () => { document.querySelector('#checkout').hidden = true; document.querySelector('#home').hidden = false; document.querySelector('#mobilebar').hidden = false; document.querySelector('#give').scrollIntoView(); document.querySelector('#cause').focus(); };
-        document.querySelector('#simulate').onclick = () => document.querySelector('#confirmation').hidden = false;
-        document.querySelectorAll('header a').forEach(a => a.addEventListener('click', () => { document.querySelector('#checkout').hidden = true; document.querySelector('#home').hidden = false; document.querySelector('#mobilebar').hidden = false; }));
-    </script>
+    <div class="mobilebar" id="mobilebar"><small>Education · Care · Meals</small><a class="btn" href="#give">Donate →</a></div>
+    <script src="./nirashray-redesign-preview.js"></script>
 </body>
 
 </html>

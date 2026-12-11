@@ -9,6 +9,8 @@ import {
     Text,
 } from "@react-email/components";
 
+import { srcEmailStyles } from "./emailStyles";
+
 interface ApprovalEmailProps {
     name: string;
     memberId: string;
@@ -80,13 +82,13 @@ export function MemberApprovalEmail({ name, memberId, approved, reason }: Approv
     );
 }
 
-const bodyStyle = { backgroundColor: "#f8fafc", fontFamily: "'Inter', system-ui, sans-serif" };
-const containerStyle = { maxWidth: "560px", margin: "0 auto", padding: "20px" };
-const headerStyle = { padding: "32px", borderRadius: "12px 12px 0 0", textAlign: "center" as const };
-const titleStyle = { color: "#fff", fontSize: "22px", fontWeight: "bold", margin: "0" };
-const contentStyle = { backgroundColor: "#fff", padding: "32px", borderRadius: "0 0 12px 12px" };
-const greetingStyle = { fontSize: "16px", fontWeight: "600", color: "#1e293b" };
-const textStyle = { fontSize: "14px", color: "#475569", lineHeight: "1.6" };
-const footerTextStyle = { fontSize: "14px", color: "#64748b", marginTop: "24px" };
+const bodyStyle = srcEmailStyles.body;
+const containerStyle = srcEmailStyles.container;
+const headerStyle = srcEmailStyles.header;
+const titleStyle = srcEmailStyles.title;
+const contentStyle = srcEmailStyles.content;
+const greetingStyle = srcEmailStyles.greeting;
+const textStyle = srcEmailStyles.text;
+const footerTextStyle = srcEmailStyles.footerText;
 
 export default MemberApprovalEmail;

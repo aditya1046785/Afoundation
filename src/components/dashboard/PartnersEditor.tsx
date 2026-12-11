@@ -9,7 +9,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CloudinaryUploadButton } from "@/components/ui/cloudinary-upload-button";
-import { partnerSchema, type Partner } from "@/lib/partners";
+import { type Partner } from "@/lib/partners";
+import {
+  movePartnerItem,
+  removePartnerItem,
+  saveCuratedPartnersList,
+  validateAndUpsertPartner,
+} from "@/logic/partner-ui";
 
 const emptyForm = { name: "", src: "", href: "" };
 
@@ -28,35 +34,25 @@ export function PartnersEditor({ initialPartners }: { initialPartners: Partner[]
 
   function addOrUpdate(event: React.FormEvent) {
     event.preventDefault();
-    const parsed = partnerSchema.safeParse({ ...form, id: editingId || crypto.randomUUID() });
-    if (!parsed.success) {
-      toast.error(!form.src ? "Upload a company logo first." : parsed.error.issues[0].message);
+    const result = validateAndUpsertPartner(partners, form, editingId);
+    if (!result.ok) {
+      toast.error(result.error);
       return;
     }
-    if (!editingId && partners.length >= 100) {
-      toast.error("You can add up to 100 partners.");
-      return;
-    }
-    setPartners(editingId ? partners.map((partner) => partner.id === editingId ? parsed.data : partner) : [...partners, parsed.data]);
+    setPartners(result.partners);
     setDirty(true);
     resetForm();
   }
 
   function move(index: number, direction: number) {
-    const next = [...partners];
-    [next[index], next[index + direction]] = [next[index + direction], next[index]];
-    setPartners(next);
+    setPartners(movePartnerItem(partners, index, direction));
     setDirty(true);
   }
 
   async function save() {
     setSaving(true);
     try {
-      const response = await fetch("/api/partners", {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(partners),
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || "Unable to save partners.");
+      await saveCuratedPartnersList(partners);
       setDirty(false);
       toast.success("Partners saved to the homepage.");
       router.refresh();
@@ -123,7 +119,7 @@ export function PartnersEditor({ initialPartners }: { initialPartners: Partner[]
               <Button variant="ghost" size="icon" disabled={saving || formPending || index === 0} onClick={() => move(index, -1)} aria-label={`Move ${partner.name} earlier`}><ArrowUp size={16} /></Button>
               <Button variant="ghost" size="icon" disabled={saving || formPending || index === partners.length - 1} onClick={() => move(index, 1)} aria-label={`Move ${partner.name} later`}><ArrowDown size={16} /></Button>
               <Button variant="ghost" size="icon" disabled={saving || formPending} onClick={() => { setEditingId(partner.id); setForm({ name: partner.name, src: partner.src, href: partner.href }); document.getElementById("partner-name")?.focus(); }} aria-label={`Edit ${partner.name}`}><Pencil size={16} /></Button>
-              <Button variant="ghost" size="icon" disabled={saving || formPending} onClick={() => { setPartners(partners.filter((item) => item.id !== partner.id)); setDirty(true); }} aria-label={`Remove ${partner.name}`}><Trash2 size={16} /></Button>
+              <Button variant="ghost" size="icon" disabled={saving || formPending} onClick={() => { setPartners(removePartnerItem(partners, partner.id)); setDirty(true); }} aria-label={`Remove ${partner.name}`}><Trash2 size={16} /></Button>
             </div>
           </div>
         ))}

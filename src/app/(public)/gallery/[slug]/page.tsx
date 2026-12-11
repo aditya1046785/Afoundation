@@ -1,41 +1,33 @@
-import { cache } from "react";
 export const revalidate = 60;
 import { Metadata } from "next";
-import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Image from "@/components/ui/site-image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { getPublicGalleryAlbumBySlug } from "@/logic/gallery";
 
 interface Props { params: Promise<{ slug: string }> }
 
 // Generate unknown albums on first request and cache subsequent visits.
 export function generateStaticParams() { return []; }
 
-const getAlbum = cache((slug: string) => prisma.galleryAlbum.findUnique({
-    where: { slug, isVisible: true },
-    include: { photos: { orderBy: { displayOrder: "asc" } } },
-}));
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
-    const album = await getAlbum(slug);
+    const album = await getPublicGalleryAlbumBySlug(slug);
     if (!album) return { title: "Album Not Found" };
     return { title: `${album.title} — Gallery`, description: album.description || "" };
 }
 
 export default async function AlbumPage({ params }: Props) {
     const { slug } = await params;
-    const album = await getAlbum(slug);
+    const album = await getPublicGalleryAlbumBySlug(slug);
     if (!album) notFound();
 
     return (
         <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden">
-            {/* Background Texture */}
             <div className="fixed inset-0 pointer-events-none opacity-[0.03] mix-blend-multiply transition-opacity duration-1000" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }} />
 
             <div className="relative pt-32 pb-16 px-4 border-b border-brand-accent-900/10 bg-[#fffcf5] overflow-hidden">
-                {/* Decorative Elements */}
                 <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-[600px] h-[600px] bg-brand-accent-400/10 rounded-full blur-3xl pointer-events-none" />
                 <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-brand-neutral-400/10 rounded-full blur-3xl pointer-events-none" />
 

@@ -1,0 +1,65 @@
+.chartSummary { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; min-height: 39px; }
+.chartSummary strong { font-size: 28px; font-weight: 600; letter-spacing: -1px; }
+.chartSummary span { font-size: 11px; color: var(--muted); }
+.chart { margin-top: 15px; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.details { margin-top: 14px; font-size: 11px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); }
+.details summary { cursor: pointer; min-height: 28px; padding: 5px 0; }
+.details p { font-size: 10px; margin-top: 9px; }
+.tableWrap { overflow: auto; max-height: 300px; }
+.tableWrap table { border-collapse: collapse; width: 100%; font-size: 11px; white-space: nowrap; }
+.tableWrap th, .tableWrap td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px; }
+.tableWrap caption { text-align: left; padding: 8px; font-weight: 600; }
+.legend { display: flex; gap: 18px; font-size: 10px; color: var(--muted); }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.bars {
+  height: 150px;
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  margin-top: 28px;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(to top, transparent 0, transparent 49px, #eef0eb 49px, #eef0eb 50px);
+}
+.barColumn {
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  border-radius: 4px 4px 0 0;
+}
+.barColumn > div { min-width: 2px; }
+.barColumn:hover, .barColumn:focus { filter: brightness(1.1); }
+.barTooltip {
+  display: none;
+  position: absolute;
+  background: #173e31;
+  color: white;
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  text-align: center;
+  z-index: 2;
+  line-height: 1.6;
+}
+.barColumn:first-child .barTooltip { left: 0; transform: none; }
+.barColumn:last-child .barTooltip { left: auto; right: 0; transform: none; }
+.barColumn:hover .barTooltip, .barColumn:focus .barTooltip { display: block; }
+.axis { display: flex; justify-content: space-between; margin-top: 12px; font-size: 10px; color: var(--muted); }
+@media (max-width: 480px) {
+  .chartSummary { gap: 6px; flex-direction: column; }
+  .chartSummary strong { font-size: 26px; }
+  .chart { margin-top: 23px; }
+  .chart svg { min-height: 135px; }
+  .chart svg text { font-size: 20px; }
+  .bars { gap: 4px; }
+  .barTooltip { width: 120px; font-size: 9px; }
+}

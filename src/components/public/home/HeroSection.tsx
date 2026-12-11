@@ -1,195 +1,8 @@
-import Image from "@/components/ui/site-image";
 import Link from "next/link";
-
-import {
-  ArrowRight,
-  BadgeCheck,
-  GraduationCap,
-  HandHeart,
-  Heart,
-  IdCard,
-  Landmark,
-  PawPrint,
-  ShieldCheck,
-  Soup,
-} from "lucide-react";
+import { ArrowRight, HandHeart, Heart, IdCard } from "lucide-react";
 import styles from "./HeroSection.module.css";
-
-function HeroAccreditations() {
-  return (
-    <div className="flex flex-wrap items-center justify-start gap-3 md:gap-4 mb-6">
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[12px] bg-[#ffffff] border border-[#c0c8c3]/60 text-[#1c1c19] shadow-sm text-[11px] leading-[14px] tracking-[0.06em] font-semibold">
-        <BadgeCheck
-          aria-hidden="true"
-          className="shrink-0 size-[17px] text-[#ab3600]"
-        />
-        <span>Income Tax 80G Certified (50% Tax Relief)</span>
-      </div>
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[12px] bg-[#ffffff] border border-[#c0c8c3]/60 text-[#1c1c19] shadow-sm text-[11px] leading-[14px] tracking-[0.06em] font-semibold">
-        <Landmark
-          aria-hidden="true"
-          className="shrink-0 size-[17px] text-[#023727]"
-        />
-        <span>NITI Aayog Darpan: REG/2025/0559454</span>
-      </div>
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[12px] bg-[#ffffff] border border-[#c0c8c3]/60 text-[#1c1c19] shadow-sm text-[11px] leading-[14px] tracking-[0.06em] font-semibold">
-        <ShieldCheck
-          aria-hidden="true"
-          className="shrink-0 size-[17px] text-[#023727]"
-        />
-        <span>100% Audited Seva Ledger</span>
-      </div>
-    </div>
-  );
-}
-
-function HeroTrustPillars() {
-  return (
-    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 xl:grid-cols-4 gap-3 w-full">
-      <div className="bg-[#ffffff] p-3.5 rounded-[8px] border border-[#c0c8c3]/60 shadow-sm flex items-center gap-3">
-        <div className="w-11 h-11 rounded-[4px] bg-[#ffdbcf]/50 flex items-center justify-center shrink-0">
-          <BadgeCheck
-            aria-hidden="true"
-            className="shrink-0 text-[#ab3600] size-[22px]"
-          />
-        </div>
-        <div className="min-w-0">
-          <div className="text-xs leading-4 tracking-[0.04em] text-[#023727] font-bold leading-snug">
-            80G Tax Exemption
-          </div>
-          <div className="text-[12px] text-[#414944] font-medium">
-            50% Tax Deductible
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-[#ffffff] p-3.5 rounded-[8px] border border-[#c0c8c3]/60 shadow-sm flex items-center gap-3">
-        <div className="w-11 h-11 rounded-[4px] bg-[#ffdbcf]/50 flex items-center justify-center shrink-0">
-          <GraduationCap
-            aria-hidden="true"
-            className="shrink-0 text-[#ab3600] size-[22px]"
-          />
-        </div>
-        <div className="min-w-0">
-          <div className="text-xs leading-4 tracking-[0.04em] text-[#023727] font-bold leading-snug">
-            Girls Vidyapeeth
-          </div>
-          <div className="text-[12px] text-[#414944] font-medium">
-            Free Tech &amp; Coding
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-[#ffffff] p-3.5 rounded-[8px] border border-[#c0c8c3]/60 shadow-sm flex items-center gap-3">
-        <div className="w-11 h-11 rounded-[4px] bg-[#023727]/10 flex items-center justify-center shrink-0">
-          <PawPrint
-            aria-hidden="true"
-            className="shrink-0 text-[#023727] size-[22px]"
-          />
-        </div>
-        <div className="min-w-0">
-          <div className="text-xs leading-4 tracking-[0.04em] text-[#023727] font-bold leading-snug">
-            Surabhi Gaushala
-          </div>
-          <div className="text-[12px] text-[#414944] font-medium">
-            Rescued &amp; Medical Care
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-[#ffffff] p-3.5 rounded-[8px] border border-[#c0c8c3]/60 shadow-sm flex items-center gap-3">
-        <div className="w-11 h-11 rounded-[4px] bg-[#ffdea6]/60 flex items-center justify-center shrink-0">
-          <Soup
-            aria-hidden="true"
-            className="shrink-0 text-[#402c00] size-[22px]"
-          />
-        </div>
-        <div className="min-w-0">
-          <div className="text-xs leading-4 tracking-[0.04em] text-[#023727] font-bold leading-snug">
-            Magh Mela Bhandara
-          </div>
-          <div className="text-[12px] text-[#414944] font-medium">
-            24/7 Annakshetra Seva
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function HeroMissionCard() {
-  return (
-    <div className={`lg:col-span-5 ${styles.missionComposition}`}>
-      <div className={styles.missionFigure}>
-        <div className={styles.missionInner}>
-          <div className={styles.missionPhoto}>
-            <Image
-              alt="Nirashray Foundation field operations across Prayagraj and Kashi"
-              className={styles.missionImage}
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHGYZtTzlGXpQIhI5HlXA61OSk7DLL_aUwzHvfQzm2k9-iQj51xkmQKoT7g1SKnsS2IP1nF0BVjpA2mrhIOh1TftBqCLjIEgs1XkUmzF9L9xUF-GEl1HOI40-aJ_xxe8TQnYmsz0oWmhaBjD7FY78Bh4aRq7cB84LxWWZos8XqMuwNL2qG5BWQmH2-hRNIctLOUQFcW3n0kglOHwTBgVN06jMYFOu3xMqmnT0hoHV3"
-              fill
-              sizes="(min-width: 1024px) 460px, (min-width: 560px) 480px, calc(100vw - 64px)"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
-
-            <div className={styles.missionLabel}>
-              <HandHeart
-                aria-hidden="true"
-                className="shrink-0 size-[16px] text-[#ab3600]"
-              />
-              <span className="text-[11px] leading-[14px] tracking-[0.06em] font-bold text-[#1c1c19]">
-                त्रिवेणी व काशी सेवा धाम
-              </span>
-            </div>
-
-            <div className={styles.missionStatus}>
-              <span className="w-2 h-2 rounded-[12px] bg-[#f7bd48] motion-safe:animate-pulse"></span>
-              <span>सक्रिय क्षेत्र सेवाएँ • UP &amp; Bihar</span>
-            </div>
-          </div>
-
-          <div className={`${styles.missionCaption} space-y-3.5 text-left`}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[22px] leading-[30px] text-[#023727] font-bold">
-                श्री काशी-प्रयाग समग्र सेवा प्रकल्प
-              </h3>
-              <span className="px-2.5 py-1 rounded bg-[#ffdea6] text-[#402c00] text-[11px] font-bold uppercase">
-                निःस्वार्थ सेवा
-              </span>
-            </div>
-
-            <p className="text-sm leading-5 text-[#414944] leading-relaxed">
-              निराश्रय फ़ाउंडेशन द्वारा संचालित निःशुल्क बालिका तकनीकी
-              विद्यापीठ, वृद्ध व अस्वस्थ गोवंश का आजीवन संरक्षण तथा संगम तट पर
-              निरंतर त्रिवेणी महाप्रसाद अन्नक्षेत्र।
-            </p>
-
-            <div className="pt-3 border-t border-[#c0c8c3]/40 flex flex-wrap gap-3 items-center justify-between text-xs leading-4 tracking-[0.04em]">
-              <div className="flex items-center gap-1.5 text-[#ab3600] font-bold">
-                <BadgeCheck
-                  aria-hidden="true"
-                  className="shrink-0 size-[18px]"
-                />
-                <span>80G प्रमाणित न्यास</span>
-              </div>
-              <Link
-                className="inline-flex items-center gap-1.5 text-[#023727] font-bold hover:text-[#ab3600] transition-colors"
-                href="#events"
-              >
-                <span>Explore All Seva Projects</span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="shrink-0 size-[16px]"
-                />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+import { HeroAccreditations, HeroTrustPillars } from "./HeroHighlights";
+import { HeroMissionCard } from "./HeroMissionCard";
 
 export function HeroSection() {
   return (
@@ -202,10 +15,7 @@ export function HeroSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 flex flex-col items-start text-left">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-[12px] bg-[#023727]/10 border border-[#023727]/20 text-[#023727] text-xs leading-4 tracking-[0.04em] font-bold mb-4 shadow-sm">
-                <HandHeart
-                  aria-hidden="true"
-                  className="shrink-0 size-[18px] text-[#ab3600]"
-                />
+                <HandHeart aria-hidden="true" className="shrink-0 size-[18px] text-[#ab3600]" />
                 <span className="tracking-wide">
                   Nirashray Foundation • Trust Registered Non-Profit • 80G
                   Tax-Exempt
@@ -239,10 +49,7 @@ export function HeroSection() {
                 >
                   <Heart aria-hidden="true" className="shrink-0 size-[22px]" />
                   <span>Donate Now (80G Tax Exemption)</span>
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="shrink-0 size-[18px]"
-                  />
+                  <ArrowRight aria-hidden="true" className="shrink-0 size-[18px]" />
                 </Link>
 
                 <Link

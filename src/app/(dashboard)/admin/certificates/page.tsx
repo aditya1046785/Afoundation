@@ -1,16 +1,15 @@
 import { Metadata } from "next";
-import prisma from "@/lib/prisma";
-
-export const dynamic = "force-dynamic";
+import Link from "next/link";
+import { listCertificates } from "@/logic/certificate-issuance";
 import { formatDate } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Plus, Award, Calendar, User, FileText } from "lucide-react";
-import Link from "next/link";
 import { CERTIFICATE_LABELS } from "@/lib/constants";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Certificates | Admin Dashboard" };
 
 interface CertType {
@@ -19,11 +18,8 @@ interface CertType {
 }
 
 export default async function AdminCertificatesPage() {
-    const certs: CertType[] = await prisma.certificate.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 50,
-        include: { member: { include: { user: { select: { name: true } } } } },
-    }) as any;
+    const { certificates } = await listCertificates(null, 1, 50, 0);
+    const certs = certificates as unknown as CertType[];
 
     return (
         <div className="space-y-6 max-w-7xl mx-auto">

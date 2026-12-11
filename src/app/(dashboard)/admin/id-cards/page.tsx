@@ -1,23 +1,18 @@
 import { Metadata } from "next";
-import prisma from "@/lib/prisma";
-
-export const dynamic = "force-dynamic";
+import Link from "next/link";
+import { listIDCards } from "@/logic/id-card-issuance";
 import { formatDate } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CreditCard } from "lucide-react";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "ID Cards | Admin Dashboard" };
 
 export default async function AdminIDCardsPage() {
-    const idCards = await prisma.iDCard.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 50,
-        include: { member: { include: { user: { select: { name: true, email: true } } } } },
-    });
+    const idCards = await listIDCards(null, 50);
 
     return (
         <div className="space-y-6 max-w-7xl mx-auto">

@@ -1,0 +1,82 @@
+:root {
+    --ink: #163d30;
+    --paper: #fcf9f4;
+    --accent: #ab3600;
+    --line: #d4d9cf;
+    --muted: #536257
+}
+
+* { box-sizing: border-box }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, sans-serif
+}
+
+button, input, select { font: inherit }
+button, a, input, select { outline-offset: 5px }
+a { color: inherit }
+button { cursor: pointer }
+
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.1; font-weight: 500 }
+h1 { font-size: clamp(38px, 5vw, 68px); margin: 15px 0 24px; letter-spacing: -.035em }
+h2 { font-size: clamp(30px, 3vw, 44px); margin: 10px 0 24px }
+h3 { font-size: 27px; margin: 18px 0 12px }
+p { margin: 0 0 20px }
+
+.review { background: #e9ebdf; padding: 12px 24px; font-size: 13px; border-bottom: 1px solid var(--line) }
+.wrap { max-width: 1200px; margin: auto; padding: 0 32px }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 24px; padding-bottom: 24px }
+.brand { font: 700 25px Georgia, serif }
+.links { display: flex; gap: 22px; align-items: center; font-size: 14px }
+.links a { text-decoration: none }
+
+.btn {
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    padding: 13px 22px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 650;
+    min-height: 48px
+}
+
+.secondary { color: var(--ink); background: transparent; border-color: var(--line) }
+.eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: 12px; font-weight: 700 }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding-top: 38px; padding-bottom: 48px }
+.actions { display: flex; gap: 14px; flex-wrap: wrap }
+
+.media {
+    background: #e5e7d9;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    border: 1px dashed #89977f;
+    border-radius: 4px;
+    text-align: center;
+    color: #45563f
+}
+
+.media strong { display: block; font: 28px/1.2 Georgia, serif; margin-bottom: 14px }
+.media small { display: block; max-width: 340px }
+.note { font-size: 13px; color: var(--muted); border-left: 2px solid #b87942; padding: 8px 14px; margin: 16px 0 }
+.evidence { display: flex; justify-content: space-between; gap: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 0; font-size: 14px }
+.section { padding-top: 66px; padding-bottom: 66px }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px }
+.card .media { min-height: 200px; padding: 24px }
+.card p { color: var(--muted) }
+.card a { font-weight: 650; text-underline-offset: 5px }
+.story { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center }
+.story .media { background: #d7decd; min-height: 340px }
+.dark { background: var(--ink); color: var(--paper) }
+.dark .note { color: #d2ddcf }
+.dark a { color: #fff }
+.panel { background: white; border: 1px solid var(--line); padding: 30px; border-radius: 8px }

@@ -1,68 +1,28 @@
 export const revalidate = 60;
 import { Metadata } from "next";
-import prisma from "@/lib/prisma";
 import Image from "@/components/ui/site-image";
 import { getInitials } from "@/lib/utils";
 import { Instagram, Facebook, Twitter, Linkedin, Youtube } from "lucide-react";
+import { getPublicTeamPageData } from "@/logic/team";
 
 export const metadata: Metadata = {
     title: "Our Team",
     description: "Meet the passionate people behind Nirashray Foundation.",
 };
 
-interface TeamMemberType {
-    id: string; name: string; role: string; bio: string | null;
-    photo: string; category: string; displayOrder: number;
-    instagramUrl: string | null; facebookUrl: string | null;
-    twitterUrl: string | null; linkedinUrl: string | null; youtubeUrl: string | null;
-}
-
-function getSafeImageSrc(src: string | null): string | null {
-    if (!src) return null;
-
-    const value = src.trim();
-    if (!value) return null;
-
-    // Accept root-relative local assets.
-    if (value.startsWith("/")) return value;
-
-    // Accept valid absolute http(s) URLs only.
-    try {
-        const parsed = new URL(value);
-        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-            return value;
-        }
-        return null;
-    } catch {
-        return null;
-    }
-}
+const socialLinks = [
+    { key: "instagramUrl" as const, Icon: Instagram },
+    { key: "facebookUrl" as const, Icon: Facebook },
+    { key: "twitterUrl" as const, Icon: Twitter },
+    { key: "linkedinUrl" as const, Icon: Linkedin },
+    { key: "youtubeUrl" as const, Icon: Youtube },
+];
 
 export default async function TeamPage() {
-    const members: TeamMemberType[] = await prisma.teamMember.findMany({
-        where: { isVisible: true },
-        orderBy: [{ displayOrder: "asc" }],
-    });
-
-    // Group by category but maintain order of appearance
-    const categories = [...new Set(members.map((m: TeamMemberType) => m.category))];
-
-    const socialLinks = [
-        { key: "instagramUrl" as const, Icon: Instagram },
-        { key: "facebookUrl" as const, Icon: Facebook },
-        { key: "twitterUrl" as const, Icon: Twitter },
-        { key: "linkedinUrl" as const, Icon: Linkedin },
-        { key: "youtubeUrl" as const, Icon: Youtube },
-    ];
-
-    const membersWithSafePhoto = members.map((member) => ({
-        ...member,
-        safePhoto: getSafeImageSrc(member.photo),
-    }));
+    const { categories, membersWithSafePhoto } = await getPublicTeamPageData();
 
     return (
         <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
-            {/* Subtle global paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
                 style={{
@@ -70,14 +30,10 @@ export default async function TeamPage() {
                 }}
             />
 
-            {/* Banner Section */}
             <div className="relative py-24 text-center border-b border-brand-accent-200/40">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-brand-accent-50/60 rounded-full mix-blend-multiply filter blur-[100px] pointer-events-none" />
-
                 <div className="container mx-auto px-6 max-w-4xl relative z-10">
-                    <p className="font-serif italic text-brand-accent-600 text-xl tracking-wide mb-4">
-                        The People
-                    </p>
+                    <p className="font-serif italic text-brand-accent-600 text-xl tracking-wide mb-4">The People</p>
                     <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6 text-brand-neutral-800 tracking-tight relative inline-block">
                         Our Team
                         <svg className="absolute -bottom-1 -left-1 w-[110%] h-3 text-brand-accent-300 stroke-current opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none">
@@ -99,20 +55,16 @@ export default async function TeamPage() {
                 ) : (
                     categories.map((category) => (
                         <div key={category} className="mb-24 last:mb-10">
-                            {/* Elegant Category Header */}
                             <div className="flex items-center gap-6 mb-12">
                                 <h2 className="font-serif text-3xl md:text-4xl font-bold text-brand-neutral-800 tracking-tight whitespace-nowrap">{category}</h2>
                                 <div className="h-px w-full bg-gradient-to-r from-brand-accent-200 to-transparent flex-1 mt-2" />
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
-                                {membersWithSafePhoto.filter(m => m.category === category).map((member) => (
+                                {membersWithSafePhoto.filter((m) => m.category === category).map((member) => (
                                     <div key={member.id} className="group relative">
-                                        {/* Minimalist Asymmetrical Portrait Frame */}
                                         <div className="relative pl-6 pb-6">
-                                            {/* Decorative Background Frame */}
                                             <div className="absolute top-6 left-0 right-6 bottom-0 bg-brand-accent-50/50 rounded-2xl transition-transform duration-500 group-hover:translate-x-2 group-hover:-translate-y-2" />
-
                                             <div className="interior-photo relative aspect-[4/5] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl overflow-hidden border border-white z-10 group-hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all duration-500">
                                                 {member.safePhoto ? (
                                                     <Image src={member.safePhoto} alt={member.name} fill className="object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-700" sizes="(max-width: 768px) 100vw, 33vw" />
@@ -121,8 +73,6 @@ export default async function TeamPage() {
                                                         <span className="font-serif font-bold text-5xl text-brand-accent-200">{getInitials(member.name)}</span>
                                                     </div>
                                                 )}
-
-                                                {/* Glassmorphism Social Overlay */}
                                                 <div className="absolute inset-0 bg-brand-neutral-900/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center gap-3">
                                                     {socialLinks.map(({ key, Icon }) =>
                                                         member[key] ? (
@@ -136,12 +86,9 @@ export default async function TeamPage() {
                                             </div>
                                         </div>
 
-                                        {/* Text Info */}
                                         <div className="pt-6 pl-4 border-l border-brand-accent-200/40 group-hover:border-brand-accent-400 transition-colors duration-500 relative z-10 ml-6">
                                             <h3 className="font-serif font-bold text-2xl text-brand-neutral-800 tracking-tight group-hover:text-brand-accent-700 transition-colors">{member.name}</h3>
-                                            <p className="text-brand-accent-600 font-medium tracking-widest uppercase text-xs mt-2 relative inline-block">
-                                                {member.role}
-                                            </p>
+                                            <p className="text-brand-accent-600 font-medium tracking-widest uppercase text-xs mt-2 relative inline-block">{member.role}</p>
                                             {member.bio && (
                                                 <p className="text-brand-neutral-500 text-sm mt-4 font-normal leading-relaxed line-clamp-3 group-hover:text-brand-neutral-600 transition-colors">{member.bio}</p>
                                             )}

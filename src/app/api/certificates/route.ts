@@ -1,107 +1,34 @@
-import { getApprovedMember } from "@/lib/services/member-access";
 import { getPagination } from "@/lib/api/pagination";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
-import prisma from "@/lib/prisma";
 import { certificateSchema } from "@/lib/validations";
-import { generateCertificateNo } from "@/lib/utils";
-import { generateCertificateQRCode } from "@/lib/qr-generator";
-import { sendCertificateIssuedEmail } from "@/lib/email";
-import { CERTIFICATE_LABELS } from "@/lib/constants";
+import { issuanceListScope } from "@/logic/issuance-access";
+import { listCertificates, issueCertificate } from "@/logic/certificate-issuance";
 
-// GET — List certificates
 export async function GET(request: NextRequest) {
     const session = await auth();
     if (!session?.user) return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-
     const { searchParams } = new URL(request.url);
     const { page, pageSize, skip } = getPagination(searchParams);
-    const memberId = searchParams.get("memberId") || "";
-
-    const where: Record<string, unknown> = {};
-    if (session.user.role === "MEMBER") {
-        const member = await getApprovedMember(session.user.id);
-        if (!member) {
-            return NextResponse.json({ success: false, error: "Forbidden: Account is not approved" }, { status: 403 });
-        }
-        where.memberId = member.id;
-    } else if (!["SUPER_ADMIN", "ADMIN", "MANAGER"].includes(session.user.role)) {
-        return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
-    } else if (memberId) {
-        where.memberId = memberId;
-    }
-
-    const [certificates, total] = await Promise.all([
-        prisma.certificate.findMany({
-            where,
-            include: {
-                member: {
-                    include: { user: { select: { name: true, email: true } } },
-                },
-            },
-            skip,
-            take: pageSize,
-            orderBy: { createdAt: "desc" },
-        }),
-        prisma.certificate.count({ where }),
-    ]);
-
-    return NextResponse.json({
-        success: true,
-        data: { certificates, total, page, pageSize, totalPages: Math.ceil(total / pageSize) },
-    });
+    const scope = await issuanceListScope({ userId: session.user.id, role: session.user.role,
+        memberId: searchParams.get("memberId") || "" });
+    if ("error" in scope) return NextResponse.json({ success: false, error: scope.error }, { status: scope.status });
+    const data = await listCertificates(scope.memberId, page, pageSize, skip);
+    return NextResponse.json({ success: true, data });
 }
 
-// POST — Issue a certificate
 export async function POST(request: NextRequest) {
     const session = await auth();
     if (!session?.user || !["SUPER_ADMIN", "ADMIN"].includes(session.user.role)) {
         return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
     }
-
     try {
         const body = await request.json();
         const validation = certificateSchema.safeParse(body);
-        if (!validation.success) return NextResponse.json({ success: false, error: validation.error.issues[0]?.message }, { status: 400 });
-
-        const { memberId, type, title, description, issuedBy } = validation.data;
-
-        const member = await prisma.member.findUnique({
-            where: { id: memberId },
-            include: { user: { select: { name: true, email: true } } },
-        });
-        if (!member) return NextResponse.json({ success: false, error: "Member not found" }, { status: 404 });
-
-        const certCount = await prisma.certificate.count();
-        const certificateNo = generateCertificateNo(certCount);
-        const qrCodeData = await generateCertificateQRCode(certificateNo);
-
-        const certificate = await prisma.certificate.create({
-            data: {
-                certificateNo,
-                memberId,
-                type,
-                title,
-                description,
-                issuedBy,
-                qrCodeData,
-            },
-        });
-
-        const certTypeLabel = CERTIFICATE_LABELS[type] || type;
-        const emailSent = await sendCertificateIssuedEmail(member.user.email, member.user.name, certTypeLabel, certificateNo);
-
-        return NextResponse.json(
-            {
-                success: true,
-                data: certificate,
-                emailSent,
-                message: emailSent
-                    ? "Certificate issued and email sent successfully."
-                    : "Certificate issued, but the email could not be sent.",
-            },
-            { status: 201 }
-        );
+        if (!validation.success) return NextResponse.json({ success: false,
+            error: validation.error.issues[0]?.message }, { status: 400 });
+        const result = await issueCertificate(validation.data);
+        return NextResponse.json(result.body, { status: result.status });
     } catch (error) {
         console.error("Issue certificate error:", error);
         return NextResponse.json({ success: false, error: "Failed to issue certificate." }, { status: 500 });

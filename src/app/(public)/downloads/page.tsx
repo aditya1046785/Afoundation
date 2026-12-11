@@ -1,30 +1,18 @@
 export const revalidate = 60;
 import { Metadata } from "next";
-import prisma from "@/lib/prisma";
 import { Download, FileText, ArrowRight } from "lucide-react";
+import { getPublicDownloadsPageData } from "@/logic/downloads";
 
 export const metadata: Metadata = {
     title: "Downloads",
     description: "Download documents, reports, and resources from Nirashray Foundation.",
 };
 
-interface DownloadDoc {
-    id: string; title: string; description: string | null; fileUrl: string;
-    fileSize: string | null; category: string; downloadCount: number;
-    isVisible: boolean; displayOrder: number;
-}
-
 export default async function DownloadsPage() {
-    const documents: DownloadDoc[] = await prisma.downloadDocument.findMany({
-        where: { isVisible: true },
-        orderBy: [{ category: "asc" }, { displayOrder: "asc" }],
-    });
-
-    const categories = [...new Set(documents.map((d: DownloadDoc) => d.category))];
+    const { documents, categories } = await getPublicDownloadsPageData();
 
     return (
         <div className="interior-page min-h-screen bg-[#fffcf5] relative overflow-hidden font-normal pt-20">
-            {/* Subtle global paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
                 style={{
@@ -32,14 +20,10 @@ export default async function DownloadsPage() {
                 }}
             />
 
-            {/* Banner Section */}
             <div className="relative py-24 text-center border-b border-brand-accent-200/40">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-brand-neutral-50/60 rounded-full mix-blend-multiply filter blur-[100px] pointer-events-none" />
-
                 <div className="container mx-auto px-6 max-w-4xl relative z-10">
-                    <p className="font-serif italic text-brand-accent-600 text-xl tracking-wide mb-4">
-                        Resources
-                    </p>
+                    <p className="font-serif italic text-brand-accent-600 text-xl tracking-wide mb-4">Resources</p>
                     <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6 text-brand-neutral-800 tracking-tight relative inline-block">
                         Downloads
                         <svg className="absolute -bottom-1 -left-1 w-[110%] h-3 text-brand-accent-300 stroke-current opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none">
@@ -61,14 +45,13 @@ export default async function DownloadsPage() {
                 ) : (
                     categories.map((category) => (
                         <div key={category} className="mb-16">
-                            {/* Elegant Category Header */}
                             <div className="flex items-center gap-6 mb-10">
                                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-brand-neutral-800 tracking-tight whitespace-nowrap">{category}</h2>
                                 <div className="h-px w-full bg-gradient-to-r from-brand-neutral-200 to-transparent flex-1 mt-2" />
                             </div>
 
                             <div className="space-y-4">
-                                {documents.filter(d => d.category === category).map((doc) => (
+                                {documents.filter((d) => d.category === category).map((doc) => (
                                     <div key={doc.id} className="interior-card group bg-white rounded-2xl border border-brand-neutral-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:border-brand-accent-200/60 transition-all duration-300 gap-6">
                                         <div className="flex items-start md:items-center gap-6">
                                             <div className="w-14 h-14 rounded-2xl bg-brand-accent-50 border border-brand-accent-100 flex items-center justify-center shrink-0 group-hover:bg-brand-accent-100 transition-colors duration-300">
@@ -83,7 +66,6 @@ export default async function DownloadsPage() {
                                                             {doc.fileSize}
                                                         </span>
                                                     )}
-
                                                 </div>
                                             </div>
                                         </div>

@@ -1,9 +1,8 @@
 export const dynamic = "force-dynamic";
-import prisma from "@/lib/prisma";
 import { Metadata } from "next";
-import { getAllSiteSettings } from "@/lib/site-settings";
 import { DonatePageContent } from "@/components/public/DonatePageContent";
 import { Shield, FileText, Heart, CheckCircle } from "lucide-react";
+import { getPublicDonatePageData } from "@/logic/events";
 
 export const metadata: Metadata = {
     title: "Donate",
@@ -12,14 +11,10 @@ export const metadata: Metadata = {
 
 export default async function DonatePage({ searchParams }: { searchParams: Promise<{ event?: string }> }) {
     const { event: eventId } = await searchParams;
-    const event = eventId ? await prisma.event.findFirst({ where: { id: eventId, isPublished: true, endDate: { gt: new Date() } }, select: { id: true, title: true, minimumDonation: true } }) : null;
-    const settings = await getAllSiteSettings();
-    const presetAmounts = (settings.donate_amounts || "500,1000,2000,5000,10000").split(",").map(Number);
-    const purposes = (settings.donate_purposes || "General Fund").split(",");
+    const { event, settings, presetAmounts, purposes } = await getPublicDonatePageData(eventId);
 
     return (
         <div className="interior-page min-h-screen bg-[#fcf9f4] relative overflow-hidden font-normal pt-20">
-            {/* Subtle paper noise */}
             <div
                 className="absolute inset-0 opacity-[0.25] pointer-events-none mix-blend-multiply fixed"
                 style={{
@@ -27,11 +22,8 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
                 }}
             />
 
-            {/* Banner */}
             <div className="relative pt-24 pb-16 text-center border-b border-brand-accent-200/40">
-                {/* Glowing artistic background */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-brand-accent-100/40 rounded-full mix-blend-multiply filter blur-[120px] pointer-events-none" />
-
                 <div className="container mx-auto px-6 max-w-4xl relative z-10">
                     <div className="w-20 h-20 rounded-full bg-brand-accent-50 mx-auto flex items-center justify-center mb-6 shadow-sm border border-brand-accent-100">
                         <Heart className="w-8 h-8 text-brand-accent-500 fill-brand-accent-50" strokeWidth={1.5} />
@@ -50,14 +42,11 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
 
             <div className="container mx-auto px-6 max-w-7xl py-20 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-                    {/* Form Component */}
                     <div className="lg:col-span-7 xl:col-span-8">
                         <DonatePageContent key={eventId || "general"} presetAmounts={presetAmounts} purposes={purposes} event={event || undefined} eventUnavailable={!!eventId && !event} />
                     </div>
 
-                    {/* Sidebar */}
                     <div className="lg:col-span-5 xl:col-span-4 space-y-8">
-                        {/* Trust badges */}
                         <div className="interior-card bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-8 border border-white/50 relative overflow-hidden group hover:bg-white/80 transition-all duration-500">
                             <div className="absolute -right-10 -top-10 w-40 h-40 bg-brand-accent-50 rounded-full blur-3xl group-hover:bg-brand-accent-100 transition-colors duration-500" />
                             <h3 className="font-serif text-2xl font-bold text-brand-neutral-800 mb-6 flex items-center gap-3 relative z-10">
@@ -80,7 +69,6 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
                             </ul>
                         </div>
 
-                        {/* Bank details for manual transfer */}
                         <div className="interior-card bg-white/60 backdrop-blur-md rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.03)] p-8 border border-white/50 relative overflow-hidden group hover:bg-white/80 transition-all duration-500">
                             <h3 className="font-serif text-2xl font-bold text-brand-neutral-800 mb-4 flex items-center gap-3 relative z-10">
                                 <FileText className="w-6 h-6 text-brand-accent-500" />
@@ -95,7 +83,6 @@ export default async function DonatePage({ searchParams }: { searchParams: Promi
                             </div>
                         </div>
 
-                        {/* Tax benefits info */}
                         <div className="bg-brand-accent-50/50 rounded-2xl p-8 border border-brand-accent-200/50 backdrop-blur-sm group hover:bg-brand-accent-50 transition-colors duration-500">
                             <h3 className="font-serif text-xl font-bold text-brand-accent-900 mb-3 tracking-wide">80G Tax Benefits</h3>
                             <p className="text-brand-accent-800/80 leading-relaxed font-normal">
