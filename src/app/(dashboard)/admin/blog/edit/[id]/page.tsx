@@ -23,7 +23,7 @@ export default function EditBlogPage() {
   const [lastSaved, setLastSaved] = useState<Date | null>(null);
 
   const { register, handleSubmit, setValue, watch, control, reset, formState: { errors } } = useForm<BlogFormData>({
-    resolver: zodResolver(blogPostSchema) as any,
+    resolver: zodResolver(blogPostSchema),
     defaultValues: EMPTY_BLOG_FORM,
   });
 

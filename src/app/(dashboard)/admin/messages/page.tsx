@@ -6,7 +6,8 @@ import { formatDate } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { MessageSquare, Eye, Mail } from "lucide-react";
+
+import { ListExportButton } from "@/components/dashboard/ListExportButton";
 
 export const metadata: Metadata = { title: "Messages | Admin Dashboard" };
 
@@ -19,13 +20,16 @@ export default async function AdminMessagesPage() {
     const messages: MessageType[] = await prisma.contactMessage.findMany({
         orderBy: { createdAt: "desc" },
         take: 50,
-    }) as any;
+    });
 
     return (
         <div className="space-y-6 max-w-7xl mx-auto">
-            <div>
-                <h1 className="font-serif text-2xl font-bold text-brand-neutral-900">Contact Messages</h1>
-                <p className="text-brand-neutral-500 text-sm mt-1">Messages from the website contact form</p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h1 className="font-serif text-2xl font-bold text-brand-neutral-900">Contact Messages</h1>
+                    <p className="text-brand-neutral-500 text-sm mt-1">Messages from the website contact form</p>
+                </div>
+                <ListExportButton dataset="messages" label="Download List" />
             </div>
 
             <Card className="border-0 shadow-sm">

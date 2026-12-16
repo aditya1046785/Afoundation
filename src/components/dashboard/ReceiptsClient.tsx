@@ -4,8 +4,9 @@ import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useReceiptsManagement } from "@/hooks/useReceiptsManagement";
-import { CreateReceiptDialog, DeleteAllReceiptsDialog } from "./ReceiptDialogs";
+import { CreateReceiptDialog } from "./ReceiptDialogs";
 import { ReceiptsTable } from "./ReceiptsTable";
+import { ListExportButton } from "./ListExportButton";
 
 export function ReceiptsClient() {
   const r = useReceiptsManagement();
@@ -35,29 +36,25 @@ export function ReceiptsClient() {
             </Select>
           </div>
 
-          <CreateReceiptDialog
-            open={r.isCreateOpen}
-            onOpenChange={r.setIsCreateOpen}
-            form={r.form}
-            setForm={r.setForm}
-            onChange={r.handleFormChange}
-            isSubmitting={r.isSubmitting}
-            onSubmit={r.handleCreateReceipt}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <ListExportButton
+              dataset="receipts"
+              label="Download List"
+              filters={{ search: r.search, source: r.source }}
+              hasActiveFilters={Boolean(r.search) || r.source !== "all"}
+            />
 
-          <DeleteAllReceiptsDialog
-            open={r.isDeleteAllOpen}
-            onOpenChange={(open) => {
-              r.setIsDeleteAllOpen(open);
-              if (!open) { r.setDeletePassword(""); r.setDeleteConfirmText(""); }
-            }}
-            password={r.deletePassword}
-            onPasswordChange={r.setDeletePassword}
-            confirmText={r.deleteConfirmText}
-            onConfirmTextChange={r.setDeleteConfirmText}
-            isDeleting={r.isDeletingAll}
-            onConfirm={r.handleDeleteAll}
-          />
+            <CreateReceiptDialog
+              open={r.isCreateOpen}
+              onOpenChange={r.setIsCreateOpen}
+              form={r.form}
+              setForm={r.setForm}
+              onChange={r.handleFormChange}
+              isSubmitting={r.isSubmitting}
+              onSubmit={r.handleCreateReceipt}
+            />
+
+          </div>
         </div>
       </div>
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { FieldErrors, useForm } from "react-hook-form";
+import { FieldErrors, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { donationSchema } from "@/lib/validations";
 import { toast } from "sonner";
@@ -35,13 +35,14 @@ interface CreateOrderResponseData {
 export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) {
   const searchParams = useSearchParams();
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
-  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<DonationFormData>({
+  const { register, handleSubmit, setValue, control, formState: { errors } } = useForm<DonationFormData>({
     resolver: zodResolver(donationSchema),
     defaultValues: { amount: 1000, donorName: "", donorEmail: "", donorPhone: "", donorPAN: "", purpose: "", message: "", referralCode: undefined },
   });
 
-  const watchedAmount = watch("amount");
-  const wants80G = watch("wants80G");
+  const purposeValue = useWatch({ control, name: "purpose" });
+  const watchedAmount = useWatch({ control, name: "amount" });
+  const wants80G = useWatch({ control, name: "wants80G" });
   const referralCode = searchParams.get("ref")?.trim() || "";
   const campaignId = searchParams.get("campaign")?.trim() || "";
   const campaignTitle = searchParams.get("campaignTitle")?.trim() || "";
@@ -66,7 +67,7 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
     if (phone) setValue("donorPhone", phone);
     if (pan) setValue("donorPAN", pan);
     const amount = Number(amountParam);
-    if (amountParam && Number.isFinite(amount) && amount >= 1) { setValue("amount", amount); setSelectedAmount(null); }
+    if (amountParam && Number.isFinite(amount) && amount >= 1) { setValue("amount", amount); }
   }, [searchParams, setValue]);
 
   useEffect(() => {
@@ -79,7 +80,7 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
   }, [setValue]);
 
   useEffect(() => {
-    if (event) { setValue("amount", event.minimumDonation); setSelectedAmount(null); }
+    if (event) { setValue("amount", event.minimumDonation); }
   }, [event, setValue]);
 
   const { state, isSubmitting, startPayment, reset } = usePaymentFlow<DonationFormData, CreateOrderResponseData>({
@@ -144,9 +145,9 @@ export function DonateForm({ presetAmounts, purposes, event }: DonateFormProps) 
       <form onSubmit={(e) => { e.preventDefault(); submitDonation(); }} className="space-y-8 relative z-10">
         <DonateContextBanners referralCode={referralCode} event={event} campaignId={campaignId} campaignTitle={campaignTitle} />
         <DonateAmountSection
-          presetAmounts={presetAmounts} event={event} selectedAmount={selectedAmount} watchedAmount={watchedAmount}
+          presetAmounts={presetAmounts} event={event} selectedAmount={selectedAmount === watchedAmount ? selectedAmount : null} watchedAmount={watchedAmount}
           setSelectedAmount={setSelectedAmount} setValue={setValue} register={register} errorMessage={errors.amount?.message}
-          purposeOptions={purposeOptions} purposeValue={watch("purpose") || ""}
+          purposeOptions={purposeOptions} purposeValue={purposeValue || ""}
         />
         <DonateDonorFields register={register} errors={errors} wants80G={wants80G} setValue={setValue} />
         {state.status === "error" && (

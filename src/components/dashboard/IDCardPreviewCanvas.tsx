@@ -92,14 +92,14 @@ function BackCard({ joinDate, expiryDate }: { joinDate: string; expiryDate: stri
 }
 
 /** Scaled dual-sided ID card preview container used for both member and offline cards. */
-export function IDCardPreviewCanvas(props: IDCardPreviewProps) {
+export function IDCardPreviewCanvas({ previewRef, ...props }: IDCardPreviewProps) {
   const { CARD_H, GAP, COMBINED_W } = ID_CARD_GEOMETRY;
   const { scale, previewW, previewH, cardScaledW, gapScaledW } = getIDCardPreviewDimensions();
 
   return (
     <>
       <div style={{ width: previewW, height: previewH, overflow: "hidden", borderRadius: 16, position: "relative" }} className="shadow-2xl shadow-amber-900/20 mx-auto">
-        <div ref={props.previewRef} style={{ width: COMBINED_W, height: CARD_H, transform: `scale(${scale})`, transformOrigin: "top left", display: "flex", gap: GAP, background: "#f5f0eb", fontFamily: "Arial, Helvetica, sans-serif" }}>
+        <div ref={previewRef} style={{ width: COMBINED_W, height: CARD_H, transform: `scale(${scale})`, transformOrigin: "top left", display: "flex", gap: GAP, background: "#f5f0eb", fontFamily: "Arial, Helvetica, sans-serif" }}>
           <FrontCard
             fullName={props.fullName}
             memberId={props.memberId}

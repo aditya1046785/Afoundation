@@ -31,13 +31,11 @@ async function commitAutopayEvent(body: AutopayWebhookPayload, eventId?: string)
         });
         if (notification) await sendAutopayReceipt(notification);
         return { body: { success: true } };
-    } catch (error) {
-        const detail = error as { code?: string; message?: string };
-        if (detail?.code === "P2002" || detail?.message?.includes("Unique constraint failed") || detail?.message?.includes("P2002")) {
-            console.log(`[Webhook] Duplicate eventId ignored via P2002: ${eventId}`);
+    } catch {
+        if (eventId && await prisma.webhookEvent.findUnique({ where: { eventId }, select: { id: true } })) {
             return duplicateEventResult();
         }
-        console.error("[Webhook] Transaction error:", error);
+        console.error("[Webhook] Transaction error:");
         return { body: { success: false, error: "Failed to process webhook" }, status: 500 };
     }
 }
@@ -49,12 +47,13 @@ function duplicateEventResult(): AutopayResult {
 async function sendAutopayReceipt({ subscription, paymentId, receiptNumber }: AutopayNotification) {
     try {
         const { sendDonationReceiptEmail } = await import("@/lib/email");
-        await sendDonationReceiptEmail(subscription.donorEmail, {
+        const sent = await sendDonationReceiptEmail(subscription.donorEmail, {
             donorName: subscription.donorName, amount: subscription.amount, receiptNumber,
             date: new Date().toISOString(), purpose: subscription.purpose || "Autopay Donation",
             transactionId: paymentId, wants80G: subscription.wants80G ?? Boolean(subscription.donorPAN),
         });
-    } catch (error) {
-        console.error("[Webhook] Failed to send receipt email:", error);
+        if (!sent) console.error("[Webhook] Receipt delivery failed");
+    } catch {
+        console.error("[Webhook] Failed to send receipt email:");
     }
 }

@@ -47,7 +47,7 @@ for (const member of [true, false]) {
         donationScenarios.push({ route: "order", body: { ...orderInput, referralCode: " NF-REF " }, member, referral });
     }
 }
-for (const failure of ["donation.count", "order", "member.findFirst", "member.findUnique", "donation.create"]) {
+for (const failure of ["receipt.sequence", "order", "member.findFirst", "member.findUnique", "donation.create"]) {
     donationScenarios.push({ route: "order", body: { ...orderInput, referralCode: "NF-REF" }, failure });
 }
 for (const body of [null, {}, { ...paymentInput, razorpay_signature: "" }, paymentInput]) {

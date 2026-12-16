@@ -10,8 +10,8 @@ export async function POST(request: NextRequest) {
         }
         const result = await verifyAutopayCallback({ subscriptionId, razorpayPaymentId, razorpaySignature });
         return NextResponse.json(result.body, { status: result.status });
-    } catch (error) {
-        console.error("Error verifying autopay subscription:", error);
+    } catch {
+        console.error("Error verifying autopay subscription.");
         return NextResponse.json({ success: false, error: "Could not verify subscription. Please contact support if you were charged." }, { status: 500 });
     }
 }

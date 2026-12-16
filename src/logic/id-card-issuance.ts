@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma";
+import { randomUUID } from "node:crypto";
 import { generateMemberQRCode } from "@/lib/qr-generator";
 import { generateCardNumber } from "@/lib/utils";
 import { sendIDCardIssuedEmail } from "@/lib/email";
@@ -36,10 +37,11 @@ export async function issueIDCard(input: CardIssueInput): Promise<IssuanceResult
     await prisma.iDCard.updateMany({ where: { memberId, isActive: true }, data: { isActive: false } });
     const cardCount = await prisma.iDCard.count();
     const cardNumber = generateCardNumber(cardCount);
-    const qrCodeData = await generateMemberQRCode(member.memberId, member.user.name);
+    const cardId = randomUUID();
+    const qrCodeData = await generateMemberQRCode(cardId);
     const expiryDate = new Date();
     expiryDate.setMonth(expiryDate.getMonth() + expiryMonths);
-    const idCard = await prisma.iDCard.create({ data: { memberId, cardNumber, expiryDate, qrCodeData, isActive: true } });
+    const idCard = await prisma.iDCard.create({ data: { id: cardId, memberId, cardNumber, expiryDate, qrCodeData, isActive: true } });
     const emailSent = await sendIDCardIssuedEmail(member.user.email, member.user.name,
         member.memberId, cardNumber, expiryDate.toISOString().slice(0, 10));
     return { body: { success: true, data: idCard, emailSent,

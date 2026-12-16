@@ -26,8 +26,8 @@ export default function AdminLiveChatPage() {
             <div className="flex items-start gap-3 bg-amber-50 border border-amber-100 rounded-xl p-4">
                 <Sparkles className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
                 <p className="text-amber-700 text-xs font-medium leading-relaxed">
-                    <strong>Tip:</strong> Click "Go Live" to open the session for all members.
-                    Give your session a title like "Q&A Session" or "Town Hall".
+                    <strong>Tip:</strong> Click “Go Live” to open the session for all members.
+                    Give your session a title like “Q&A Session” or “Town Hall”.
                     Members on their dashboard will immediately see the chat and can join.
                     Messages appear in real time. End the session anytime to close the chat.
                 </p>

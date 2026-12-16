@@ -4,6 +4,13 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 
 | File Path | Layer (UI / API / Logic / DB / Types / Config) | Line Count | 1-Line Description |
 | --- | --- | ---: | --- |
+| `prisma/migrations/20261216120000_payment_integrity/migration.sql` | DB | 7 | Unique payment IDs and receipt sequence. |
+| `src/app/(public)/verify/page.tsx` | UI | 11 | Public verification page with client-side form. |
+| `src/components/public/VerificationForm.tsx` | UI | 87 | Verification form with in-place results and loading state. |
+| `src/app/api/public/verify/route.ts` | API | 21 | Public document verification request handler. |
+| `src/app/(public)/verify/[memberId]/page.tsx` | UI | 6 | Legacy member QR verification redirect. |
+| `src/app/(public)/verify/cert/[certificateNo]/page.tsx` | UI | 6 | Legacy certificate QR verification redirect. |
+| `src/logic/public-verification.ts` | Logic | 50 | Live ID card, certificate and receipt verification queries. |
 | `.env.example` | Config | 31 | Example environment variable names and placeholder values. |
 | `.gitignore` | Config | 62 | Version-control exclusions for generated, local, and private Markdown files. |
 | `components.json` | Config | 23 | shadcn component generator style and aliases. |
@@ -33,8 +40,8 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `lib/pdf-generator.ts` | Logic | 6 | Compatibility barrel re-exporting browser ID card, certificate and receipt PDF downloads. |
 | `lib/prisma.ts` | DB | 25 | Shared PostgreSQL Prisma client and development singleton. |
 | `lib/public-cache.ts` | Logic | 6 | Invalidate public layout/page caches after content writes. |
-| `lib/qr-generator.ts` | Logic | 56 | Generate member and certificate QR data URLs. |
-| `lib/razorpay.ts` | Logic | 25 | Razorpay SDK client and order-payment signature verification. |
+| `lib/qr-generator.ts` | Logic | 42 | Generate member and certificate QR data URLs. |
+| `lib/razorpay.ts` | Logic | 26 | Razorpay SDK client and order-payment signature verification. |
 | `lib/receipt-payment-mark.ts` | Logic | 12 | Select receipt payment mark by source/mode. |
 | `lib/receipt-pdf.ts` | Logic | 104 | Server-only receipt PDF buffer over background artwork using shared preparation logic. |
 | `lib/security.ts` | Logic | 114 | Signed CAPTCHA, client IP and DB-backed registration rate limits. |
@@ -46,8 +53,8 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `lib/utils.ts` | Logic | 11 | Class merging cn helper and compatibility barrel for domain formatters. |
 | `lib/validations.ts` | Logic | 3 | Compatibility barrel re-exporting domain Zod validation schemas and types. |
 | `next-env.d.ts` | Types | 6 | Generated Next.js environment and route type references. |
-| `next.config.ts` | Config | 28 | Next.js image, header and build configuration. |
-| `package.json` | Config | 114 | Dependencies and development/build/database scripts. |
+| `next.config.ts` | Config | 33 | Next.js image, header and build configuration. |
+| `package.json` | Config | 116 | Dependencies and development/build/database scripts. |
 | `postcss.config.mjs` | Config | 7 | Tailwind CSS PostCSS plugin configuration. |
 | `prisma.config.ts` | Config | 16 | Prisma schema/migration paths and datasource configuration. |
 | `prisma/migrations/20261118172000_add_webhook_event/migration.sql` | DB | 12 | Database migration: add webhook event. |
@@ -64,28 +71,28 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/app/(auth)/layout.tsx` | UI | 5 | (auth) layout and access/shell composition. |
 | `src/app/(auth)/login/page.tsx` | UI | 60 | login page. |
 | `src/app/(auth)/register/page.tsx` | UI | 60 | register page. |
-| `src/app/(dashboard)/admin/announcements/page.tsx` | UI | 140 | admin / announcements page. |
+| `src/app/(dashboard)/admin/announcements/page.tsx` | UI | 143 | admin / announcements page. |
 | `src/app/(dashboard)/admin/blog/edit/[id]/page.tsx` | UI | 124 | Blog edit page loading post, composing shared editor sections and PUT submission. |
 | `src/app/(dashboard)/admin/blog/new/page.tsx` | UI | 109 | Blog creation page with auto-slug, shared editor sections and POST submission. |
-| `src/app/(dashboard)/admin/blog/page.tsx` | UI | 195 | admin / blog page. |
+| `src/app/(dashboard)/admin/blog/page.tsx` | UI | 198 | admin / blog page. |
 | `src/app/(dashboard)/admin/certificates/new/page.tsx` | UI | 10 | admin / certificates / new page. |
-| `src/app/(dashboard)/admin/certificates/page.tsx` | UI | 84 | Admin certificates page delegating query to certificate-issuance logic. |
+| `src/app/(dashboard)/admin/certificates/page.tsx` | UI | 88 | Admin certificates page delegating query to certificate-issuance logic. |
 | `src/app/(dashboard)/admin/crowdfunding/[id]/edit/page.tsx` | UI | 100 | Campaign edit page loading read-all list, composing shared sections and PUT submission. |
 | `src/app/(dashboard)/admin/crowdfunding/new/page.tsx` | UI | 78 | Campaign creation page composing shared sections, upload and POST submission. |
-| `src/app/(dashboard)/admin/crowdfunding/page.tsx` | UI | 143 | admin / crowdfunding page. |
-| `src/app/(dashboard)/admin/donations/page.tsx` | UI | 97 | Server donation ledger delegating 80G counts, totals and pagination to donations logic. |
-| `src/app/(dashboard)/admin/downloads/page.tsx` | UI | 136 | admin / downloads page. |
-| `src/app/(dashboard)/admin/events/[id]/page.tsx` | UI | 120 | admin / events / [id] page. |
+| `src/app/(dashboard)/admin/crowdfunding/page.tsx` | UI | 146 | admin / crowdfunding page. |
+| `src/app/(dashboard)/admin/donations/page.tsx` | UI | 106 | Server donation ledger delegating 80G counts, totals and pagination to donations logic. |
+| `src/app/(dashboard)/admin/downloads/page.tsx` | UI | 139 | admin / downloads page. |
+| `src/app/(dashboard)/admin/events/[id]/page.tsx` | UI | 129 | admin / events / [id] page. |
 | `src/app/(dashboard)/admin/events/new/page.tsx` | UI | 4 | admin / events / new page. |
 | `src/app/(dashboard)/admin/events/page.tsx` | UI | 194 | admin / events page. |
 | `src/app/(dashboard)/admin/gallery/new/page.tsx` | UI | 119 | Gallery upload page delegating album/photo sequence and form/preview sections. |
-| `src/app/(dashboard)/admin/gallery/page.tsx` | UI | 96 | admin / gallery page. |
+| `src/app/(dashboard)/admin/gallery/page.tsx` | UI | 97 | admin / gallery page. |
 | `src/app/(dashboard)/admin/id-cards/offline/page.tsx` | UI | 10 | admin / id cards / offline page. |
-| `src/app/(dashboard)/admin/id-cards/page.tsx` | UI | 75 | Admin ID cards page delegating query to id-card-issuance logic. |
+| `src/app/(dashboard)/admin/id-cards/page.tsx` | UI | 79 | Admin ID cards page delegating query to id-card-issuance logic. |
 | `src/app/(dashboard)/admin/layout.tsx` | UI | 28 | (dashboard) / admin layout and access/shell composition. |
 | `src/app/(dashboard)/admin/live-chat/page.tsx` | UI | 42 | admin / live chat page. |
 | `src/app/(dashboard)/admin/members/page.tsx` | UI | 19 | admin / members page. |
-| `src/app/(dashboard)/admin/messages/page.tsx` | UI | 75 | admin / messages page with server DB queries. |
+| `src/app/(dashboard)/admin/messages/page.tsx` | UI | 79 | admin / messages page with server DB queries. |
 | `src/app/(dashboard)/admin/page.tsx` | UI | 30 | Admin overview page delegating UTC queries and series to admin-overview logic. |
 | `src/app/(dashboard)/admin/partners/page.tsx` | UI | 15 | Admin partners page delegating curated partners and applications to partners logic. |
 | `src/app/(dashboard)/admin/receipts/page.tsx` | UI | 17 | admin / receipts page. |
@@ -95,7 +102,7 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/app/(dashboard)/admin/requests/payments/page.tsx` | UI | 4 | admin / requests / payments page. |
 | `src/app/(dashboard)/admin/settings/page.tsx` | UI | 129 | Admin settings page delegating load/save to useSiteSettingsEditor and CMSSettingsField. |
 | `src/app/(dashboard)/admin/team/new/page.tsx` | UI | 93 | Team member creation page composing form section cards and POST submission. |
-| `src/app/(dashboard)/admin/team/page.tsx` | UI | 99 | admin / team page. |
+| `src/app/(dashboard)/admin/team/page.tsx` | UI | 102 | admin / team page. |
 | `src/app/(dashboard)/admin/website-content/about/page.tsx` | UI | 13 | admin / website content / about page. |
 | `src/app/(dashboard)/admin/website-content/contact/page.tsx` | UI | 13 | admin / website content / contact page. |
 | `src/app/(dashboard)/admin/website-content/donate/page.tsx` | UI | 13 | admin / website content / donate page. |
@@ -170,13 +177,13 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/app/api/receipts/[receiptNumber]/email/route.ts` | API | 21 | Staff resend receipt to optional target email with generated PDF attachment. |
 | `src/app/api/receipts/[receiptNumber]/pdf/route.ts` | API | 28 | PDF attachment for staff or matching completed-payment ID, with private cache headers. |
 | `src/app/api/receipts/[receiptNumber]/route.ts` | API | 18 | Staff receipt detail with member/referrer projection and legacy field fallbacks. |
-| `src/app/api/receipts/route.ts` | API | 66 | Staff list/filter receipts; create completed manual donation; password-confirmed DELETE removes all donations. |
+| `src/app/api/receipts/route.ts` | API | 47 | Staff list/filter receipts; create completed manual donation. |
 | `src/app/api/register/captcha/route.ts` | API | 7 | Return signed arithmetic CAPTCHA challenge. |
 | `src/app/api/register/route.ts` | API | 20 | Thin signup transport; delegates validation/protection/account workflow to registration logic. |
 | `src/app/api/site-settings/route.ts` | API | 31 | Thin fresh site-settings read and admin bulk-update transport. |
 | `src/app/api/team/[id]/route.ts` | API | 27 | Thin admin team member update/delete transport delegating validation and invalidation. |
 | `src/app/api/team/route.ts` | API | 33 | Thin team list/create transport delegating visibility, category filter and invalidation. |
-| `src/app/api/test-email/route.ts` | API | 32 | Thin unauthenticated test-email transport delegating Resend dispatch. |
+| `src/app/api/test-email/route.ts` | API | 33 | Test environment only test-email transport delegating Resend dispatch. |
 | `src/app/api/upload/route.ts` | API | 13 | Thin authenticated Cloudinary upload-signature transport. |
 | `src/app/globals.css` | UI | 6 | Global stylesheet importing Tailwind v4, theme tokens, utilities and editor prose. |
 | `src/app/interior-theme.css` | UI | 163 | Interior theme stylesheet importing standalone/workspace surfaces. |
@@ -198,11 +205,11 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/components/dashboard/EventEditor.tsx` | UI | 72 | Event create/edit form wiring IST hydration, validation and submission. |
 | `src/components/dashboard/LiveChatBox.tsx` | UI | 68 | Thin live-chat orchestrator connecting polling, messaging and view components. |
 | `src/components/dashboard/MemberSidebar.tsx` | UI | 92 | Member Sidebar UI component. |
-| `src/components/dashboard/MembersClient.tsx` | UI | 63 | Thin member management orchestrator composing filters, table and details dialog. |
+| `src/components/dashboard/MembersClient.tsx` | UI | 74 | Thin member management orchestrator composing filters, table and details dialog. |
 | `src/components/dashboard/OfflineIDCardGenerator.tsx` | UI | 62 | Offline ID card header, form and shared preview canvas composition. |
-| `src/components/dashboard/PartnerApplications.tsx` | UI | 41 | Partner Applications UI component. |
+| `src/components/dashboard/PartnerApplications.tsx` | UI | 45 | Partner Applications UI component. |
 | `src/components/dashboard/PartnersEditor.tsx` | UI | 129 | Partners editor delegating validation, ordering and PUT persistence to partner-ui logic. |
-| `src/components/dashboard/ReceiptsClient.tsx` | UI | 78 | Thin receipt management orchestrator composing filters, dialogs and table. |
+| `src/components/dashboard/ReceiptsClient.tsx` | UI | 75 | Thin receipt management orchestrator composing filters, dialogs and table. |
 | `src/components/dashboard/RichTextEditor.tsx` | UI | 129 | Tiptap editor extensions, image upload and status bar delegating toolbar UI. |
 | `src/components/dashboard/WorkspaceMotion.tsx` | UI | 42 | Workspace Motion UI component. |
 | `src/components/dashboard/admin-navigation.ts` | Logic | 34 | Role-aware workspace navigation and route matching. |
@@ -219,9 +226,9 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/components/providers/ToastProvider.tsx` | UI | 19 | Application toast notification provider. |
 | `src/components/public/AnnouncementBar.module.css` | UI | 119 | Announcement Bar stylesheet for associated UI. |
 | `src/components/public/AnnouncementBar.tsx` | UI | 111 | Announcement Bar UI component. |
-| `src/components/public/AutopayForm.tsx` | UI | 127 | Recurring donation form wiring prefill, autopay payloads and payment flow hook. |
+| `src/components/public/AutopayForm.tsx` | UI | 128 | Recurring donation form wiring prefill, autopay payloads and payment flow hook. |
 | `src/components/public/ContactForm.tsx` | UI | 108 | Contact Form UI component. |
-| `src/components/public/DonateForm.tsx` | UI | 168 | One-time donation form wiring prefill, sessionStorage, payloads and payment flow hook. |
+| `src/components/public/DonateForm.tsx` | UI | 169 | One-time donation form wiring prefill, sessionStorage, payloads and payment flow hook. |
 | `src/components/public/DonatePageContent.tsx` | UI | 39 | One-time/autopay tabs, referral and stored donation context. |
 | `src/components/public/DonationSuccess.module.css` | UI | 84 | Donation Success stylesheet for associated UI. |
 | `src/components/public/DonationSuccess.tsx` | UI | 45 | Donation Success UI component. |
@@ -314,13 +321,13 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `types/index.ts` | Types | 2 | Compatibility barrel re-exporting core and content domain types. |
 | `types/next-auth.d.ts` | Types | 33 | NextAuth session/JWT type augmentation. |
 | `vercel.json` | Config | 4 | Vercel deployment configuration. |
-| `src/types/logic.ts` | Types | 22 | Shared DB client and explicit compatibility option contracts. |
+| `src/types/logic.ts` | Types | 21 | Shared DB client and explicit compatibility option contracts. |
 | `src/logic/members.ts` | Logic | 28 | Member email/ownership queries and shared approval counts. |
 | `src/logic/users.ts` | Logic | 38 | User email/position lookup, password verification and cost-12 password updates. |
 | `src/logic/referrals.ts` | Logic | 10 | Referral code lookup with caller-owned invalid/self-referral policies. |
 | `src/logic/member-ids.ts` | Logic | 20 | Transaction-injected member ID allocation with public/admin compatibility. |
 | `src/logic/receipt-list.ts` | Logic | 56 | Filter, query and serialize paginated staff receipts. |
-| `src/logic/id-card-issuance.ts` | Logic | 48 | List role-scoped cards and issue with deactivation, expiry, QR and email. |
+| `src/logic/id-card-issuance.ts` | Logic | 50 | List role-scoped cards and issue with deactivation, expiry, QR and email. |
 | `src/logic/issuance-access.ts` | Logic | 14 | Shared role and fresh approval scope for certificate and card lists. |
 | `src/logic/certificate-numbers.ts` | Logic | 8 | Preserve issued and download certificate numbering formats. |
 | `src/logic/certificate-issuance.ts` | Logic | 51 | List, issue and prepare download-only certificates. |
@@ -330,16 +337,15 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/types/issuance.ts` | Types | 15 | Shared certificate, card and listing operation contracts. |
 | `src/types/receipts.ts` | Types | 25 | Receipt list and manual operation contracts. |
 | `src/logic/receipt-manual.ts` | Logic | 86 | Resolve manual donation attribution, persist and serialize the receipt. |
-| `src/logic/receipt-deletion.ts` | Logic | 13 | Verify staff password and delete all donations. |
-| `src/logic/receipts.ts` | Logic | 27 | Projected receipt lookup and count/collision-compatible numbering. |
+| `src/logic/receipts.ts` | Logic | 17 | Projected receipt lookup and sequence numbering. |
 | `src/logic/events.ts` | Logic | 81 | Open-event queries, legacy null-endDate fallback and public layout/events/donate reads. |
 | `src/logic/event-records.ts` | Logic | 65 | List, read, create, update and protected-delete events with India-time conversion. |
 | `src/logic/event-registrations.ts` | Logic | 32 | Open-event registration deduplication and paid/unpaid participant queries. |
-| `src/logic/autopay.ts` | Logic | 36 | Shared recurring-payment duplicate lookup, mapping and receipt/donation persistence. |
+| `src/logic/autopay.ts` | Logic | 35 | Shared recurring-payment duplicate lookup, mapping and receipt/donation persistence. |
 | `src/logic/dashboard.ts` | Logic | 59 | Dashboard query orchestration and unchanged monthly SQL. |
 | `src/logic/public-donations.ts` | Logic | 32 | Public donation summary with shared fresh approval count. |
 | `src/logic/member-access.ts` | Logic | 12 | Fresh approved-member lookup using shared member query. |
-| `tests/logic-queries.test.ts` | Logic | 83 | Query projection/normalization, ID retries, receipt collisions and event compatibility regressions. |
+| `tests/logic-queries.test.ts` | Logic | 77 | Query projection/normalization, ID retries, receipt sequencing and event compatibility regressions. |
 | `tests/logic-autopay.test.ts` | Logic | 38 | Recurring-payment mapping and duplicate-lookup compatibility regressions. |
 | `tests/member-route-harness.ts` | Logic | 83 | Isolated route characterization loader with mocked DB/auth/security/email providers. |
 | `tests/member-routes.test.ts` | Logic | 79 | Signup/member route response, auth, query ordering and email outcome regressions. |
@@ -365,25 +371,25 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/logic/donation-order.ts` | Logic | 58 | Receipt allocation, Razorpay order, shared attribution queries and pending donation persistence. |
 | `src/logic/donation-payment.ts` | Logic | 53 | Payment lookup, crowdfunding notes parsing and guarded transactional completion/campaign increment. |
 | `src/logic/donation-verification.ts` | Logic | 42 | Signature verification, idempotent responses and post-commit receipt notification. |
-| `tests/donation-route-harness.ts` | Logic | 99 | Isolated donation route loader with recorded DB, Razorpay and notification effects. |
+| `tests/donation-route-harness.ts` | Logic | 100 | Isolated donation route loader with recorded DB, Razorpay and notification effects. |
 | `tests/donation-route-scenarios.ts` | Logic | 74 | One-time donation listing, order and verification success/error/duplicate scenarios. |
 | `tests/donation-routes.test.ts` | Logic | 13 | Compare donation routes with original responses and ordered provider/database calls. |
 | `tests/donation-route-baseline.json` | Config | 70 | Original donation route characterization results with fixed time and mocked providers. |
-| `tests/autopay-route-providers.ts` | Logic | 79 | Isolated autopay DB/provider mocks recording callback context, transactions and notifications. |
+| `tests/autopay-route-providers.ts` | Logic | 80 | Isolated autopay DB/provider mocks recording callback context, transactions and notifications. |
 | `tests/autopay-route-harness.ts` | Logic | 64 | Autopay characterization loader with real HMAC signatures and restored isolated environment. |
 | `tests/autopay-route-scenarios.ts` | Logic | 106 | Customer reuse/recovery, callback and webhook success/error/duplicate characterization scenarios. |
-| `tests/autopay-routes.test.ts` | Logic | 13 | Compare autopay routes with captured original responses and ordered DB/provider effects. |
+| `tests/autopay-routes.test.ts` | Logic | 35 | Verify checkout, replay, charge failure and provider ordering. |
 | `tests/autopay-route-baseline.json` | Config | 119 | Original autopay characterization results with fixed time and isolated providers. |
 | `src/types/autopay.ts` | Types | 28 | Shared autopay inputs/results, provider DTOs, webhook payload and notification contracts. |
 | `src/logic/autopay-provider.ts` | Logic | 62 | Typed callback adapter and Razorpay plan/subscription payload construction. |
 | `src/logic/autopay-customer.ts` | Logic | 48 | Stored-customer reuse, provider duplicate recovery and fallback customer lookup. |
-| `src/logic/autopay-creation.ts` | Logic | 50 | Normalized subscription creation, shared member/referral attribution and DB persistence. |
-| `src/logic/autopay-signatures.ts` | Logic | 19 | Subscription hex-HMAC and raw webhook text-HMAC verification with legacy encodings. |
-| `src/logic/autopay-callback.ts` | Logic | 38 | Callback signature checks, duplicate short circuit and original counter-before-donation writes. |
+| `src/logic/autopay-creation.ts` | Logic | 52 | Normalized subscription creation, shared member/referral attribution and DB persistence. |
+| `src/logic/autopay-signatures.ts` | Logic | 20 | Subscription hex-HMAC and raw webhook text-HMAC verification with legacy encodings. |
+| `src/logic/autopay-callback.ts` | Logic | 19 | Validate checkout signature without posting funds. |
 | `src/logic/autopay-webhook-input.ts` | Logic | 20 | Webhook secret/signature validation before JSON parsing with original errors. |
-| `src/logic/autopay-webhook.ts` | Logic | 60 | Partner recovery, event deduplication, transaction orchestration and post-commit receipt email. |
+| `src/logic/autopay-webhook.ts` | Logic | 59 | Partner recovery, event deduplication, transaction orchestration and post-commit receipt email. |
 | `src/logic/autopay-webhook-events.ts` | Logic | 42 | If/else webhook dispatch and guarded subscription status transitions. |
-| `src/logic/autopay-webhook-charge.ts` | Logic | 41 | Cancelled/zero-count charge guards, metrics-before-duplicate lookup and notification preparation. |
+| `src/logic/autopay-webhook-charge.ts` | Logic | 34 | Validated charge posting, duplicate checks and provider schedule updates. |
 | `src/types/partners.ts` | Types | 19 | Shared partner verification, status transition and application contracts. |
 | `src/logic/partners.ts` | Logic | 53 | Curated partner persistence, listing invalidation, homepage and admin partners data. |
 | `src/logic/partner-payments.ts` | Logic | 41 | Order signature verification and idempotent captured partner payment confirmation. |
@@ -413,7 +419,7 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `tests/auth-adjacent-routes.test.ts` | Logic | 89 | Password change, position lookup and CAPTCHA challenge regressions. |
 | `src/logic/upload.ts` | Logic | 23 | Server-side Cloudinary upload signature configuration and generation. |
 | `src/logic/test-email.ts` | Logic | 14 | Resend test-email client and payload dispatch helper. |
-| `tests/provider-summary-routes.test.ts` | Logic | 97 | Upload signing, test-email and dashboard/public-summary facade regressions. |
+| `tests/provider-summary-routes.test.ts` | Logic | 120 | Upload signing, test-email and dashboard/public-summary facade regressions. |
 | `src/logic/auth.ts` | Logic | 64 | Credential authentication and JWT token status refresh queries. |
 | `src/logic/auth-redirect.ts` | Logic | 11 | Edge-safe authenticated redirect path resolution for middleware. |
 | `tests/auth-boundaries.test.ts` | Logic | 65 | NextAuth handler exports, middleware redirect and credential auth regressions. |
@@ -423,9 +429,9 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `tests/member-screens.test.ts` | Logic | 82 | Member screen query scopes, limits and completed-donation filter regressions. |
 | `src/logic/referral-screens.ts` | Logic | 141 | Admin and member referral summary queries, link builders and aggregations. |
 | `src/components/admin/AdminReferralStatsCards.tsx` | UI | 38 | Admin referral summary metric cards. |
-| `src/components/admin/AdminReferralTables.tsx` | UI | 107 | Admin referral leaderboard, payment ledger and member registration tables. |
+| `src/components/admin/AdminReferralTables.tsx` | UI | 123 | Admin referral leaderboard, payment ledger and member registration tables. |
 | `src/components/member/MemberReferralSummary.tsx` | UI | 85 | Member referral link cards, summary stats and referrer card. |
-| `src/components/member/MemberReferralTables.tsx` | UI | 110 | Member referred-members, self-donations and referral-donations tables. |
+| `src/components/member/MemberReferralTables.tsx` | UI | 112 | Member referred-members, self-donations and referral-donations tables. |
 | `tests/referral-screens.test.ts` | Logic | 121 | Referral screen summary, limits, completed-only totals and link format regressions. |
 | `src/types/admin-overview.ts` | Types | 61 | Admin overview data, series, campaign, event and activity contracts. |
 | `src/logic/admin-overview.ts` | Logic | 142 | UTC-aligned admin overview queries, active-pending count and INR aggregations. |
@@ -459,8 +465,8 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/components/dashboard/MemberDetailsDialog.tsx` | UI | 111 | Member profile view/edit modal dialog and activity summary. |
 | `tests/id-card-export.test.ts` | Logic | 76 | ID card geometry, QR payload and member edit payload regressions. |
 | `src/logic/receipt-chat-client.ts` | Logic | 179 | Browser-safe receipt validation/payloads and chat cursor/message helpers. |
-| `src/hooks/useReceiptsManagement.ts` | Logic | 130 | Receipt listing, manual creation, PDF/email actions and delete-all hook. |
-| `src/components/dashboard/ReceiptDialogs.tsx` | UI | 118 | Manual receipt creation and password-confirmed delete-all dialogs. |
+| `src/hooks/useReceiptsManagement.ts` | Logic | 104 | Receipt listing, manual creation, PDF/email actions hook. |
+| `src/components/dashboard/ReceiptDialogs.tsx` | UI | 78 | Manual receipt creation dialog. |
 | `src/components/dashboard/ReceiptsTable.tsx` | UI | 93 | Paginated receipts table with email and PDF actions. |
 | `src/hooks/useLiveChatPolling.ts` | Logic | 185 | Live chat polling, abort controllers, backoff, visibility pause and session lifecycle hook. |
 | `src/hooks/useLiveChatMessaging.ts` | Logic | 95 | Optimistic live chat message send and retry hook. |
@@ -524,3 +530,17 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/types/content.ts` | Types | 164 | Content, CMS, dashboard stats and API/paginated response types. |
 | `src/logic/utils-formatters.ts` | Logic | 169 | Date, currency, words, slug, ID/receipt/certificate generators and text/phone formatters. |
 | `src/emails/emailStyles.ts` | UI | 14 | Shared inline style constants for src React email templates. |
+| `src/types/admin-export.ts` | Types | 62 | Shared admin list export dataset, column, filter and customization option contracts. |
+| `src/logic/admin-export-datasets.ts` | Logic | 199 | Admin export dataset registry, column definitions and role-gating helpers. |
+| `src/logic/admin-export-referrals.ts` | Logic | 146 | Referral leaderboard, payment ledger and member registration export queries. |
+| `src/logic/admin-export-entities.ts` | Logic | 127 | Certificates, ID cards, messages, partner applications and event participants export queries. |
+| `src/logic/admin-export-queries.ts` | Logic | 186 | Donations, receipts, members export queries and unified exportAdminDataset orchestrator. |
+| `src/app/api/admin/export/[dataset]/route.ts` | API | 43 | Thin authenticated admin list export transport delegating to exportAdminDataset. |
+| `src/logic/export-formatters.ts` | Logic | 58 | IST date/timestamp formatters, cell formatting, filename builder and blob download trigger. |
+| `src/logic/export-csv.ts` | Logic | 33 | RFC 4180 CSV generator with UTF-8 BOM and formula-injection protection. |
+| `src/logic/export-xlsx.ts` | Logic | 177 | Zero-dependency OOXML .xlsx generator with frozen header, auto-filter and summary sheet. |
+| `src/logic/export-pdf.ts` | Logic | 164 | Multi-page jsPDF table report generator with auto-orientation, wrapping and page numbers. |
+| `src/components/dashboard/ListExportOptionsSections.tsx` | UI | 133 | Collapsible column-picker and PDF/Excel layout customization sections. |
+| `src/components/dashboard/ListExportDialog.tsx` | UI | 189 | Admin list export modal dialog for PDF, Excel and CSV downloads. |
+| `src/components/dashboard/ListExportButton.tsx` | UI | 40 | Reusable unobtrusive Export button opening ListExportDialog on click. |
+| `tests/admin-export.test.ts` | Logic | 64 | Role gating, CSV escaping, PDF currency formatting and XLSX container tests. |

@@ -11,8 +11,8 @@ export async function POST(request: NextRequest) {
         }
         const result = await createDonationOrder(validation.data);
         return NextResponse.json(result.body, { status: result.status });
-    } catch (error) {
-        console.error("Create order error:", error);
+    } catch {
+        console.error("Create order error.");
         return NextResponse.json({ success: false, error: "Failed to create order." }, { status: 500 });
     }
 }

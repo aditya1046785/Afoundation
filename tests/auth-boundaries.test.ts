@@ -37,7 +37,7 @@ test("authenticateCredentials normalizes email, checks active/password, and reso
     id: "u1", email: "member@example.com", name: "Member", password: "hash",
     role: "MEMBER", image: null, isActive: true,
   };
-  let mockMember: Record<string, unknown> | null = { isApproved: false };
+  const mockMember: Record<string, unknown> | null = { isApproved: false };
   let passValid = true;
 
   prisma.user.findUnique = (async (args: unknown) => {

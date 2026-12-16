@@ -1,6 +1,7 @@
 "use client";
 import { use, useEffect, useState } from "react";
 import { EventEditor, EditableEvent } from "@/components/dashboard/EventEditor";
+import { ListExportButton } from "@/components/dashboard/ListExportButton";
 interface Participant {
   id: string;
   name: string;
@@ -53,12 +54,20 @@ export default function EventDetailPage({
     return <p role="status">Loading event and registrations…</p>;
   return (
     <div className="space-y-8">
-      <div className="rounded-3xl bg-[#18243c] p-6 text-white">
-        <h1 className="text-3xl font-semibold">{event.title}</h1>
-        <p className="mt-2 text-slate-300">
-          {people.paid.length + people.unpaid.length} participants ·{" "}
-          {people.paid.length} paid · {people.unpaid.length} form only
-        </p>
+      <div className="rounded-3xl bg-[#18243c] p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-semibold">{event.title}</h1>
+          <p className="mt-2 text-slate-300">
+            {people.paid.length + people.unpaid.length} participants ·{" "}
+            {people.paid.length} paid · {people.unpaid.length} form only
+          </p>
+        </div>
+        <ListExportButton
+          dataset="event_participants"
+          label="Download Participants"
+          filters={{ eventId: id }}
+          className="gap-1.5 bg-white/10 border-white/20 text-white hover:bg-white/20"
+        />
       </div>
       {(["paid", "unpaid"] as const).map((group) => (
         <section key={group} className="rounded-2xl border bg-white p-5">

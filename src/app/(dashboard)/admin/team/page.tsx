@@ -7,9 +7,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { toast } from "sonner";
 import { Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { TEAM_CATEGORIES } from "@/lib/constants";
+
 import Image from "@/components/ui/site-image";
-import type { z } from "zod";
+
 
 // Types are defined below
 
@@ -30,7 +30,10 @@ export default function AdminTeamPage() {
         setLoading(false);
     }, []);
 
-    useEffect(() => { fetch_(); }, [fetch_]);
+    useEffect(() => {
+        const timer = setTimeout(fetch_, 0);
+        return () => clearTimeout(timer);
+    }, [fetch_]);
 
     const handleDelete = async (id: string) => {
         if (!confirm("Remove this team member?")) return;

@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import { AlertTriangle, Loader2, Lock, Plus, Trash2 } from "lucide-react";
+import { Loader2, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -70,46 +70,6 @@ export function CreateReceiptDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isSubmitting}>Cancel</Button>
           <Button onClick={onSubmit} disabled={isSubmitting} className="bg-amber-600 hover:bg-amber-700 text-white">
             {isSubmitting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}Create and Download
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-/** Password-confirmed dialog to delete all donation/receipt entries. */
-export function DeleteAllReceiptsDialog({
-  open, onOpenChange, password, onPasswordChange, confirmText, onConfirmTextChange, isDeleting, onConfirm,
-}: {
-  open: boolean; onOpenChange: (open: boolean) => void;
-  password: string; onPasswordChange: (v: string) => void;
-  confirmText: string; onConfirmTextChange: (v: string) => void;
-  isDeleting: boolean; onConfirm: () => void;
-}) {
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild>
-        <Button variant="destructive" className="shadow-sm"><Trash2 className="w-4 h-4 mr-2" />Delete All Entries</Button>
-      </DialogTrigger>
-      <DialogContent className="max-w-lg">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-red-700"><AlertTriangle className="w-5 h-5" />Dangerous action</DialogTitle>
-          <DialogDescription>This will permanently delete all receipt / donation entries from the database. Admin password is required.</DialogDescription>
-        </DialogHeader>
-        <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-          This does not affect users or members. It only clears donation records, so the next donation count will start from zero again.
-        </div>
-        <div className="space-y-3">
-          <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <Input type="password" placeholder="Enter admin password" className="pl-9" value={password} onChange={(e) => onPasswordChange(e.target.value)} />
-          </div>
-          <Input placeholder="Type DELETE ALL to confirm" value={confirmText} onChange={(e) => onConfirmTextChange(e.target.value)} />
-        </div>
-        <div className="flex justify-end gap-2 mt-2">
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isDeleting}>Cancel</Button>
-          <Button variant="destructive" onClick={onConfirm} disabled={isDeleting}>
-            {isDeleting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}Delete Everything
           </Button>
         </div>
       </DialogContent>

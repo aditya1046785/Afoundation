@@ -51,7 +51,7 @@ export async function createManualReceipt(input: ManualReceiptInput) {
     const paymentReference = optional(data.paymentReference);
     const receivedBy = optional(data.receivedBy) || userName || null;
     const identity = await identities(data);
-    const receiptNumber = await allocateReceiptNumber(prisma, { checkCollisions: true });
+    const receiptNumber = await allocateReceiptNumber(prisma);
     const now = new Date();
     const donation = await prisma.donation.create({ data: {
         amount: data.amount, currency: "INR", source: data.source, paymentMode: data.paymentMode,

@@ -31,7 +31,7 @@ export default function AdminAnnouncementsPage() {
     const [saving, setSaving] = useState(false);
     const [dialogOpen, setDialogOpen] = useState(false);
     const { register, handleSubmit, setValue, reset, formState: { errors } } = useForm<AnnouncementFormData>({
-        resolver: zodResolver(announcementSchema) as any,
+        resolver: zodResolver(announcementSchema),
         defaultValues: { type: "INFO", isActive: true, message: "", startDate: "" },
     });
 
@@ -43,7 +43,10 @@ export default function AdminAnnouncementsPage() {
         setLoading(false);
     }, []);
 
-    useEffect(() => { fetch_(); }, [fetch_]);
+    useEffect(() => {
+        const timer = setTimeout(fetch_, 0);
+        return () => clearTimeout(timer);
+    }, [fetch_]);
 
     const onSubmit = async (data: AnnouncementFormData) => {
         setSaving(true);
@@ -85,7 +88,7 @@ export default function AdminAnnouncementsPage() {
                             </div>
                             <div>
                                 <Label>Type</Label>
-                                <Select defaultValue="INFO" onValueChange={(v) => setValue("type", v as any)}>
+                                <Select defaultValue="INFO" onValueChange={(v) => setValue("type", v as AnnouncementFormData["type"])}>
                                     <SelectTrigger><SelectValue /></SelectTrigger>
                                     <SelectContent>
                                         {["INFO", "URGENT", "SUCCESS", "WARNING"].map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}

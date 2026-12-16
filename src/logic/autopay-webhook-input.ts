@@ -13,8 +13,8 @@ export function parseAutopayWebhook(rawBody: string, signature: string): Autopay
     }
     try {
         return { payload: JSON.parse(rawBody) as AutopayWebhookPayload };
-    } catch (error) {
-        console.error("Invalid JSON in webhook payload:", error);
+    } catch {
+        console.error("Invalid JSON in webhook payload.");
         return { response: { body: { success: false, error: "Invalid JSON" }, status: 400 } };
     }
 }

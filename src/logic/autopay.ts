@@ -7,7 +7,6 @@ export function findSubscriptionPayment(db: Pick<QueryDb, "donation">, razorpayP
     return db.donation.findFirst({ where: { razorpayPaymentId }, select: { id: true } });
 }
 
-// Mapping only: callback/webhook retain their different counter/deduplication order.
 export function toSubscriptionDonation(input: RecurringPaymentInput): Prisma.DonationUncheckedCreateInput {
     const { subscription: sub, paymentId, receiptNumber, paidAt, mode } = input;
     let purpose = sub.purpose || "Autopay Recurring Donation";
@@ -28,7 +27,7 @@ export function toSubscriptionDonation(input: RecurringPaymentInput): Prisma.Don
 }
 
 export async function recordSubscriptionPayment(db: QueryDb, input: SubscriptionPaymentInput) {
-    const receiptNumber = await allocateReceiptNumber(db, { checkCollisions: false });
+    const receiptNumber = await allocateReceiptNumber(db);
     const donation = await db.donation.create({
         data: toSubscriptionDonation({ ...input, receiptNumber, paidAt: new Date() }),
     });

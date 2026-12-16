@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import Razorpay from "razorpay";
 
 const razorpayInstance = new Razorpay({
@@ -15,11 +16,11 @@ export function verifyRazorpaySignature(
     paymentId: string,
     signature: string
 ): boolean {
-    const crypto = require("crypto");
+    if (!process.env.RAZORPAY_KEY_SECRET || !/^[0-9a-f]{64}$/.test(signature)) return false;
     const body = orderId + "|" + paymentId;
     const expectedSignature = crypto
         .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET!)
         .update(body.toString())
         .digest("hex");
-    return expectedSignature === signature;
+    return crypto.timingSafeEqual(Buffer.from(expectedSignature), Buffer.from(signature));
 }

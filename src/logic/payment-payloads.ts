@@ -18,7 +18,7 @@ interface DonorBaseInput {
 }
 
 function normalizeDonorBasePayload(data: DonorBaseInput) {
-  const payload: Record<string, unknown> = {
+  const payload: DonorBaseInput & Record<string, unknown> = {
     amount: data.amount,
     donorName: data.donorName.trim(),
     donorEmail: data.donorEmail.trim(),

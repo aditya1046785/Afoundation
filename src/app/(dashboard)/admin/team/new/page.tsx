@@ -22,7 +22,7 @@ export default function NewTeamMemberPage() {
   const [saving, setSaving] = useState(false);
 
   const { register, handleSubmit, setValue, watch, control, formState: { errors } } = useForm<TeamFormData>({
-    resolver: zodResolver(teamMemberSchema) as any,
+    resolver: zodResolver(teamMemberSchema),
     defaultValues: EMPTY_TEAM_FORM,
   });
 

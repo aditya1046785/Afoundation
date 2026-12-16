@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Plus, Award, Calendar, User, FileText } from "lucide-react";
 import { CERTIFICATE_LABELS } from "@/lib/constants";
+import { ListExportButton } from "@/components/dashboard/ListExportButton";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Certificates | Admin Dashboard" };
@@ -28,11 +29,14 @@ export default async function AdminCertificatesPage() {
                     <h1 className="font-serif text-2xl font-bold text-slate-900">Certificates</h1>
                     <p className="text-slate-500 text-sm mt-1">Issue and manage certificates for members</p>
                 </div>
-                <Button asChild className="bg-amber-700 hover:bg-amber-800 text-white shadow-md shadow-amber-900/10 rounded-xl">
-                    <Link href="/admin/certificates/new">
-                        <Plus className="w-4 h-4 mr-2" /> Issue Certificate
-                    </Link>
-                </Button>
+                <div className="flex items-center gap-2">
+                    <ListExportButton dataset="certificates" label="Download List" />
+                    <Button asChild className="bg-amber-700 hover:bg-amber-800 text-white shadow-md shadow-amber-900/10 rounded-xl">
+                        <Link href="/admin/certificates/new">
+                            <Plus className="w-4 h-4 mr-2" /> Issue Certificate
+                        </Link>
+                    </Button>
+                </div>
             </div>
 
             <Card className="border-0 shadow-xl shadow-slate-200/40 rounded-2xl overflow-hidden bg-white/70 backdrop-blur-md">

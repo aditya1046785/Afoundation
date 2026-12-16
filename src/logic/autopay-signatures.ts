@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 
 export function verifyAutopaySignature(paymentId: string, subscriptionId: string, signature: string, secret: string) {
+    if (!/^[a-f0-9]{64}$/i.test(signature)) return false;
     const expectedSignature = crypto.createHmac("sha256", secret).update(`${paymentId}|${subscriptionId}`).digest("hex");
     const expected = Buffer.from(expectedSignature, "hex");
     const received = Buffer.from(signature, "hex");

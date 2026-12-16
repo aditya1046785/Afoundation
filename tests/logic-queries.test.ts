@@ -40,24 +40,18 @@ test("member IDs retain public/admin differences and use the supplied transactio
     assert.equal(await allocateMemberId(db, { mode: "admin", retryOffset: 4, year: 2026 }), "NF-2026-0005");
 });
 
-test("receipt allocation keeps count-only paths separate from manual collision checks", async () => {
+test("concurrent receipt allocation uses distinct sequence values", async () => {
     const calls: unknown[] = [];
-    let collisions = 1;
-    const db = { donation: {
-        count: async () => 10,
-        findUnique: async (args: unknown) => { calls.push(args); return collisions-- > 0 ? { id: "exists" } : null; },
-    } } as unknown as QueryDb;
+    let serial = 10;
+    const db = {
+        $queryRaw: async () => [{ serial: BigInt(++serial) }],
+        donation: { findUnique: async (args: unknown) => { calls.push(args); return null; } },
+    } as unknown as QueryDb;
     const year = new Date().getFullYear();
-    assert.equal(await allocateReceiptNumber(db, { checkCollisions: false }), `DON-${year}-00011`);
-    assert.equal(calls.length, 0);
-    assert.equal(await allocateReceiptNumber(db, { checkCollisions: true }), `DON-${year}-00012`);
-    assert.equal(calls.length, 2);
+    const numbers = await Promise.all([allocateReceiptNumber(db), allocateReceiptNumber(db)]);
+    assert.deepEqual(numbers, [`DON-${year}-00011`, `DON-${year}-00012`]);
     assert.equal(await getReceiptByNumber(db, "missing", { where: { receiptNumber: "ignored" }, include: { member: true } }), null);
-    assert.deepEqual(calls[2], { where: { receiptNumber: "missing" }, include: { member: true } });
-    collisions = 100;
-    const before = calls.length;
-    assert.match(await allocateReceiptNumber(db, { checkCollisions: true }), new RegExp(`^DON-${year}-[0-9]{5}$`));
-    assert.equal(calls.length - before, 20);
+    assert.deepEqual(calls[0], { where: { receiptNumber: "missing" }, include: { member: true } });
 });
 
 test("event queries retain strict expiry, legacy fallback and list projections/order/limits", async () => {
@@ -78,6 +72,6 @@ test("event queries retain strict expiry, legacy fallback and list projections/o
 });
 
 test("query errors propagate to existing caller error handling", async () => {
-    const db = { donation: { count: async () => { throw new Error("database unavailable"); } } } as unknown as QueryDb;
-    await assert.rejects(allocateReceiptNumber(db, { checkCollisions: false }), /database unavailable/);
+    const db = { $queryRaw: async () => { throw new Error("database unavailable"); } } as unknown as QueryDb;
+    await assert.rejects(allocateReceiptNumber(db), /database unavailable/);
 });

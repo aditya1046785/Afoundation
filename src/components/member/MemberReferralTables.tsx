@@ -22,7 +22,7 @@ function StatusBadge({ status }: { status: string }) {
 }
 
 /** Table of members registered through the current member's invite link. */
-export function MemberReferredMembersTable({ referredMembers }: { referredMembers: Array<any> }) {
+export function MemberReferredMembersTable({ referredMembers }: { referredMembers: Summary["member"]["referredMembers"] }) {
   return (
     <Card className="border-0 shadow-sm">
       <CardContent className="p-0">
@@ -36,7 +36,7 @@ export function MemberReferredMembersTable({ referredMembers }: { referredMember
             <TableHead className="text-xs font-semibold">Joined</TableHead>
           </TableRow></TableHeader>
           <TableBody>
-            {referredMembers.length === 0 ? <EmptyRow colSpan={5} message="No member registrations yet via your referral. Share your registration link to start." /> : referredMembers.map((referred: any) => (
+            {referredMembers.length === 0 ? <EmptyRow colSpan={5} message="No member registrations yet via your referral. Share your registration link to start." /> : referredMembers.map((referred) => (
               <TableRow key={referred.id} className="hover:bg-brand-neutral-50">
                 <TableCell><p className="text-sm font-medium text-brand-neutral-800">{referred.user.name}</p><p className="text-xs text-brand-neutral-400">Referred by you</p></TableCell>
                 <TableCell><code className="text-xs bg-brand-neutral-100 px-2 py-0.5 rounded">{referred.memberId}</code></TableCell>
@@ -53,7 +53,7 @@ export function MemberReferredMembersTable({ referredMembers }: { referredMember
 }
 
 /** Table of the member's own donations across all statuses. */
-export function MemberSelfDonationsTable({ selfDonations }: { selfDonations: Array<any> }) {
+export function MemberSelfDonationsTable({ selfDonations }: { selfDonations: Summary["selfDonations"] }) {
   return (
     <Card className="border-0 shadow-sm">
       <CardContent className="p-0"><div className="overflow-x-auto"><Table>
@@ -79,7 +79,7 @@ export function MemberSelfDonationsTable({ selfDonations }: { selfDonations: Arr
 }
 
 /** Table of donations attributed to the member's referral link across all statuses. */
-export function MemberReferredDonationsTable({ referredDonations }: { referredDonations: Array<any> }) {
+export function MemberReferredDonationsTable({ referredDonations }: { referredDonations: Summary["referredDonations"] }) {
   return (
     <Card className="border-0 shadow-sm">
       <CardContent className="p-0">
@@ -108,3 +108,5 @@ export function MemberReferredDonationsTable({ referredDonations }: { referredDo
     </Card>
   );
 }
+
+type Summary = NonNullable<Awaited<ReturnType<typeof import("@/logic/referral-screens").getMemberReferralsSummary>>>;

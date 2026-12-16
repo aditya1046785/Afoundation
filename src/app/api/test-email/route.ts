@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { sendTestEmail } from "@/logic/test-email";
 
 export async function POST(request: NextRequest) {
+  if (process.env.NODE_ENV !== "test") return new NextResponse(null, { status: 404 });
   try {
     if (!process.env.RESEND_API_KEY) {
       return NextResponse.json(

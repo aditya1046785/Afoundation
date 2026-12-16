@@ -83,8 +83,8 @@ test("getAdminOverviewData preserves INR filters, active-pending check and partn
     user: { isActive: true },
   });
   for (const arg of donationAggArgs) {
-    assert.equal(((arg as Record<string, any>).where).currency, "INR");
-    assert.equal(((arg as Record<string, any>).where).status, "COMPLETED");
+    assert.equal(((arg as Record<string, Record<string, unknown>>).where).currency, "INR");
+    assert.equal(((arg as Record<string, Record<string, unknown>>).where).status, "COMPLETED");
   }
 
   const managerData = await getAdminOverviewData({ range: "30", userName: null, userRole: "MANAGER" });

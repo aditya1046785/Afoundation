@@ -21,6 +21,7 @@ function makeDonationDatabase(scenario: DonationScenario, record: ReturnType<typ
         status: scenario.status || "PENDING", paidAt, wants80G: true,
     };
     const db = {
+        $queryRaw: async () => { await record("receipt.sequence", undefined)(undefined); return [{ serial: BigInt(8) }]; },
         member: { findFirst: record("member.findFirst", scenario.member === false ? null : member), findUnique: record("member.findUnique", referrer) },
         event: { findFirst: record("event.findFirst", scenario.event === false ? null : { id: "event1", title: "Event", minimumDonation: 50 }) },
         crowdfundingCampaign: {

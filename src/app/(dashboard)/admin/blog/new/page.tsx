@@ -20,7 +20,7 @@ export default function NewBlogPage() {
   const [lastSaved, setLastSaved] = useState<Date | null>(null);
 
   const { register, handleSubmit, setValue, watch, control, formState: { errors } } = useForm<BlogFormData>({
-    resolver: zodResolver(blogPostSchema) as any,
+    resolver: zodResolver(blogPostSchema),
     defaultValues: EMPTY_BLOG_FORM,
   });
 

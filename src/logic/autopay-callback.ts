@@ -1,6 +1,4 @@
-import type { AutopaySubscription } from "@prisma/client";
 import prisma from "@/lib/prisma";
-import { findSubscriptionPayment, recordSubscriptionPayment } from "@/logic/autopay";
 import { verifyAutopaySignature } from "@/logic/autopay-signatures";
 import type { AutopayCallbackInput, AutopayResult } from "@/types/autopay";
 
@@ -16,23 +14,6 @@ export async function verifyAutopayCallback(input: AutopayCallbackInput): Promis
     if (!verifyAutopaySignature(razorpayPaymentId, subscription.razorpaySubscriptionId, razorpaySignature, secret)) {
         return { body: { success: false, error: "Invalid payment signature" }, status: 400 };
     }
-    const existing = await findSubscriptionPayment(prisma, razorpayPaymentId);
-    if (existing) return { body: { success: true, data: { subscriptionId, status: subscription.status } } };
-    const updated = await activateAutopayPayment(subscriptionId, subscription);
-    console.log("Subscription verified and updated:", updated);
-    const { donation } = await recordSubscriptionPayment(prisma, { subscription, paymentId: razorpayPaymentId, mode: "callback" });
-    console.log("Donation record created for autopay:", donation);
-    return { body: { success: true, data: {
-        subscriptionId: updated.id, status: updated.status, message: "Subscription activated successfully",
-    } } };
-}
-
-function activateAutopayPayment(subscriptionId: string, subscription: AutopaySubscription) {
-    return prisma.autopaySubscription.update({
-        where: { id: subscriptionId },
-        data: {
-            status: "ACTIVE", paymentsMade: { increment: 1 }, lastPaymentDate: new Date(),
-            totalAmountCollected: { increment: subscription.amount },
-        },
-    });
+    // Checkout authenticates the authorization. Only subscription.charged posts funds.
+    return { body: { success: true, data: { subscriptionId, status: subscription.status } } };
 }

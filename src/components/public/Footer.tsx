@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "@/components/ui/site-image";
 import logo from "../../../public/logo.png";
-import { Heart, Mail, Phone, MapPin, Facebook, Instagram, Twitter, Linkedin, Youtube, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Facebook, Instagram, Twitter, Linkedin, Youtube, MessageCircle } from "lucide-react";
 import { safeJsonParse } from "@/lib/utils";
 
 interface FooterProps {
@@ -103,7 +103,7 @@ export function Footer({ settings }: FooterProps) {
                                 { label: "Donate Now", url: "/donate" },
                                 { label: "Volunteer", url: "/contact" },
                                 { label: "Download Resources", url: "/downloads" },
-                                { label: "Verify Certificate", url: "/verify" },
+                                { label: "Verify Documents", url: "/verify" },
                             ].map((link) => (
                                 <li key={link.url}>
                                     <Link

@@ -196,7 +196,7 @@ model Donation {
   referrerMemberId   String?
   referralCodeUsed   String?
   razorpayOrderId    String?
-  razorpayPaymentId  String?
+  razorpayPaymentId  String? @unique
   razorpaySignature  String?
   receiptNumber      String        @unique // Format: DON-YYYY-XXXXX
   receiptIssuedAt    DateTime?

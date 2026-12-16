@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ListExportButton } from "@/components/dashboard/ListExportButton";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "ID Cards | Admin Dashboard" };
@@ -21,9 +22,12 @@ export default async function AdminIDCardsPage() {
                     <h1 className="font-serif text-2xl font-bold text-slate-900">Member ID Cards</h1>
                     <p className="text-slate-500 text-sm mt-1">View and manage issued ID cards</p>
                 </div>
-                <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white">
-                    <Link href="/admin/id-cards/offline">Generate Offline ID Card</Link>
-                </Button>
+                <div className="flex items-center gap-2">
+                    <ListExportButton dataset="id_cards" label="Download List" />
+                    <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white">
+                        <Link href="/admin/id-cards/offline">Generate Offline ID Card</Link>
+                    </Button>
+                </div>
             </div>
 
             <Card className="border-0 shadow-sm">
@@ -48,7 +52,7 @@ export default async function AdminIDCardsPage() {
                                         </TableCell>
                                     </TableRow>
                                 ) : (
-                                    idCards.map((card: any) => (
+                                    idCards.map((card) => (
                                         <TableRow key={card.id} className="hover:bg-slate-50">
                                             <TableCell><code className="text-xs bg-slate-100 px-2 py-0.5 rounded">{card.cardNumber}</code></TableCell>
                                             <TableCell>

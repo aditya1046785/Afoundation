@@ -40,9 +40,12 @@ export default function AdminDownloadsPage() {
         setLoading(false);
     }, []);
 
-    useEffect(() => { fetch_(); }, [fetch_]);
+    useEffect(() => {
+        const timer = setTimeout(fetch_, 0);
+        return () => clearTimeout(timer);
+    }, [fetch_]);
 
-    const onSubmit = async (data: any) => {
+    const onSubmit = async (data: Parameters<Parameters<typeof handleSubmit>[0]>[0]) => {
         setSaving(true);
         const res = await fetch("/api/downloads", {
             method: "POST", headers: { "Content-Type": "application/json" },

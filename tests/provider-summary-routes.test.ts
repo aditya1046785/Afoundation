@@ -43,6 +43,8 @@ test("GET /api/upload requires auth and returns Cloudinary signing parameters", 
 });
 
 test("POST /api/test-email preserves env check, validation and Resend result shape", async () => {
+  const env = process.env.NODE_ENV;
+  Object.assign(process.env, { NODE_ENV: "test" });
   const prevKey = process.env.RESEND_API_KEY;
   delete process.env.RESEND_API_KEY;
   try {
@@ -72,6 +74,8 @@ test("POST /api/test-email preserves env check, validation and Resend result sha
     assert.equal(body.success, true);
     assert.equal(body.data.id, "email_1");
   } finally {
+    if (env === undefined) Reflect.deleteProperty(process.env, "NODE_ENV");
+    else Object.assign(process.env, { NODE_ENV: env });
     process.env.RESEND_API_KEY = prevKey;
   }
 });
@@ -94,4 +98,23 @@ test("dashboard/stats and public/recent-donations route through logic facades wi
   }).GET(new NextRequest("http://localhost/api/public/recent-donations"));
   assert.equal(pubRes.status, 200);
   assert.deepEqual(await pubRes.json(), { success: true, totalRaised: 1000, approvedMembers: 5 });
+});
+
+test("production has no bulk receipt deletion or test mail dispatch", async () => {
+  const env = process.env.NODE_ENV;
+  Object.assign(process.env, { NODE_ENV: "production" });
+  try {
+    const route = loadMemberRoute("src/app/api/test-email/route.ts", {
+      "@/logic/test-email": { sendTestEmail: () => assert.fail("unexpected mail") },
+    });
+    const response = await route.POST(new NextRequest("http://localhost/api/test-email", { method: "POST" }));
+    assert.equal(response.status, 404);
+    const receipts = loadMemberRoute("src/app/api/receipts/route.ts", {
+      "@/lib/auth": {}, "@/logic/receipt-list": {}, "@/logic/receipt-manual": {},
+    });
+    assert.equal("DELETE" in receipts, false);
+  } finally {
+    if (env === undefined) Reflect.deleteProperty(process.env, "NODE_ENV");
+    else Object.assign(process.env, { NODE_ENV: env });
+  }
 });

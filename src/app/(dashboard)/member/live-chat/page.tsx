@@ -15,7 +15,7 @@ export default function MemberLiveChatPage() {
                     <MessageSquareDot className="w-6 h-6 text-amber-600" /> Live Chat
                 </h1>
                 <p className="text-brand-neutral-500 text-sm mt-1">
-                    Join when an admin opens a session. You'll see all messages in real time.
+                    Join when an admin opens a session. You’ll see all messages in real time.
                 </p>
             </div>
 

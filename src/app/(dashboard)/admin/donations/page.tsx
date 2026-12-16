@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Heart, IndianRupee, TrendingUp } from "lucide-react";
 import { PAYMENT_STATUS_LABELS } from "@/lib/constants";
+import { ListExportButton } from "@/components/dashboard/ListExportButton";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Donations | Admin Dashboard" };
@@ -30,9 +31,17 @@ export default async function AdminDonationsPage({ searchParams }: { searchParam
 
     return (
         <div className="space-y-6 max-w-7xl mx-auto">
-            <div>
-                <h1 className="font-serif text-2xl font-bold text-brand-neutral-900">Donations</h1>
-                <p className="text-brand-neutral-500 text-sm mt-1">Track and manage all donations</p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h1 className="font-serif text-2xl font-bold text-brand-neutral-900">Donations</h1>
+                    <p className="text-brand-neutral-500 text-sm mt-1">Track and manage all donations</p>
+                </div>
+                <ListExportButton
+                    dataset="donations"
+                    label="Download List"
+                    filters={{ benefit: ledger.filter }}
+                    hasActiveFilters={ledger.filter !== "all"}
+                />
             </div>
 
             <div className="grid grid-cols-3 gap-4">

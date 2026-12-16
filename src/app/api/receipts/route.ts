@@ -4,7 +4,6 @@ import { auth } from "@/lib/auth";
 import { manualDonationSchema } from "@/lib/validations";
 import { listReceipts } from "@/logic/receipt-list";
 import { createManualReceipt } from "@/logic/receipt-manual";
-import { deleteAllReceipts } from "@/logic/receipt-deletion";
 
 const ADMIN_ROLES = ["SUPER_ADMIN", "ADMIN", "MANAGER"] as const;
 
@@ -44,23 +43,5 @@ export async function POST(request: NextRequest) {
     } catch (error) {
         console.error("Manual receipt creation error:", error);
         return NextResponse.json({ success: false, error: "Failed to generate receipt" }, { status: 500 });
-    }
-}
-
-export async function DELETE(request: NextRequest) {
-    const access = await staffSession();
-    if (access.error) return access.error;
-    try {
-        const body = await request.json().catch(() => ({}));
-        const password = typeof body.password === "string" ? body.password : "";
-        const confirmText = typeof body.confirmText === "string" ? body.confirmText.trim() : "";
-        if (!password) return NextResponse.json({ success: false, error: "Admin password is required" }, { status: 400 });
-        if (confirmText !== "DELETE ALL") return NextResponse.json({ success: false,
-            error: "Type DELETE ALL to confirm bulk deletion" }, { status: 400 });
-        const result = await deleteAllReceipts(access.user!.id, password);
-        return NextResponse.json(result.body, { status: result.status });
-    } catch (error) {
-        console.error("Delete all donations error:", error);
-        return NextResponse.json({ success: false, error: "Failed to delete donation records" }, { status: 500 });
     }
 }

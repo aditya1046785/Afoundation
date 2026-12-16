@@ -19,8 +19,8 @@ export type AutopayWebhookPayload = {
     event?: string;
     event_id?: string;
     payload?: {
-        subscription?: { entity?: { id?: string } };
-        payment?: { entity?: { id?: string } };
+        subscription?: { entity?: { id?: string; charge_at?: number } };
+        payment?: { entity?: { id?: string; amount?: number; currency?: string } };
     };
 };
 export type AutopayWebhookValidation =

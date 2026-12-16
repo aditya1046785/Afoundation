@@ -5,14 +5,13 @@ import { toast } from "sonner";
 import {
   buildManualReceiptPayload,
   EMPTY_MANUAL_RECEIPT_FORM,
-  validateDeleteAllReceipts,
   validateManualReceiptForm,
   type ManualReceiptForm,
   type ReceiptItem,
   type ReceiptListResponse,
 } from "@/logic/receipt-chat-client";
 
-/** Manage receipt listing, manual receipt creation, PDF/email actions, and delete-all confirmation. */
+/** Manage receipt listing, manual receipt creation, PDF/email actions. */
 export function useReceiptsManagement() {
   const [receipts, setReceipts] = useState<ReceiptItem[]>([]);
   const [total, setTotal] = useState(0);
@@ -22,14 +21,10 @@ export function useReceiptsManagement() {
   const [source, setSource] = useState("all");
   const [isLoading, setIsLoading] = useState(true);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [isDeleteAllOpen, setIsDeleteAllOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isDeletingAll, setIsDeletingAll] = useState(false);
   const [downloadingReceipt, setDownloadingReceipt] = useState<string | null>(null);
   const [emailingReceipt, setEmailingReceipt] = useState<string | null>(null);
   const [form, setForm] = useState<ManualReceiptForm>(EMPTY_MANUAL_RECEIPT_FORM);
-  const [deletePassword, setDeletePassword] = useState("");
-  const [deleteConfirmText, setDeleteConfirmText] = useState("");
 
   const fetchReceipts = useCallback(async (pageOverride?: number) => {
     setIsLoading(true);
@@ -97,34 +92,13 @@ export function useReceiptsManagement() {
     finally { setEmailingReceipt(null); }
   };
 
-  const handleDeleteAll = async () => {
-    const error = validateDeleteAllReceipts(deletePassword, deleteConfirmText);
-    if (error) { toast.error(error); return; }
-    setIsDeletingAll(true);
-    try {
-      const res = await fetch("/api/receipts", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: deletePassword, confirmText: deleteConfirmText }),
-      });
-      const data = await res.json();
-      if (!data.success) { toast.error(data.error || "Failed to delete receipts"); return; }
-      toast.success(data.message || "All receipt entries deleted");
-      setIsDeleteAllOpen(false);
-      setDeletePassword("");
-      setDeleteConfirmText("");
-      setPage(1);
-      await fetchReceipts(1);
-    } catch { toast.error("Failed to delete receipts"); }
-    finally { setIsDeletingAll(false); }
-  };
 
   return {
     receipts, total, page, setPage, search, setSearch, source, setSource,
-    isLoading, isCreateOpen, setIsCreateOpen, isDeleteAllOpen, setIsDeleteAllOpen,
-    isSubmitting, isDeletingAll, downloadingReceipt, emailingReceipt,
-    form, setForm, deletePassword, setDeletePassword, deleteConfirmText, setDeleteConfirmText,
+    isLoading, isCreateOpen, setIsCreateOpen,
+    isSubmitting, downloadingReceipt, emailingReceipt,
+    form, setForm,
     totalPages: Math.max(1, Math.ceil(total / pageSize)),
-    handleFormChange, handleCreateReceipt, handleDownload, handleEmail, handleDeleteAll,
+    handleFormChange, handleCreateReceipt, handleDownload, handleEmail,
   };
 }

@@ -10,8 +10,8 @@ export async function POST(request: NextRequest) {
         }
         const result = await verifyDonationPayment({ razorpay_order_id, razorpay_payment_id, razorpay_signature });
         return NextResponse.json(result.body, { status: result.status });
-    } catch (error) {
-        console.error("Payment verification error:", error);
+    } catch {
+        console.error("Payment verification error.");
         return NextResponse.json({ success: false, error: "Payment verification failed" }, { status: 500 });
     }
 }

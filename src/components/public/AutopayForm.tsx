@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { FieldErrors, useForm } from "react-hook-form";
+import { FieldErrors, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { autopaySchema } from "@/lib/validations";
 import { toast } from "sonner";
@@ -22,14 +22,15 @@ interface CreateSubscriptionResponseData {
 
 export function AutopayForm({ purposes }: { purposes: string[] }) {
   const searchParams = useSearchParams();
-  const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm<AutopayFormData>({
+  const { register, handleSubmit, setValue, control, formState: { errors } } = useForm<AutopayFormData>({
     resolver: zodResolver(autopaySchema),
     defaultValues: { amount: 500, frequency: "MONTHLY", donorName: "", donorEmail: "", donorPhone: "", donorPAN: "", purpose: "", message: "", referralCode: undefined },
   });
 
-  const watchedAmount = watch("amount");
-  const watchedFrequency = watch("frequency");
-  const wants80G = watch("wants80G");
+  const purposeValue = useWatch({ control, name: "purpose" });
+  const watchedAmount = useWatch({ control, name: "amount" });
+  const watchedFrequency = useWatch({ control, name: "frequency" });
+  const wants80G = useWatch({ control, name: "wants80G" });
   const submitLabel = watchedFrequency === "WEEKLY" ? "Start Weekly Donation" : watchedFrequency === "MONTHLY" ? "Start Monthly Donation" : "Start Yearly Donation";
   const referralCode = searchParams.get("ref")?.trim() || "";
 
@@ -101,7 +102,7 @@ export function AutopayForm({ purposes }: { purposes: string[] }) {
           </div>
         )}
         <form onSubmit={(e) => { e.preventDefault(); submitAutopay(); }} className="space-y-6">
-          <AutopayFrequencyAndAmount watchedFrequency={watchedFrequency} setValue={setValue} register={register} amountError={errors.amount?.message} purposes={purposes} purposeValue={watch("purpose") || ""} />
+          <AutopayFrequencyAndAmount watchedFrequency={watchedFrequency} setValue={setValue} register={register} amountError={errors.amount?.message} purposes={purposes} purposeValue={purposeValue || ""} />
           <AutopayDonorFields register={register} errors={errors} wants80G={wants80G} setValue={setValue} />
           {state.status === "error" && (
             <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-center"><p className="text-sm text-red-600 font-medium">{state.message}</p></div>

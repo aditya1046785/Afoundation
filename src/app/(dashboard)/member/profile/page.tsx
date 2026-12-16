@@ -131,7 +131,7 @@ export default function MemberProfilePage() {
                         </div>
                         <div>
                             <Label className="text-xs text-brand-neutral-400">Role</Label>
-                            <p className="text-sm font-medium text-brand-neutral-800 capitalize">{(session?.user as any)?.role?.toLowerCase() || "—"}</p>
+                            <p className="text-sm font-medium text-brand-neutral-800 capitalize">{session?.user?.role?.toLowerCase() || "—"}</p>
                         </div>
                     </div>
                 </CardContent>

@@ -43,7 +43,7 @@ export default function GalleryUploadPage() {
       .then((res) => res.json())
       .then((data) => {
         if (!data.success) return;
-        setAlbums(data.data.map((a: any) => ({ id: a.id, title: a.title })));
+        setAlbums(data.data.map((a: { id: string; title: string }) => ({ id: a.id, title: a.title })));
         if (data.data.length > 0) setValue("albumId", data.data[0].id);
         else setValue("mode", "create");
       })

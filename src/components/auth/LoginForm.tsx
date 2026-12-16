@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
+
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "@/lib/validations";
@@ -21,7 +21,7 @@ export function LoginForm() {
     const [showPassword, setShowPassword] = useState(false);
     const [fetchedPosition, setFetchedPosition] = useState<string | null>(null);
     const [isFetchingInfo, setIsFetchingInfo] = useState(false);
-    const router = useRouter();
+
 
     const { register, handleSubmit, formState: { errors }, watch } = useForm<LoginFormData>({
         resolver: zodResolver(loginSchema),

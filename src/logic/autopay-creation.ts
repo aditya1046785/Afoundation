@@ -6,6 +6,9 @@ import { findMemberByEmail } from "@/logic/members";
 import type { AutopayCreationInput, AutopayProviderIdentity, AutopayResult } from "@/types/autopay";
 
 export async function createAutopaySubscription(data: AutopayCreationInput): Promise<AutopayResult> {
+    if (!process.env.RAZORPAY_WEBHOOK_SECRET || !process.env.RAZORPAY_KEY_SECRET) {
+        return { status: 503, body: { success: false, error: "Autopay unavailable" } };
+    }
     const input = {
         ...data, donorEmail: data.donorEmail.trim().toLowerCase(),
         donorPhone: data.donorPhone?.trim() || undefined, donorName: data.donorName.trim(),
@@ -15,7 +18,6 @@ export async function createAutopaySubscription(data: AutopayCreationInput): Pro
     const attribution = await getAutopayAttribution(input);
     const subscription = await createProviderSubscription(input, plan.id, customerId);
     const saved = await saveAutopaySubscription(input, { customerId, planId: plan.id, subscription }, attribution);
-    console.log("AutopaySubscription created:", saved);
     return { body: { success: true, data: {
         subscriptionId: saved.id, razorpaySubscriptionId: subscription.id, amount: input.amount, frequency: input.frequency,
     } } };

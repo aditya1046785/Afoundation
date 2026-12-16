@@ -33,7 +33,7 @@ export default function EditCampaignPage() {
       .then((r) => r.json())
       .then((data) => {
         if (data.success) {
-          const found = findCampaignById<any>(data.data, id);
+          const found = findCampaignById<Parameters<typeof toCampaignEditForm>[0] & { id: string }>(data.data, id);
           if (found) setFormData(toCampaignEditForm(found));
           else { toast.error("Campaign not found."); router.push("/admin/crowdfunding"); }
         }

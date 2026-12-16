@@ -8,8 +8,8 @@ export async function POST(request: NextRequest) {
         const rawBody = await request.text();
         const result = await handleAutopayWebhook(rawBody, signature, request.headers.get("x-razorpay-event-id"));
         return NextResponse.json(result.body, { status: result.status });
-    } catch (error) {
-        console.error("Error processing webhook:", error);
+    } catch {
+        console.error("Error processing webhook.");
         return NextResponse.json({ success: false, error: "Failed to process webhook" }, { status: 500 });
     }
 }

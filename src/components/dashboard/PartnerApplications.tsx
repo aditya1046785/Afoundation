@@ -4,6 +4,7 @@ import Image from "@/components/ui/site-image";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { ListExportButton } from "@/components/dashboard/ListExportButton";
 
 type Application = { id: string; name: string; src: string; href: string; email: string; phone: string | null; message: string | null; mode: string; status: string; paymentId: string | null; orderId: string | null; createdAt: string };
 const labels: Record<string, string> = { PENDING: "Awaiting approval", AWAITING_PAYMENT: "Payment incomplete", APPROVED: "Listed", REJECTED: "Rejected", HIDDEN: "Hidden" };
@@ -24,7 +25,10 @@ export function PartnerApplications({ applications, queueOnly = false, title = "
   }
   const shown = applications.filter((item) => filter === "ALL" || (filter === "PAID" ? Boolean(item.paymentId) : filter === "PENDING" ? item.status === "PENDING" : item.status === "AWAITING_PAYMENT"));
   return <section className="mx-auto mb-10 max-w-5xl space-y-4">
-    <div><h2 className="font-serif text-2xl font-bold text-[#023727]">{title}</h2><p className="mt-2 text-sm text-neutral-600">{description}</p></div>
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div><h2 className="font-serif text-2xl font-bold text-[#023727]">{title}</h2><p className="mt-2 text-sm text-neutral-600">{description}</p></div>
+      <ListExportButton dataset="partner_applications" label="Download List" filters={{ partnerFilter: filter }} hasActiveFilters={filter !== "ALL"} />
+    </div>
     {!queueOnly && <div className="flex flex-wrap gap-2">{[["ALL", "All applications"], ["PAID", "Paid companies"], ["PENDING", "Requests to approve"], ["AWAITING_PAYMENT", "Incomplete payments"]].map(([value, label]) => <Button key={value} variant={filter === value ? "default" : "outline"} onClick={() => setFilter(value)} aria-pressed={filter === value}>{label}</Button>)}</div>}
     {!shown.length && <p className="rounded-xl border border-dashed p-6 text-sm text-neutral-500">No companies in this category yet.</p>}
     {shown.map((item) => <article key={item.id} className="rounded-xl border bg-white p-5">

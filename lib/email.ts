@@ -29,7 +29,7 @@ async function sendEmail({ to, subject, react, logContext, attachments }: SendEm
 
     try {
         const html = await render(react);
-        const emailPayload: any = {
+        const emailPayload: Parameters<typeof resend.emails.send>[0] = {
             from: FROM,
             to,
             subject,
@@ -41,10 +41,10 @@ async function sendEmail({ to, subject, react, logContext, attachments }: SendEm
             emailPayload.attachments = attachments;
         }
 
-        await resend.emails.send(emailPayload);
-        return true;
-    } catch (error) {
-        console.error(`Failed to send ${logContext}:`, error);
+        const result = await resend.emails.send(emailPayload);
+        return !result.error;
+    } catch {
+        console.error(`Failed to send ${logContext}.`);
         return false;
     }
 }

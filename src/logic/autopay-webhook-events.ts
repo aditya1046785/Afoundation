@@ -14,7 +14,7 @@ export async function dispatchAutopayEvent(tx: QueryDb, body: AutopayWebhookPayl
     } else if (event === "subscription.cancelled") {
         await changeAutopayStatus(tx, subscriptionId, "CANCELLED");
     } else if (event === "subscription.charged") {
-        return processAutopayCharge(tx, subscriptionId, body.payload?.payment?.entity?.id);
+        return processAutopayCharge(tx, body);
     } else if (event === "subscription.failed") {
         console.warn(`[Webhook] Payment failed for subscription ${subscriptionId}`);
     } else {

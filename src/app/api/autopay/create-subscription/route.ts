@@ -11,8 +11,8 @@ export async function POST(request: NextRequest) {
         }
         const result = await createAutopaySubscription(validation.data);
         return NextResponse.json(result.body, { status: result.status });
-    } catch (error) {
-        console.error("Error creating autopay subscription:", error);
+    } catch {
+        console.error("Error creating autopay subscription.");
         return NextResponse.json({ success: false, error: "We could not create your subscription. Please try again." }, { status: 500 });
     }
 }

@@ -23,6 +23,7 @@ export function makeAutopayDatabase(scenario: AutopayScenario, record: AutopayRe
     const result = (name: string, value: unknown) => async (args?: unknown) => { await record(name, args); return value; };
     let lookups = 0;
     const db = {
+        $queryRaw: async () => { await record("receipt.sequence"); return [{ serial: BigInt(8) }]; },
         autopaySubscription: {
             findUnique: result("autopaySubscription.findUnique", row),
             findFirst: async (args: unknown) => {

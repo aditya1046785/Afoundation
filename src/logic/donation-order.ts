@@ -9,7 +9,7 @@ import type { DonationOrderInput, DonationResult, DonationTarget, PendingDonatio
 export async function createDonationOrder(input: DonationOrderInput): Promise<DonationResult> {
     const target = await getDonationTarget(input);
     if (target.error) return { body: { success: false, error: target.error }, status: 400 };
-    const receiptNumber = await allocateReceiptNumber(prisma, { checkCollisions: false });
+    const receiptNumber = await allocateReceiptNumber(prisma);
     const order = await createOrder(input, target, receiptNumber);
     const attribution = await getDonationAttribution(input);
     const donation = await savePendingDonation(input, target, { ...attribution, orderId: order.id, receiptNumber });

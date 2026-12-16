@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Users } from "lucide-react";
+import { ListExportButton } from "@/components/dashboard/ListExportButton";
 
 function EmptyRow({ colSpan, message }: { colSpan: number; message: string }) {
   return (
@@ -20,7 +21,12 @@ export function AdminReferralLeaderboardTable({ grouped, referrerMap }: {
 }) {
   return (
     <Card className="border-0 shadow-sm">
-      <CardContent className="p-0"><div className="overflow-x-auto"><Table>
+      <CardContent className="p-0">
+        <div className="px-5 pt-4 pb-2 flex items-center justify-between gap-2">
+          <p className="text-sm font-semibold text-brand-neutral-800">Top Referring Members</p>
+          <ListExportButton dataset="referrals_leaderboard" label="Export" />
+        </div>
+        <div className="overflow-x-auto"><Table>
         <TableHeader><TableRow className="bg-brand-neutral-50">
           <TableHead className="text-xs font-semibold">Referrer Member</TableHead>
           <TableHead className="text-xs font-semibold">Member Code</TableHead>
@@ -46,10 +52,15 @@ export function AdminReferralLeaderboardTable({ grouped, referrerMap }: {
 }
 
 /** Full-status ledger of referral-attributed donations. */
-export function AdminReferralPaymentsTable({ details }: { details: Array<any> }) {
+export function AdminReferralPaymentsTable({ details }: { details: Summary["details"] }) {
   return (
     <Card className="border-0 shadow-sm">
-      <CardContent className="p-0"><div className="overflow-x-auto"><Table>
+      <CardContent className="p-0">
+        <div className="px-5 pt-4 pb-2 flex items-center justify-between gap-2">
+          <p className="text-sm font-semibold text-brand-neutral-800">Referred Donation Payments</p>
+          <ListExportButton dataset="referrals_payments" label="Export" />
+        </div>
+        <div className="overflow-x-auto"><Table>
         <TableHeader><TableRow className="bg-brand-neutral-50">
           <TableHead className="text-xs font-semibold">Receipt #</TableHead>
           <TableHead className="text-xs font-semibold">Referrer</TableHead>
@@ -76,11 +87,14 @@ export function AdminReferralPaymentsTable({ details }: { details: Array<any> })
 }
 
 /** Table of member registrations attributed to a referring member. */
-export function AdminMemberReferralsTable({ memberReferrals }: { memberReferrals: Array<any> }) {
+export function AdminMemberReferralsTable({ memberReferrals }: { memberReferrals: Summary["memberReferrals"] }) {
   return (
     <Card className="border-0 shadow-sm">
       <CardContent className="p-0">
-        <div className="px-5 pt-5 pb-2 flex items-center gap-2"><Users className="w-4 h-4 text-violet-700" /><p className="text-sm font-semibold text-brand-neutral-800">Member Registration Referral Details</p></div>
+        <div className="px-5 pt-5 pb-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2"><Users className="w-4 h-4 text-violet-700" /><p className="text-sm font-semibold text-brand-neutral-800">Member Registration Referral Details</p></div>
+          <ListExportButton dataset="referrals_members" label="Export" />
+        </div>
         <div className="overflow-x-auto"><Table>
           <TableHeader><TableRow className="bg-brand-neutral-50">
             <TableHead className="text-xs font-semibold">New Member</TableHead>
@@ -90,7 +104,7 @@ export function AdminMemberReferralsTable({ memberReferrals }: { memberReferrals
             <TableHead className="text-xs font-semibold">Joined</TableHead>
           </TableRow></TableHeader>
           <TableBody>
-            {memberReferrals.length === 0 ? <EmptyRow colSpan={5} message="No member referral registrations found yet." /> : memberReferrals.map((member: any) => (
+            {memberReferrals.length === 0 ? <EmptyRow colSpan={5} message="No member referral registrations found yet." /> : memberReferrals.map((member) => (
               <TableRow key={member.id} className="hover:bg-brand-neutral-50">
                 <TableCell><p className="text-sm font-medium text-brand-neutral-800">{member.user.name}</p><p className="text-xs text-brand-neutral-400">{member.user.email}</p></TableCell>
                 <TableCell><code className="text-xs bg-brand-neutral-100 px-2 py-0.5 rounded">{member.memberId}</code></TableCell>
@@ -105,3 +119,5 @@ export function AdminMemberReferralsTable({ memberReferrals }: { memberReferrals
     </Card>
   );
 }
+
+type Summary = NonNullable<Awaited<ReturnType<typeof import("@/logic/referral-screens").getAdminReferralsSummary>>>;

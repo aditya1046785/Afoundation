@@ -27,9 +27,10 @@ export default function AdminGalleryPage() {
         setLoading(false);
     }, []);
 
-    useEffect(() => { fetch_(); }, [fetch_]);
-
-    useEffect(() => { fetch_(); }, [fetch_]);
+    useEffect(() => {
+        const timer = setTimeout(fetch_, 0);
+        return () => clearTimeout(timer);
+    }, [fetch_]);
 
     const handleDelete = async (id: string) => {
         if (!confirm("Delete this album and all photos?")) return;

@@ -43,7 +43,7 @@ async function fetchAdminReferralRecords() {
           },
         },
       },
-    } as any),
+    }),
   ]);
 }
 
@@ -66,13 +66,13 @@ export async function getAdminReferralsSummary() {
   const totalReferredPayments = grouped.reduce((sum, row) => sum + row._count._all, 0);
   const totalMemberReferrals = memberReferrals.length;
   const uniqueMemberReferrers = new Set(
-    (memberReferrals as any[]).map((member: any) => member.referredByMemberId),
+    (memberReferrals).map((member) => member.referredByMemberId),
   ).size;
 
   return {
     grouped,
     details,
-    memberReferrals: memberReferrals as any[],
+    memberReferrals: memberReferrals,
     referrerMap,
     totalReferredAmount,
     totalReferredPayments,
@@ -98,7 +98,7 @@ async function fetchMemberWithReferrals(userId: string) {
         take: 100,
       },
     },
-  } as any) as Promise<any>;
+  });
 }
 
 /** Query referral links, referred members, and own/referred donations for a member. */

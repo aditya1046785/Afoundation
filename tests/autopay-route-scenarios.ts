@@ -26,7 +26,7 @@ export const autopayInput = {
 };
 export const callbackInput = { subscriptionId: "sub1", razorpayPaymentId: "pay1" };
 export function webhookBody(event = "subscription.charged") {
-    return { event, event_id: "event1", payload: { subscription: { entity: { id: "rzp_sub1" } }, payment: { entity: { id: "pay1" } } } };
+    return { event, event_id: "event1", payload: { subscription: { entity: { id: "rzp_sub1", charge_at: 1800000000 } }, payment: { entity: { id: "pay1", amount: 10025, currency: "INR" } } } };
 }
 export const autopayScenarios: AutopayScenario[] = [];
 for (const body of [null, {}, { ...autopayInput, amount: 0 }, { ...autopayInput, wants80G: true },
@@ -60,7 +60,7 @@ autopayScenarios.push({ route: "verify", body: callbackInput, duplicate: true, s
 for (const subscription of [{ status: "CANCELLED" }, { wants80G: null, donorPAN: "ABCDE1234F" }, { wants80G: false, donorPAN: "ABCDE1234F", purpose: "Food" }]) {
     autopayScenarios.push({ route: "verify", body: callbackInput, subscription });
 }
-for (const failure of ["autopaySubscription.findUnique", "donation.findFirst", "autopaySubscription.update", "donation.count", "donation.create"]) {
+for (const failure of ["autopaySubscription.findUnique", "donation.findFirst", "autopaySubscription.update", "receipt.sequence", "donation.create"]) {
     autopayScenarios.push({ route: "verify", body: callbackInput, failure });
 }
 for (const signature of ["missing", "invalid", "short"] as const) autopayScenarios.push({ route: "webhook", raw: "{", signature });
@@ -85,7 +85,7 @@ for (const subscription of [{ status: "CANCELLED" }, { status: "PAUSED", frequen
     { wants80G: null, donorPAN: "ABCDE1234F" }, { wants80G: false, donorPAN: "ABCDE1234F", purpose: "Food" }]) {
     autopayScenarios.push({ route: "webhook", body: webhookBody(), subscription });
 }
-for (const failure of ["partner", "webhookEvent.findUnique", "transaction", "webhookEvent.create", "autopaySubscription.findFirst", "autopaySubscription.updateMany", "donation.findFirst", "donation.count", "donation.create", "commit", "email"]) {
+for (const failure of ["partner", "webhookEvent.findUnique", "transaction", "webhookEvent.create", "autopaySubscription.findFirst", "autopaySubscription.updateMany", "donation.findFirst", "receipt.sequence", "donation.create", "commit", "email"]) {
     let body = webhookBody();
     if (failure === "partner") body = webhookBody("payment.captured");
     autopayScenarios.push({ route: "webhook", body, failure });

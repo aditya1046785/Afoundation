@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
 import {
-  Plus, Loader2, Trash2, Eye, ExternalLink, PenLine,
+  Plus, Trash2, Eye, ExternalLink, PenLine,
   FileText, Globe, Clock, BookOpen, TrendingUp,
 } from "lucide-react";
 import { formatDate } from "@/lib/utils";
@@ -45,7 +45,10 @@ export default function AdminBlogPage() {
     setLoading(false);
   }, []);
 
-  useEffect(() => { fetchPosts(); }, [fetchPosts]);
+  useEffect(() => {
+        const timer = setTimeout(fetchPosts, 0);
+        return () => clearTimeout(timer);
+    }, [fetchPosts]);
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this post? This action cannot be undone.")) return;

@@ -6,20 +6,11 @@
 /**
  * Generate a QR code data URL for a member verification
  */
-export async function generateMemberQRCode(
-    memberId: string,
-    memberName: string
-): Promise<string> {
+export async function generateMemberQRCode(memberId: string): Promise<string> {
     const QRCode = await import("qrcode");
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
-    const data = JSON.stringify({
-        type: "MEMBER_VERIFY",
-        id: memberId,
-        name: memberName,
-        org: "Nirashray Foundation",
-        url: `${appUrl}/verify/${memberId}`,
-    });
+    const data = `${appUrl}/verify/${encodeURIComponent(memberId)}`;
 
     return QRCode.toDataURL(data, {
         errorCorrectionLevel: "H",
@@ -38,12 +29,7 @@ export async function generateCertificateQRCode(certNo: string): Promise<string>
     const QRCode = await import("qrcode");
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
-    const data = JSON.stringify({
-        type: "CERT_VERIFY",
-        certNo,
-        org: "Nirashray Foundation",
-        url: `${appUrl}/verify/cert/${certNo}`,
-    });
+    const data = `${appUrl}/verify/cert/${encodeURIComponent(certNo)}`;
 
     return QRCode.toDataURL(data, {
         errorCorrectionLevel: "H",

@@ -8,7 +8,6 @@ export type MemberIdOptions = {
     retryOffset: number;
     year?: number;
 };
-export type ReceiptNumberOptions = { checkCollisions: boolean };
 export type OpenEventOptions = {
     now: Date;
     allowNullEndDate: boolean;
