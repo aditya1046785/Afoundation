@@ -136,9 +136,14 @@ export function Footer({ settings }: FooterProps) {
                                     <div className="w-8 h-8 rounded-full bg-brand-neutral-800/50 flex items-center justify-center shrink-0 border border-brand-neutral-700/50">
                                         <Phone className="w-4 h-4 text-brand-accent-200/80" />
                                     </div>
-                                    <a href={`tel:${settings.contact_phone}`} className="text-brand-neutral-300 hover:text-white text-sm transition-colors font-normal">
-                                        {settings.contact_phone}
-                                    </a>
+                                    <div className="flex flex-col text-sm font-normal">
+                                        <a href={`tel:${settings.contact_phone}`} className="text-brand-neutral-300 hover:text-white transition-colors">
+                                            {settings.contact_phone}
+                                        </a>
+                                        <a href="tel:6359875151" className="text-brand-neutral-300 hover:text-white transition-colors">
+                                            6359875151
+                                        </a>
+                                    </div>
                                 </li>
                             )}
                             {settings.whatsapp_number && (

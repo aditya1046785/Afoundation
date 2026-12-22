@@ -58,7 +58,7 @@ export default async function ContactPage() {
                         {/* Contact Info Cards */}
                         {[
                             { icon: MapPin, label: "Address", value: settings.contact_address || "Not set", theme: "amber" },
-                            { icon: Phone, label: "Phone", value: settings.contact_phone || "Not set", theme: "slate" },
+                            { icon: Phone, label: "Phone", value: settings.contact_phone ? `${settings.contact_phone}, 6359875151` : "6359875151", theme: "slate" },
                             { icon: Mail, label: "Email", value: settings.contact_email || "Not set", theme: "amber" },
                             { icon: Clock, label: "Working Hours", value: settings.contact_hours || "Mon-Sat 10 AM - 6 PM", theme: "slate" },
                         ].map((item) => {
