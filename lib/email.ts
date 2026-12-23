@@ -153,3 +153,28 @@ export async function sendIDCardIssuedEmail(
         logContext: "ID card email",
     });
 }
+
+/**
+ * Send Sevak or Official ID card email with 2-page PDF attachment
+ */
+export async function sendCustomIDCardEmail(
+    to: string,
+    data: { name: string; cardNumber: string; cardType: string; expiryDate: string },
+    pdfBuffer: Buffer
+) {
+    const safeNo = data.cardNumber.replace(/[^a-zA-Z0-9_-]/g, "_");
+    return sendEmail({
+        to,
+        subject: `Your ${data.cardType} ID Card - ${data.cardNumber}`,
+        react: IDCardIssuedEmail({
+            name: data.name,
+            memberId: data.cardNumber,
+            cardNumber: data.cardNumber,
+            expiryDate: data.expiryDate,
+            cardType: data.cardType,
+            hasAttachment: true,
+        }),
+        logContext: "custom ID card email",
+        attachments: [{ filename: `ID_Card_${safeNo}.pdf`, content: pdfBuffer }],
+    });
+}

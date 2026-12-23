@@ -1,0 +1,23 @@
+BEGIN;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'IDCardType') THEN
+    CREATE TYPE "IDCardType" AS ENUM ('MEMBER', 'SEVAK', 'OFFICIAL');
+  END IF;
+END $$;
+
+ALTER TABLE "IDCard"
+  ALTER COLUMN "memberId" DROP NOT NULL,
+  ADD COLUMN IF NOT EXISTS "cardType" "IDCardType" NOT NULL DEFAULT 'MEMBER',
+  ADD COLUMN IF NOT EXISTS "holderName" TEXT,
+  ADD COLUMN IF NOT EXISTS "holderEmail" TEXT,
+  ADD COLUMN IF NOT EXISTS "holderPhone" TEXT,
+  ADD COLUMN IF NOT EXISTS "bloodGroup" TEXT,
+  ADD COLUMN IF NOT EXISTS "designation" TEXT,
+  ADD COLUMN IF NOT EXISTS "photoUrl" TEXT;
+
+CREATE INDEX IF NOT EXISTS "IDCard_cardType_idx" ON "IDCard" ("cardType");
+CREATE INDEX IF NOT EXISTS "IDCard_holderEmail_idx" ON "IDCard" ("holderEmail");
+
+COMMIT;

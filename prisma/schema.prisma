@@ -81,6 +81,12 @@ enum AutopayStatus {
   CANCELLED
 }
 
+enum IDCardType {
+  MEMBER
+  SEVAK
+  OFFICIAL
+}
+
 // ============================================================
 // MODELS
 // ============================================================
@@ -288,20 +294,29 @@ model Certificate {
 }
 
 model IDCard {
-  id          String   @id @default(cuid())
-  memberId    String
-  cardNumber  String   @unique // Format: ID-YYYY-XXXX
-  issueDate   DateTime @default(now())
+  id          String     @id @default(cuid())
+  memberId    String?
+  cardType    IDCardType @default(MEMBER)
+  cardNumber  String     @unique // Format: ID-YYYY-XXXX, NF-001, NF-O-001
+  holderName  String?
+  holderEmail String?
+  holderPhone String?
+  bloodGroup  String?
+  designation String?
+  photoUrl    String?    @db.Text
+  issueDate   DateTime   @default(now())
   expiryDate  DateTime
-  qrCodeData  String   @db.Text
+  qrCodeData  String     @db.Text
   pdfUrl      String?
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
 
-  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  member Member? @relation(fields: [memberId], references: [id], onDelete: Cascade)
 
   @@index([memberId])
   @@index([cardNumber])
+  @@index([cardType])
+  @@index([holderEmail])
 }
 
 model Event {

@@ -544,3 +544,21 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/components/dashboard/ListExportDialog.tsx` | UI | 189 | Admin list export modal dialog for PDF, Excel and CSV downloads. |
 | `src/components/dashboard/ListExportButton.tsx` | UI | 40 | Reusable unobtrusive Export button opening ListExportDialog on click. |
 | `tests/admin-export.test.ts` | Logic | 64 | Role gating, CSV escaping, PDF currency formatting and XLSX container tests. |
+| `prisma/migrations/20261224000000_custom_id_cards/migration.sql` | DB | 22 | Nullable memberId, IDCardType enum and Sevak/Official snapshot columns on IDCard. |
+| `src/schemas/id-cards.ts` | Types | 66 | Zod validation, SSRF-safe photo check and shared Sevak/Official ID card contracts. |
+| `src/logic/custom-card-layout.ts` | Logic | 102 | Shared 1024x1536 layout geometry, numbering, expiry defaults and filename sanitizer. |
+| `src/logic/custom-card-pdf.ts` | Logic | 150 | Server-only 2-page Sevak/Official jsPDF buffer builder with SSRF-safe photo loading. |
+| `src/logic/custom-id-cards.ts` | Logic | 169 | Dynamic ID sequence allocation, creation, PDF auth, email send and dashboard lookup. |
+| `src/logic/photo-compress.ts` | Logic | 44 | Browser center-crop and JPEG compression helper for mobile ID card photo uploads. |
+| `src/app/api/id-cards/custom/route.ts` | API | 28 | Thin admin-only POST handler for generating Sevak/Official ID cards with origin QR URL. |
+| `src/app/api/id-cards/members/route.ts` | API | 23 | Thin admin-only GET handler searching approved registered members for Official cards. |
+| `src/components/dashboard/RegisteredMemberPicker.tsx` | UI | 99 | Mobile-friendly searchable approved-member picker for Official ID cards. |
+| `src/app/api/id-cards/assigned/route.ts` | API | 16 | Thin authenticated GET handler returning assigned Sevak/Official ID cards. |
+| `src/app/api/id-cards/[id]/pdf/route.ts` | API | 34 | Thin owner/admin PDF download handler for Sevak/Official ID cards. |
+| `src/app/api/id-cards/[id]/send/route.ts` | API | 31 | Thin admin-only email send handler attaching 2-page Sevak/Official PDF. |
+| `src/components/dashboard/CustomIDCardPreview.tsx` | UI | 156 | Responsive percentage-mapped Front/Back Sevak/Official card preview with mobile toggle. |
+| `src/components/dashboard/CustomIDCardForm.tsx` | UI | 156 | Mobile-first concise manual details form with photo upload for Sevak/Official cards. |
+| `src/hooks/useCustomIDCard.ts` | Logic | 137 | Client state hook for Sevak/Official generation, PDF download and email dispatch. |
+| `src/components/dashboard/AdminIDCardActions.tsx` | UI | 96 | Compact Download PDF and Send Email dialog row actions for admin ID cards table. |
+| `src/components/member/AssignedCustomIDCards.tsx` | UI | 76 | Member dashboard view for admin-assigned Sevak/Official cards with PDF download. |
+| `tests/custom-id-cards.test.ts` | Logic | 109 | Security, schema, numbering, 2-page PDF and PII-safe verification tests. |

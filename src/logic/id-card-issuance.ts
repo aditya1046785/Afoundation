@@ -34,7 +34,7 @@ export async function issueIDCard(input: CardIssueInput): Promise<IssuanceResult
     });
     if (!member) return { body: { success: false, error: "Member not found" }, status: 404 };
     if (!member.isApproved) return { body: { success: false, error: "Member must be approved first" }, status: 400 };
-    await prisma.iDCard.updateMany({ where: { memberId, isActive: true }, data: { isActive: false } });
+    await prisma.iDCard.updateMany({ where: { memberId, cardType: "MEMBER", isActive: true }, data: { isActive: false } });
     const cardCount = await prisma.iDCard.count();
     const cardNumber = generateCardNumber(cardCount);
     const cardId = randomUUID();

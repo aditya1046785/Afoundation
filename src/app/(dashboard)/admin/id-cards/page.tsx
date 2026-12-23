@@ -8,24 +8,28 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ListExportButton } from "@/components/dashboard/ListExportButton";
+import { AdminIDCardActions } from "@/components/dashboard/AdminIDCardActions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "ID Cards | Admin Dashboard" };
+
+const TYPE_STYLES: Record<string, string> = {
+    SEVAK: "bg-orange-50 text-orange-700 border-orange-200",
+    OFFICIAL: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    MEMBER: "bg-slate-50 text-slate-600 border-slate-200",
+};
 
 export default async function AdminIDCardsPage() {
     const idCards = await listIDCards(null, 50);
 
     return (
-        <div className="space-y-6 max-w-7xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                    <h1 className="font-serif text-2xl font-bold text-slate-900">Member ID Cards</h1>
-                    <p className="text-slate-500 text-sm mt-1">View and manage issued ID cards</p>
-                </div>
+        <div className="space-y-5 max-w-7xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h1 className="font-serif text-2xl font-bold text-slate-900">ID Cards</h1>
                 <div className="flex items-center gap-2">
-                    <ListExportButton dataset="id_cards" label="Download List" />
-                    <Button asChild className="bg-amber-600 hover:bg-amber-700 text-white">
-                        <Link href="/admin/id-cards/offline">Generate Offline ID Card</Link>
+                    <ListExportButton dataset="id_cards" label="Export" />
+                    <Button asChild className="bg-[#023727] hover:bg-[#04523b] text-white min-h-10">
+                        <Link href="/admin/id-cards/offline">Generate Card</Link>
                     </Button>
                 </div>
             </div>
@@ -36,38 +40,55 @@ export default async function AdminIDCardsPage() {
                         <Table>
                             <TableHeader>
                                 <TableRow className="bg-slate-50">
-                                    <TableHead className="text-xs font-semibold">Card #</TableHead>
-                                    <TableHead className="text-xs font-semibold">Member</TableHead>
+                                    <TableHead className="text-xs font-semibold">ID No</TableHead>
+                                    <TableHead className="text-xs font-semibold">Type</TableHead>
+                                    <TableHead className="text-xs font-semibold">Name</TableHead>
                                     <TableHead className="text-xs font-semibold">Valid Until</TableHead>
                                     <TableHead className="text-xs font-semibold">Status</TableHead>
-                                    <TableHead className="text-xs font-semibold">Issued</TableHead>
+                                    <TableHead className="text-xs font-semibold">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {idCards.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={5} className="text-center text-slate-400 py-10">
+                                        <TableCell colSpan={6} className="text-center text-slate-400 py-10">
                                             <CreditCard className="w-8 h-8 text-slate-200 mx-auto mb-2" />
-                                            No ID cards issued yet
+                                            No ID cards yet
                                         </TableCell>
                                     </TableRow>
                                 ) : (
-                                    idCards.map((card) => (
-                                        <TableRow key={card.id} className="hover:bg-slate-50">
-                                            <TableCell><code className="text-xs bg-slate-100 px-2 py-0.5 rounded">{card.cardNumber}</code></TableCell>
-                                            <TableCell>
-                                                <p className="text-sm font-medium text-slate-800">{card.member?.user?.name || "N/A"}</p>
-                                                <p className="text-xs text-slate-400">{card.member?.user?.email || ""}</p>
-                                            </TableCell>
-                                            <TableCell className="text-sm text-slate-500">{formatDate(card.expiryDate)}</TableCell>
-                                            <TableCell>
-                                                <Badge className={`text-xs border ${card.isActive ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-slate-50 text-slate-500 border-slate-200"}`}>
-                                                    {card.isActive ? "Active" : "Expired"}
-                                                </Badge>
-                                            </TableCell>
-                                            <TableCell className="text-xs text-slate-500">{formatDate(card.createdAt)}</TableCell>
-                                        </TableRow>
-                                    ))
+                                    idCards.map((card) => {
+                                        const name = card.holderName || card.member?.user?.name || "N/A";
+                                        const email = card.holderEmail || card.member?.user?.email || "";
+                                        const type = card.cardType || "MEMBER";
+                                        return (
+                                            <TableRow key={card.id} className="hover:bg-slate-50">
+                                                <TableCell><code className="text-xs bg-slate-100 px-2 py-0.5 rounded">{card.cardNumber}</code></TableCell>
+                                                <TableCell>
+                                                    <Badge className={`text-xs border ${TYPE_STYLES[type] || TYPE_STYLES.MEMBER}`}>
+                                                        {type === "OFFICIAL" ? "Official" : type === "SEVAK" ? "Sevak" : "Member"}
+                                                    </Badge>
+                                                </TableCell>
+                                                <TableCell>
+                                                    <p className="text-sm font-medium text-slate-800">{name}</p>
+                                                    <p className="text-xs text-slate-400">{email}</p>
+                                                </TableCell>
+                                                <TableCell className="text-sm text-slate-500">{formatDate(card.expiryDate)}</TableCell>
+                                                <TableCell>
+                                                    <Badge className={`text-xs border ${card.isActive ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-slate-50 text-slate-500 border-slate-200"}`}>
+                                                        {card.isActive ? "Active" : "Expired"}
+                                                    </Badge>
+                                                </TableCell>
+                                                <TableCell>
+                                                    {type !== "MEMBER" ? (
+                                                        <AdminIDCardActions cardId={card.id} cardNumber={card.cardNumber} holderName={name} defaultEmail={email} />
+                                                    ) : (
+                                                        <span className="text-xs text-slate-400">{formatDate(card.createdAt)}</span>
+                                                    )}
+                                                </TableCell>
+                                            </TableRow>
+                                        );
+                                    })
                                 )}
                             </TableBody>
                         </Table>

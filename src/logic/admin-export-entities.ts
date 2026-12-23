@@ -46,7 +46,8 @@ export async function queryIDCards(filters: ExportFilterParams) {
       orderBy: { createdAt: "desc" },
       take: MAX_EXPORT_ROWS,
       select: {
-        cardNumber: true, expiryDate: true, isActive: true, createdAt: true,
+        cardNumber: true, cardType: true, holderName: true, holderEmail: true,
+        expiryDate: true, isActive: true, createdAt: true,
         member: { select: { memberId: true, user: { select: { name: true, email: true } } } },
       },
     }),
@@ -54,9 +55,9 @@ export async function queryIDCards(filters: ExportFilterParams) {
   ]);
   const rows = items.map((c) => ({
     cardNumber: c.cardNumber,
-    memberName: c.member?.user?.name || "N/A",
-    memberEmail: c.member?.user?.email || "—",
-    memberId: c.member?.memberId || "—",
+    memberName: c.holderName || c.member?.user?.name || "N/A",
+    memberEmail: c.holderEmail || c.member?.user?.email || "—",
+    memberId: c.member?.memberId || c.cardType || "—",
     expiryDate: c.expiryDate,
     status: c.isActive ? "Active" : "Expired",
     createdAt: c.createdAt,

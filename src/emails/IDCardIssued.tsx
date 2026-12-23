@@ -14,33 +14,49 @@ interface IDCardIssuedProps {
     memberId: string;
     cardNumber: string;
     expiryDate: string;
+    cardType?: string;
+    hasAttachment?: boolean;
 }
 
-export function IDCardIssuedEmail({ name, memberId, cardNumber, expiryDate }: IDCardIssuedProps) {
+export function IDCardIssuedEmail({
+    name,
+    memberId,
+    cardNumber,
+    expiryDate,
+    cardType,
+    hasAttachment,
+}: IDCardIssuedProps) {
+    const label = cardType ? `${cardType} ID Card` : "ID Card";
     return (
         <Html>
             <Head />
-            <Preview>Your digital ID card is ready!</Preview>
+            <Preview>Your {label} is ready!</Preview>
             <Body style={bodyStyle}>
                 <Container style={containerStyle}>
                     <Section style={headerStyle}>
-                        <Heading style={titleStyle}>🪪 ID Card Issued!</Heading>
+                        <Heading style={titleStyle}>🪪 {label} Issued!</Heading>
                     </Section>
                     <Section style={contentStyle}>
                         <Text style={greetingStyle}>Dear {name},</Text>
                         <Text style={textStyle}>
-                            Your digital ID card has been issued successfully.
+                            Your {label.toLowerCase()} has been issued successfully.
                         </Text>
                         <Section style={detailsBoxStyle}>
-                            <Text style={detailLabel}>Member ID</Text>
-                            <Text style={detailValue}>{memberId}</Text>
-                            <Text style={detailLabel}>Card Number</Text>
+                            {!cardType && (
+                                <>
+                                    <Text style={detailLabel}>Member ID</Text>
+                                    <Text style={detailValue}>{memberId}</Text>
+                                </>
+                            )}
+                            <Text style={detailLabel}>ID Number</Text>
                             <Text style={detailValue}>{cardNumber}</Text>
-                            <Text style={detailLabel}>Expiry Date</Text>
+                            <Text style={detailLabel}>Valid Until</Text>
                             <Text style={detailValue}>{expiryDate}</Text>
                         </Section>
                         <Text style={textStyle}>
-                            You can view and download your ID card from your member dashboard.
+                            {hasAttachment
+                                ? "Your front and back ID card PDF is attached to this email."
+                                : "You can view and download your ID card from your member dashboard."}
                         </Text>
                         <Text style={footerTextStyle}>
                             Best regards,<br />

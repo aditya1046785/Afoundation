@@ -40,3 +40,24 @@ export async function generateCertificateQRCode(certNo: string): Promise<string>
         },
     });
 }
+
+/**
+ * Generate a QR code data URL that directly opens the public Verify Documents page.
+ */
+export async function generateVerifyCardQRCode(cardNumber: string, baseUrl?: string): Promise<string> {
+    const QRCode = await import("qrcode");
+    const origin = (baseUrl || process.env.NEXT_PUBLIC_APP_URL || process.env.AUTH_URL || "http://localhost:3000")
+        .replace(/\/+$/, "");
+
+    const data = `${origin}/verify?type=card&ref=${encodeURIComponent(cardNumber)}`;
+
+    return QRCode.toDataURL(data, {
+        errorCorrectionLevel: "H",
+        width: 360,
+        margin: 1,
+        color: {
+            dark: "#000000",
+            light: "#FFFFFF",
+        },
+    });
+}

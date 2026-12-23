@@ -16,14 +16,21 @@ export async function verifyPublicDocument(type: string, reference: string, emai
         ] }, include: { member: { include: { user: { select: { name: true } } } } },
         orderBy: { createdAt: "desc" } });
         if (!card) return null;
-        const status = !card.isActive || !card.member.isApproved ? "revoked"
+        const memberRevoked = card.member ? !card.member.isApproved : false;
+        const status = !card.isActive || memberRevoked ? "revoked"
             : card.expiryDate < new Date() ? "expired" : "verified";
-        return { kind: "ID card", status, number: card.cardNumber, details: [
-            { label: "Name", value: card.member.user.name },
-            { label: "Member ID", value: card.member.memberId },
+        const name = card.holderName || card.member?.user?.name || "—";
+        const details: { label: string; value: string }[] = [
+            { label: "Name", value: name },
+            { label: "Card type", value: card.cardType === "OFFICIAL" ? "Official" : card.cardType === "SEVAK" ? "Sevak" : "Member" },
+        ];
+        if (card.designation) details.push({ label: "Designation", value: card.designation });
+        if (card.member?.memberId) details.push({ label: "Member ID", value: card.member.memberId });
+        details.push(
             { label: "Issued", value: card.issueDate.toLocaleDateString("en-IN") },
             { label: "Valid until", value: card.expiryDate.toLocaleDateString("en-IN") },
-        ] } satisfies VerificationResult;
+        );
+        return { kind: "ID card", status, number: card.cardNumber, details } satisfies VerificationResult;
     }
     if (type === "certificate") {
         const certificate = await prisma.certificate.findFirst({ where: { OR: [

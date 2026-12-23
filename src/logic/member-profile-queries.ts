@@ -27,7 +27,7 @@ export function getOwnMemberProfile(userId: string) {
         where: { userId },
         include: {
             user: { select: { name: true, email: true, image: true, phone: true } },
-            idCards: { where: { isActive: true }, take: 1 },
+            idCards: { where: { isActive: true, cardType: "MEMBER" }, take: 1 },
         },
     });
 }

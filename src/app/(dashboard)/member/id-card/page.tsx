@@ -6,6 +6,7 @@ import { CreditCard, Download, Loader2 } from "lucide-react";
 import { useMemberIDCard } from "@/hooks/useMemberIDCard";
 import { IDCardPreviewCanvas } from "@/components/dashboard/IDCardPreviewCanvas";
 import { MemberIDCardAboutPanel, MemberIDCardEmptyState } from "@/components/member/MemberIDCardViews";
+import { AssignedCustomIDCards } from "@/components/member/AssignedCustomIDCards";
 
 export default function MemberIDCardPage() {
   const { data: session } = useSession();
@@ -23,12 +24,15 @@ export default function MemberIDCardPage() {
   if (!card.profile) {
     const isAdmin = session?.user?.role === "SUPER_ADMIN" || session?.user?.role === "ADMIN";
     return (
-      <div className="max-w-2xl mx-auto py-20 text-center">
-        <CreditCard className="w-12 h-12 text-slate-200 mx-auto mb-4" />
-        <p className="text-slate-400 mb-2">No member profile linked to your account.</p>
-        <p className="text-slate-400 text-sm">
-          {isAdmin ? "As an admin, you don't have a member profile." : "Please contact admin to set up your membership profile."}
-        </p>
+      <div className="max-w-4xl mx-auto py-8 space-y-6">
+        <AssignedCustomIDCards />
+        <div className="py-12 text-center">
+          <CreditCard className="w-12 h-12 text-slate-200 mx-auto mb-4" />
+          <p className="text-slate-400 mb-2">No member profile linked to your account.</p>
+          <p className="text-slate-400 text-sm">
+            {isAdmin ? "As an admin, you don't have a member profile." : "Please contact admin to set up your membership profile."}
+          </p>
+        </div>
       </div>
     );
   }
@@ -51,6 +55,7 @@ export default function MemberIDCardPage() {
         )}
       </div>
 
+      <AssignedCustomIDCards />
       {idCard ? (
         <div className="flex flex-col xl:flex-row gap-8 items-start pt-2">
           <div className="flex-1">
