@@ -118,6 +118,7 @@ function CardFrontFace(props: CustomIDCardPreviewProps) {
 
 function CardBackFace({ cardType }: { cardType: CustomCardType }) {
     const layout = getCustomCardLayout(cardType);
+    if (!layout.backSrc) return null;
     const { width, height } = CUSTOM_CARD_SIZE;
     return (
         <div
@@ -132,6 +133,17 @@ function CardBackFace({ cardType }: { cardType: CustomCardType }) {
 
 export function CustomIDCardPreview(props: CustomIDCardPreviewProps) {
     const [side, setSide] = useState<"front" | "back">("front");
+    const hasBack = Boolean(getCustomCardLayout(props.cardType).backSrc);
+
+    if (!hasBack) {
+        return (
+            <div className="mx-auto w-full max-w-[380px] space-y-1.5">
+                <CardFrontFace {...props} />
+                <p className="text-center text-[11px] font-semibold uppercase tracking-widest text-slate-400">Front</p>
+            </div>
+        );
+    }
+
     return (
         <div className="space-y-3 w-full">
             <div className="flex justify-center gap-2 lg:hidden">

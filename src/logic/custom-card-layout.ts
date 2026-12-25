@@ -20,7 +20,7 @@ export type CardTemplateLayout = {
     label: string;
     prefix: string;
     frontSrc: string;
-    backSrc: string;
+    backSrc: string | null;
     photo: CardRect;
     initialsBg: string;
     initialsColor: string;
@@ -34,7 +34,7 @@ export const SEVAK_LAYOUT: CardTemplateLayout = {
     prefix: "NF-",
     frontSrc: "/images/id-cards/sevak-front.jpg",
     backSrc: "/images/id-cards/sevak-back.jpg",
-    photo: { x: 230, y: 646, w: 270, h: 300, radius: 28 },
+    photo: { x: 229, y: 645, w: 271, h: 301, radius: 26 },
     initialsBg: "#f2dece",
     initialsColor: "#7c2d12",
     qr: null,
@@ -52,10 +52,10 @@ export const OFFICIAL_LAYOUT: CardTemplateLayout = {
     prefix: "NF-O-",
     frontSrc: "/images/id-cards/official-front.jpg",
     backSrc: "/images/id-cards/official-back.jpg",
-    photo: { x: 733, y: 174, w: 201, h: 295, radius: 18 },
+    photo: { x: 733, y: 174, w: 201, h: 295, radius: 16 },
     initialsBg: "#0f4232",
     initialsColor: "#f3e3b4",
-    qr: { x: 113, y: 1116, w: 224, h: 221, radius: 23 },
+    qr: { x: 112, y: 1115, w: 225, h: 222, radius: 22 },
     fields: [
         { key: "designation", x: 372, y: 710, maxW: 525, fontSize: 28, minFontSize: 17, color: "#063b2b", bold: true },
         { key: "name", x: 372, y: 794, maxW: 525, fontSize: 30, minFontSize: 18, color: "#0c221b", bold: true },
@@ -65,8 +65,80 @@ export const OFFICIAL_LAYOUT: CardTemplateLayout = {
     ],
 };
 
+export const MEMBER_CARD_LAYOUT: CardTemplateLayout = {
+    type: "MEMBER_CARD",
+    label: "Member",
+    prefix: "NF-M-",
+    frontSrc: "/images/id-cards/member-front.jpg",
+    backSrc: "/images/id-cards/member-back.jpg",
+    photo: { x: 79, y: 587, w: 258, h: 398, radius: 22 },
+    initialsBg: "#dbeafe",
+    initialsColor: "#1e3a8a",
+    qr: { x: 734, y: 1102, w: 211, h: 196, radius: 16 },
+    fields: [
+        { key: "name", x: 574, y: 811, maxW: 365, fontSize: 24, minFontSize: 15, color: "#0f2547", bold: true },
+        { key: "cardNumber", x: 612, y: 893, maxW: 328, fontSize: 25, minFontSize: 16, color: "#0f2547", bold: true },
+        { key: "phone", x: 574, y: 974, maxW: 365, fontSize: 24, minFontSize: 16, color: "#0f2547", bold: true },
+        { key: "validUntil", x: 574, y: 1055, maxW: 365, fontSize: 24, minFontSize: 16, color: "#0f2547", bold: true },
+    ],
+};
+
+export const VOLUNTEER_LAYOUT: CardTemplateLayout = {
+    type: "VOLUNTEER",
+    label: "Volunteer",
+    prefix: "NF-V-",
+    frontSrc: "/images/id-cards/volunteer-front.jpg",
+    backSrc: "/images/id-cards/volunteer-back.jpg",
+    photo: { x: 771, y: 122, w: 186, h: 266, radius: 14 },
+    initialsBg: "#ffedd5",
+    initialsColor: "#9a3412",
+    qr: { x: 722, y: 1131, w: 192, h: 184, radius: 14 },
+    fields: [
+        { key: "name", x: 340, y: 700, maxW: 560, fontSize: 28, minFontSize: 17, color: "#064e3b", bold: true },
+        { key: "cardNumber", x: 476, y: 812, maxW: 424, fontSize: 28, minFontSize: 18, color: "#064e3b", bold: true },
+        { key: "phone", x: 355, y: 924, maxW: 545, fontSize: 28, minFontSize: 18, color: "#064e3b", bold: true },
+        { key: "validUntil", x: 325, y: 1037, maxW: 575, fontSize: 28, minFontSize: 18, color: "#064e3b", bold: true },
+    ],
+};
+
+export const STAFF_LAYOUT: CardTemplateLayout = {
+    type: "STAFF",
+    label: "Staff",
+    prefix: "NF-S-",
+    frontSrc: "/images/id-cards/staff-front.jpg",
+    backSrc: "/images/id-cards/staff-back.jpg",
+    photo: { x: 88, y: 605, w: 292, h: 438, radius: 22 },
+    initialsBg: "#ccfbf1",
+    initialsColor: "#115e59",
+    qr: { x: 758, y: 1148, w: 174, h: 174, radius: 16 },
+    fields: [
+        { key: "designation", x: 650, y: 821, maxW: 285, fontSize: 24, minFontSize: 15, color: "#06444a", bold: true },
+        { key: "name", x: 584, y: 888, maxW: 350, fontSize: 24, minFontSize: 15, color: "#06444a", bold: true },
+        { key: "cardNumber", x: 666, y: 955, maxW: 268, fontSize: 24, minFontSize: 15, color: "#06444a", bold: true },
+        { key: "phone", x: 596, y: 1022, maxW: 338, fontSize: 24, minFontSize: 15, color: "#06444a", bold: true },
+        { key: "validUntil", x: 576, y: 1090, maxW: 358, fontSize: 24, minFontSize: 15, color: "#06444a", bold: true },
+    ],
+};
+
+export const CUSTOM_CARD_LAYOUTS: Record<CustomCardType, CardTemplateLayout> = {
+    SEVAK: SEVAK_LAYOUT,
+    OFFICIAL: OFFICIAL_LAYOUT,
+    MEMBER_CARD: MEMBER_CARD_LAYOUT,
+    VOLUNTEER: VOLUNTEER_LAYOUT,
+    STAFF: STAFF_LAYOUT,
+};
+
+export function isCustomCardType(value: string): value is CustomCardType {
+    return value in CUSTOM_CARD_LAYOUTS;
+}
+
 export function getCustomCardLayout(type: CustomCardType): CardTemplateLayout {
-    return type === "OFFICIAL" ? OFFICIAL_LAYOUT : SEVAK_LAYOUT;
+    return CUSTOM_CARD_LAYOUTS[type];
+}
+
+export function getCustomCardLabel(type: string): string {
+    if (isCustomCardType(type)) return CUSTOM_CARD_LAYOUTS[type].label;
+    return "Member";
 }
 
 export function formatShortCardDate(value: string | Date): string {
@@ -76,13 +148,13 @@ export function formatShortCardDate(value: string | Date): string {
 }
 
 export function formatCustomCardNumber(type: CustomCardType, seq: number): string {
-    const prefix = type === "OFFICIAL" ? OFFICIAL_LAYOUT.prefix : SEVAK_LAYOUT.prefix;
+    const prefix = getCustomCardLayout(type).prefix;
     return `${prefix}${String(seq).padStart(3, "0")}`;
 }
 
 export function parseCustomCardSequence(type: CustomCardType, cardNumber: string): number {
-    const pattern = type === "OFFICIAL" ? /^NF-O-(\d+)$/ : /^NF-(\d+)$/;
-    const match = pattern.exec(cardNumber.trim());
+    const escapedPrefix = getCustomCardLayout(type).prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const match = new RegExp(`^${escapedPrefix}(\\d+)$`).exec(cardNumber.trim());
     if (!match) return 0;
     const parsed = Number.parseInt(match[1], 10);
     return Number.isFinite(parsed) ? parsed : 0;

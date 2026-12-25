@@ -6,8 +6,16 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CustomIDCardPreview } from "@/components/dashboard/CustomIDCardPreview";
-import { sanitizeCardFileName } from "@/logic/custom-card-layout";
+import { getCustomCardLabel, isCustomCardType, sanitizeCardFileName } from "@/logic/custom-card-layout";
 import type { CustomIDCardRecord } from "@/schemas/id-cards";
+
+const BADGE_STYLES: Record<string, string> = {
+    OFFICIAL: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    SEVAK: "bg-orange-50 text-orange-700 border-orange-200",
+    MEMBER_CARD: "bg-blue-50 text-blue-700 border-blue-200",
+    VOLUNTEER: "bg-amber-50 text-amber-800 border-amber-200",
+    STAFF: "bg-teal-50 text-teal-800 border-teal-200",
+};
 
 export function AssignedCustomIDCards() {
     const [cards, setCards] = useState<CustomIDCardRecord[]>([]);
@@ -46,13 +54,14 @@ export function AssignedCustomIDCards() {
     return (
         <div className="space-y-6">
             {cards.map((card) => {
-                const cardType = card.cardType === "OFFICIAL" ? "OFFICIAL" : "SEVAK";
+                if (!isCustomCardType(card.cardType)) return null;
+                const cardType = card.cardType;
                 return (
                     <div key={card.id} className="space-y-4 rounded-3xl border border-slate-200/80 bg-white/80 p-4 sm:p-6 shadow-sm">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="flex items-center gap-2">
-                                <Badge className={cardType === "OFFICIAL" ? "bg-emerald-50 text-emerald-800 border-emerald-200" : "bg-orange-50 text-orange-700 border-orange-200"}>
-                                    {cardType === "OFFICIAL" ? "Official" : "Sevak"}
+                                <Badge className={BADGE_STYLES[cardType] || BADGE_STYLES.SEVAK}>
+                                    {getCustomCardLabel(cardType)}
                                 </Badge>
                                 <span className="font-mono text-sm font-bold text-slate-800">{card.cardNumber}</span>
                             </div>

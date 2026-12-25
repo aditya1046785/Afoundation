@@ -6,16 +6,24 @@ import {
     defaultExpiryForCardType,
     formatCustomCardNumber,
     formatShortCardDate,
+    getCustomCardLabel,
+    getCustomCardLayout,
     parseCustomCardSequence,
     sanitizeCardFileName,
 } from "@/logic/custom-card-layout";
 import { generateCustomIDCardPdfBuffer } from "@/logic/custom-card-pdf";
-import { normalizeEmail, type CustomCardType, type CustomIDCardInput, type RegisteredMemberOption } from "@/schemas/id-cards";
+import {
+    CUSTOM_CARD_TYPES,
+    normalizeEmail,
+    type CustomCardType,
+    type CustomIDCardInput,
+    type RegisteredMemberOption,
+} from "@/schemas/id-cards";
 
 const ADMIN_ROLES = new Set(["SUPER_ADMIN", "ADMIN"]);
 
 async function nextSequenceForType(cardType: CustomCardType): Promise<number> {
-    const prefix = cardType === "OFFICIAL" ? "NF-O-" : "NF-";
+    const prefix = getCustomCardLayout(cardType).prefix;
     const rows = await prisma.iDCard.findMany({
         where: { cardNumber: { startsWith: prefix } },
         select: { cardNumber: true },
@@ -120,7 +128,7 @@ export async function createCustomIDCard(input: CustomIDCardInput, baseUrl?: str
                     holderEmail: email || null,
                     holderPhone: input.phone,
                     bloodGroup: input.cardType === "SEVAK" ? input.bloodGroup || null : null,
-                    designation: input.cardType === "OFFICIAL" ? input.designation || null : null,
+                    designation: input.cardType === "OFFICIAL" || input.cardType === "STAFF" ? input.designation || null : null,
                     photoUrl: input.photoUrl || null,
                     expiryDate,
                     qrCodeData,
@@ -179,7 +187,7 @@ export async function sendCustomIDCardByEmail(id: string, targetEmail: string) {
     const card = await loadCardWithOwner(id);
     if (!card) return { body: { success: false, error: "Card not found" }, status: 404 };
     if (card.cardType === "MEMBER") {
-        return { body: { success: false, error: "Only Sevak or Official cards support PDF email" }, status: 400 };
+        return { body: { success: false, error: "Only custom ID cards support PDF email" }, status: 400 };
     }
     const recipient = normalizeEmail(targetEmail);
     const fullName = card.holderName || card.member?.user?.name || "Member";
@@ -197,7 +205,7 @@ export async function sendCustomIDCardByEmail(id: string, targetEmail: string) {
     const emailSent = await sendCustomIDCardEmail(recipient, {
         name: fullName,
         cardNumber: card.cardNumber,
-        cardType: card.cardType === "OFFICIAL" ? "Official" : "Sevak",
+        cardType: getCustomCardLabel(card.cardType),
         expiryDate: formatShortCardDate(card.expiryDate),
     }, pdfBuffer);
     if (!emailSent) {
@@ -222,7 +230,7 @@ export async function listAssignedCustomCardsForUser(userId: string, email: stri
     const orFilters: Array<Record<string, unknown>> = [{ member: { userId } }];
     if (normalized) orFilters.push({ holderEmail: normalized });
     return prisma.iDCard.findMany({
-        where: { isActive: true, cardType: { in: ["SEVAK", "OFFICIAL"] }, OR: orFilters },
+        where: { isActive: true, cardType: { in: [...CUSTOM_CARD_TYPES] }, OR: orFilters },
         orderBy: { createdAt: "desc" },
         select: {
             id: true,

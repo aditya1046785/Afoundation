@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma";
+import { getCustomCardLabel } from "@/logic/custom-card-layout";
 
 export type VerificationResult = {
     kind: "ID card" | "Certificate" | "Payment receipt";
@@ -22,9 +23,11 @@ export async function verifyPublicDocument(type: string, reference: string, emai
         const name = card.holderName || card.member?.user?.name || "—";
         const details: { label: string; value: string }[] = [
             { label: "Name", value: name },
-            { label: "Card type", value: card.cardType === "OFFICIAL" ? "Official" : card.cardType === "SEVAK" ? "Sevak" : "Member" },
+            { label: "Card type", value: getCustomCardLabel(card.cardType) },
         ];
-        if (card.designation) details.push({ label: "Designation", value: card.designation });
+        if (card.designation) {
+            details.push({ label: card.cardType === "STAFF" ? "Department" : "Designation", value: card.designation });
+        }
         if (card.member?.memberId) details.push({ label: "Member ID", value: card.member.memberId });
         details.push(
             { label: "Issued", value: card.issueDate.toLocaleDateString("en-IN") },

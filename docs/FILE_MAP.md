@@ -545,9 +545,9 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/components/dashboard/ListExportButton.tsx` | UI | 40 | Reusable unobtrusive Export button opening ListExportDialog on click. |
 | `tests/admin-export.test.ts` | Logic | 64 | Role gating, CSV escaping, PDF currency formatting and XLSX container tests. |
 | `prisma/migrations/20261224000000_custom_id_cards/migration.sql` | DB | 22 | Nullable memberId, IDCardType enum and Sevak/Official snapshot columns on IDCard. |
-| `src/schemas/id-cards.ts` | Types | 66 | Zod validation, SSRF-safe photo check and shared Sevak/Official ID card contracts. |
-| `src/logic/custom-card-layout.ts` | Logic | 102 | Shared 1024x1536 layout geometry, numbering, expiry defaults and filename sanitizer. |
-| `src/logic/custom-card-pdf.ts` | Logic | 150 | Server-only 2-page Sevak/Official jsPDF buffer builder with SSRF-safe photo loading. |
+| `src/schemas/id-cards.ts` | Types | 98 | Zod validation, SSRF-safe photo check and shared 5-type custom ID card contracts. |
+| `src/logic/custom-card-layout.ts` | Logic | 164 | Shared 1024x1536 layout geometry, numbering, labels, expiry defaults and filename sanitizer for 5 card types. |
+| `src/logic/custom-card-pdf.ts` | Logic | 195 | Server-only jsPDF buffer builder (2-page or front-only) with centered square QR and SSRF-safe photo loading. |
 | `src/logic/custom-id-cards.ts` | Logic | 169 | Dynamic ID sequence allocation, creation, PDF auth, email send and dashboard lookup. |
 | `src/logic/photo-compress.ts` | Logic | 44 | Browser center-crop and JPEG compression helper for mobile ID card photo uploads. |
 | `src/app/api/id-cards/custom/route.ts` | API | 28 | Thin admin-only POST handler for generating Sevak/Official ID cards with origin QR URL. |
@@ -561,4 +561,5 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/hooks/useCustomIDCard.ts` | Logic | 137 | Client state hook for Sevak/Official generation, PDF download and email dispatch. |
 | `src/components/dashboard/AdminIDCardActions.tsx` | UI | 96 | Compact Download PDF and Send Email dialog row actions for admin ID cards table. |
 | `src/components/member/AssignedCustomIDCards.tsx` | UI | 76 | Member dashboard view for admin-assigned Sevak/Official cards with PDF download. |
-| `tests/custom-id-cards.test.ts` | Logic | 109 | Security, schema, numbering, 2-page PDF and PII-safe verification tests. |
+| `tests/custom-id-cards.test.ts` | Logic | 205 | Security, schema, numbering, PDF page counts and PII-safe verification tests for all 5 card types. |
+| `prisma/migrations/20261225000000_add_more_id_card_types/migration.sql` | DB | 3 | Add MEMBER_CARD, VOLUNTEER and STAFF values to IDCardType enum. |

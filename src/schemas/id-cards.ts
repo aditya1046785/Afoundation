@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] as const;
-export const CUSTOM_CARD_TYPES = ["SEVAK", "OFFICIAL"] as const;
+export const CUSTOM_CARD_TYPES = ["SEVAK", "OFFICIAL", "MEMBER_CARD", "VOLUNTEER", "STAFF"] as const;
 export type CustomCardType = (typeof CUSTOM_CARD_TYPES)[number];
 
 const DATA_IMAGE_RE = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/;
@@ -55,6 +55,9 @@ export const customIDCardSchema = z
         if (data.cardType === "OFFICIAL" && !data.designation.trim()) {
             ctx.addIssue({ code: "custom", path: ["designation"], message: "Designation required" });
         }
+        if (data.cardType === "STAFF" && !data.designation.trim()) {
+            ctx.addIssue({ code: "custom", path: ["designation"], message: "Department required" });
+        }
         if (data.cardType === "OFFICIAL" && !data.memberId.trim() && !data.email.trim()) {
             ctx.addIssue({ code: "custom", path: ["memberId"], message: "Select a registered member" });
         }
@@ -80,7 +83,7 @@ export type RegisteredMemberOption = {
 export type CustomIDCardInput = z.infer<typeof customIDCardSchema>;
 export type CustomIDCardRecord = {
     id: string;
-    cardType: "MEMBER" | "SEVAK" | "OFFICIAL";
+    cardType: "MEMBER" | CustomCardType;
     cardNumber: string;
     holderName: string;
     holderEmail: string;

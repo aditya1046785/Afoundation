@@ -146,7 +146,10 @@ function drawQrCode(pdf: jsPDF, layout: CardTemplateLayout, qrCodeData: string |
     pdf.rect(qx, qy, qw, qh, "F");
     try {
         const pad = 1.0;
-        pdf.addImage(qrCodeData, "PNG", qx + pad, qy + pad, qw - pad * 2, qh - pad * 2);
+        const size = Math.max(1, Math.min(qw, qh) - pad * 2);
+        const drawX = qx + (qw - size) / 2;
+        const drawY = qy + (qh - size) / 2;
+        pdf.addImage(qrCodeData, "PNG", drawX, drawY, size, size);
     } catch {
         // Leave clean white frame if QR image cannot be rendered.
     }
@@ -157,10 +160,12 @@ export async function generateCustomIDCardPdfBuffer(data: CustomCardPdfData): Pr
     const { jsPDF } = await import("jspdf");
     const layout = getCustomCardLayout(data.cardType);
     const frontPath = path.join(process.cwd(), "public", layout.frontSrc.replace(/^\/+/, ""));
-    const backPath = path.join(process.cwd(), "public", layout.backSrc.replace(/^\/+/, ""));
+    const backPromise = layout.backSrc
+        ? readFile(path.join(process.cwd(), "public", layout.backSrc.replace(/^\/+/, "")))
+        : Promise.resolve(null);
     const [frontBuf, backBuf, photoDataUrl] = await Promise.all([
         readFile(frontPath),
-        readFile(backPath),
+        backPromise,
         resolvePhotoDataUrl(data.photoUrl),
     ]);
 
@@ -181,8 +186,10 @@ export async function generateCustomIDCardPdfBuffer(data: CustomCardPdfData): Pr
     }
     drawQrCode(pdf, layout, data.qrCodeData);
 
-    pdf.addPage([PAGE_W, PAGE_H], "portrait");
-    pdf.addImage(`data:image/jpeg;base64,${backBuf.toString("base64")}`, "JPEG", 0, 0, PAGE_W, PAGE_H);
+    if (backBuf) {
+        pdf.addPage([PAGE_W, PAGE_H], "portrait");
+        pdf.addImage(`data:image/jpeg;base64,${backBuf.toString("base64")}`, "JPEG", 0, 0, PAGE_W, PAGE_H);
+    }
 
     return Buffer.from(pdf.output("arraybuffer"));
 }

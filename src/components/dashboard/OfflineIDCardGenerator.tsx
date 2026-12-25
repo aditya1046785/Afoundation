@@ -7,30 +7,36 @@ import { Badge } from "@/components/ui/badge";
 import { useCustomIDCard } from "@/hooks/useCustomIDCard";
 import { CustomIDCardForm } from "./CustomIDCardForm";
 import { CustomIDCardPreview } from "./CustomIDCardPreview";
+import { isCustomCardType } from "@/logic/custom-card-layout";
 import type { CustomCardType } from "@/schemas/id-cards";
 
 const TABS: { value: CustomCardType; label: string }[] = [
     { value: "SEVAK", label: "Sevak" },
     { value: "OFFICIAL", label: "Official" },
+    { value: "MEMBER_CARD", label: "Member" },
+    { value: "VOLUNTEER", label: "Volunteer" },
+    { value: "STAFF", label: "Staff" },
 ];
 
 export default function OfflineIDCardGenerator() {
     const c = useCustomIDCard();
-    const activeType = (c.generated?.cardType === "OFFICIAL" ? "OFFICIAL" : c.generated?.cardType === "SEVAK" ? "SEVAK" : c.form.cardType);
+    const activeType: CustomCardType = c.generated && isCustomCardType(c.generated.cardType)
+        ? c.generated.cardType
+        : c.form.cardType;
 
     return (
         <div className="mx-auto max-w-6xl space-y-5 pb-10">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <h1 className="font-serif text-2xl font-bold text-slate-900">ID Card Generator</h1>
                 {!c.generated ? (
-                    <div className="inline-flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
+                    <div className="flex max-w-full flex-wrap gap-1 rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
                         {TABS.map((tab) => (
                             <button
                                 key={tab.value}
                                 type="button"
                                 onClick={() => c.switchType(tab.value)}
-                                className={`min-h-10 rounded-full px-5 text-sm font-semibold transition-colors ${
-                                    c.form.cardType === tab.value ? "bg-[#023727] text-white" : "text-slate-600"
+                                className={`min-h-10 rounded-xl px-4 text-sm font-semibold transition-colors ${
+                                    c.form.cardType === tab.value ? "bg-[#023727] text-white" : "text-slate-600 hover:bg-slate-50"
                                 }`}
                             >
                                 {tab.label}
@@ -91,7 +97,7 @@ export default function OfflineIDCardGenerator() {
                             {c.downloading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Downloading...</> : <><Download className="mr-2 h-4 w-4" />Download PDF</>}
                         </Button>
 
-                        {activeType === "OFFICIAL" && (
+                        {activeType !== "SEVAK" && (
                             <Button asChild variant="outline" className="h-11 w-full rounded-xl text-sm font-semibold">
                                 <a href={`/verify?type=card&ref=${encodeURIComponent(c.generated.cardNumber)}`} target="_blank" rel="noopener noreferrer">
                                     <ExternalLink className="mr-2 h-4 w-4" />Verify Document

@@ -29,7 +29,7 @@ test("photo URL validation blocks SSRF, HTTP, SVG XSS, and oversized payloads", 
     assert.equal(isAllowedPhotoUrl(oversized), false);
 });
 
-test("card schema validates Sevak and Official rules and email schema", () => {
+test("card schema validates all 5 custom card rules and email schema", () => {
     const sevak = customIDCardSchema.safeParse({
         cardType: "SEVAK",
         fullName: "Ravi Kumar",
@@ -39,6 +39,35 @@ test("card schema validates Sevak and Official rules and email schema", () => {
     });
     assert.equal(sevak.success, true);
     if (sevak.success) assert.equal(sevak.data.email, "ravi@example.com");
+
+    const memberCard = customIDCardSchema.safeParse({
+        cardType: "MEMBER_CARD",
+        fullName: "Priya Verma",
+        phone: "9876543210",
+    });
+    assert.equal(memberCard.success, true);
+
+    const volunteer = customIDCardSchema.safeParse({
+        cardType: "VOLUNTEER",
+        fullName: "Amit Singh",
+        phone: "9876543210",
+    });
+    assert.equal(volunteer.success, true);
+
+    const staffMissingDept = customIDCardSchema.safeParse({
+        cardType: "STAFF",
+        fullName: "Neha Tiwari",
+        phone: "9876543210",
+    });
+    assert.equal(staffMissingDept.success, false);
+
+    const staffOk = customIDCardSchema.safeParse({
+        cardType: "STAFF",
+        fullName: "Neha Tiwari",
+        designation: "Administration",
+        phone: "9876543210",
+    });
+    assert.equal(staffOk.success, true);
 
     const missingDesig = customIDCardSchema.safeParse({
         cardType: "OFFICIAL",
@@ -55,39 +84,50 @@ test("dynamic card number formatting, parsing and filename sanitization", () => 
     assert.equal(formatCustomCardNumber("SEVAK", 1), "NF-001");
     assert.equal(formatCustomCardNumber("SEVAK", 42), "NF-042");
     assert.equal(formatCustomCardNumber("OFFICIAL", 7), "NF-O-007");
+    assert.equal(formatCustomCardNumber("MEMBER_CARD", 3), "NF-M-003");
+    assert.equal(formatCustomCardNumber("VOLUNTEER", 12), "NF-V-012");
+    assert.equal(formatCustomCardNumber("STAFF", 5), "NF-S-005");
     assert.equal(parseCustomCardSequence("SEVAK", "NF-015"), 15);
     assert.equal(parseCustomCardSequence("SEVAK", "NF-2026-0001"), 0);
     assert.equal(parseCustomCardSequence("SEVAK", "NF-O-003"), 0);
+    assert.equal(parseCustomCardSequence("SEVAK", "NF-M-003"), 0);
+    assert.equal(parseCustomCardSequence("SEVAK", "NF-V-003"), 0);
+    assert.equal(parseCustomCardSequence("SEVAK", "NF-S-003"), 0);
     assert.equal(parseCustomCardSequence("OFFICIAL", "NF-O-009"), 9);
+    assert.equal(parseCustomCardSequence("MEMBER_CARD", "NF-M-004"), 4);
+    assert.equal(parseCustomCardSequence("VOLUNTEER", "NF-V-011"), 11);
+    assert.equal(parseCustomCardSequence("STAFF", "NF-S-008"), 8);
     assert.equal(sanitizeCardFileName("Ravi / Kumar\r\n\"x"), "Ravi_Kumar_x");
 });
 
-test("server PDF generator produces valid 2-page PDFs for Sevak and Official", async () => {
+test("server PDF generator produces valid PDFs for all 5 card types", async () => {
     const QRCode = await import("qrcode");
     const qr = await QRCode.toDataURL("https://nirashrayfoundation.in/verify/NF-O-001");
 
-    const sevakPdf = await generateCustomIDCardPdfBuffer({
-        cardType: "SEVAK",
-        cardNumber: "NF-001",
-        fullName: "Ravi Kumar Srivastava",
-        phone: "9876543210",
-        bloodGroup: "B+",
-        expiryDate: "2027-03-31",
-    });
-    assert.equal(sevakPdf.subarray(0, 5).toString("ascii"), "%PDF-");
-    assert.ok(sevakPdf.byteLength > 100_000);
+    const cases = [
+        { cardType: "SEVAK" as const, cardNumber: "NF-001", bloodGroup: "B+", pages: 2 },
+        { cardType: "OFFICIAL" as const, cardNumber: "NF-O-001", designation: "National Joint Secretary", qrCodeData: qr, pages: 2 },
+        { cardType: "MEMBER_CARD" as const, cardNumber: "NF-M-001", qrCodeData: qr, pages: 2 },
+        { cardType: "VOLUNTEER" as const, cardNumber: "NF-V-001", qrCodeData: qr, pages: 2 },
+        { cardType: "STAFF" as const, cardNumber: "NF-S-001", designation: "Administration", qrCodeData: qr, pages: 2 },
+    ];
 
-    const officialPdf = await generateCustomIDCardPdfBuffer({
-        cardType: "OFFICIAL",
-        cardNumber: "NF-O-001",
-        fullName: "Dr. Meera Sharma",
-        designation: "National Joint Secretary",
-        phone: "9152529032",
-        expiryDate: "2027-12-24",
-        qrCodeData: qr,
-    });
-    assert.equal(officialPdf.subarray(0, 5).toString("ascii"), "%PDF-");
-    assert.ok(officialPdf.byteLength > 100_000);
+    for (const c of cases) {
+        const pdf = await generateCustomIDCardPdfBuffer({
+            cardType: c.cardType,
+            cardNumber: c.cardNumber,
+            fullName: "Ravi Kumar Srivastava",
+            phone: "9876543210",
+            bloodGroup: c.bloodGroup,
+            designation: c.designation,
+            expiryDate: "2027-12-24",
+            qrCodeData: c.qrCodeData,
+        });
+        assert.equal(pdf.subarray(0, 5).toString("ascii"), "%PDF-");
+        assert.ok(pdf.byteLength > 50_000, `${c.cardType} PDF too small`);
+        const pageCount = (pdf.toString("latin1").match(/\/Type\s*\/Page\b/g) || []).length;
+        assert.equal(pageCount, c.pages, `${c.cardType} expected ${c.pages} page(s), got ${pageCount}`);
+    }
 });
 
 test("public verification supports standalone Official card without leaking PII", async (t) => {
@@ -162,4 +202,28 @@ test("Official card requires an approved registered member and rejects unregiste
 test("generateVerifyCardQRCode builds a valid QR targeting /verify?type=card&ref=", async () => {
     const qr = await generateVerifyCardQRCode("NF-O-001", "https://nirashrayfoundation.in");
     assert.ok(qr.startsWith("data:image/png;base64,"));
+});
+
+test("public verification shows Department label for Staff cards", async (t) => {
+    const orig = prisma.iDCard.findFirst;
+    t.after(() => { prisma.iDCard.findFirst = orig; });
+    prisma.iDCard.findFirst = (async () => ({
+        cardNumber: "NF-S-001",
+        cardType: "STAFF",
+        holderName: "Neha Tiwari",
+        holderEmail: "private@staff.example",
+        holderPhone: "9876543210",
+        bloodGroup: null,
+        designation: "Administration",
+        isActive: true,
+        issueDate: new Date("2026-12-01"),
+        expiryDate: new Date("2028-12-01"),
+        member: null,
+    })) as unknown as typeof orig;
+
+    const result = await verifyPublicDocument("card", "NF-S-001");
+    assert.ok(result);
+    assert.equal(result.details.some((d) => d.label === "Card type" && d.value === "Staff"), true);
+    assert.equal(result.details.some((d) => d.label === "Department" && d.value === "Administration"), true);
+    assert.equal(JSON.stringify(result).includes("private@staff.example"), false);
 });

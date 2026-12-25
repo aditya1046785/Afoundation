@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { listIDCards } from "@/logic/id-card-issuance";
+import { getCustomCardLabel } from "@/logic/custom-card-layout";
 import { formatDate } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +17,9 @@ export const metadata: Metadata = { title: "ID Cards | Admin Dashboard" };
 const TYPE_STYLES: Record<string, string> = {
     SEVAK: "bg-orange-50 text-orange-700 border-orange-200",
     OFFICIAL: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    MEMBER_CARD: "bg-blue-50 text-blue-700 border-blue-200",
+    VOLUNTEER: "bg-amber-50 text-amber-800 border-amber-200",
+    STAFF: "bg-teal-50 text-teal-800 border-teal-200",
     MEMBER: "bg-slate-50 text-slate-600 border-slate-200",
 };
 
@@ -66,7 +70,7 @@ export default async function AdminIDCardsPage() {
                                                 <TableCell><code className="text-xs bg-slate-100 px-2 py-0.5 rounded">{card.cardNumber}</code></TableCell>
                                                 <TableCell>
                                                     <Badge className={`text-xs border ${TYPE_STYLES[type] || TYPE_STYLES.MEMBER}`}>
-                                                        {type === "OFFICIAL" ? "Official" : type === "SEVAK" ? "Sevak" : "Member"}
+                                                        {getCustomCardLabel(type)}
                                                     </Badge>
                                                 </TableCell>
                                                 <TableCell>

@@ -85,6 +85,9 @@ enum IDCardType {
   MEMBER
   SEVAK
   OFFICIAL
+  MEMBER_CARD
+  VOLUNTEER
+  STAFF
 }
 
 // ============================================================

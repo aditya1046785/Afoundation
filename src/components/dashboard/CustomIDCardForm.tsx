@@ -31,6 +31,9 @@ export function CustomIDCardForm({
     onSubmit,
 }: Props) {
     const isOfficial = form.cardType === "OFFICIAL";
+    const isStaff = form.cardType === "STAFF";
+    const isSevak = form.cardType === "SEVAK";
+    const needsRoleField = isOfficial || isStaff;
 
     return (
         <form
@@ -82,14 +85,14 @@ export function CustomIDCardForm({
                 </div>
             </div>
 
-            {isOfficial && (
+            {needsRoleField && (
                 <div className="space-y-1.5">
-                    <Label htmlFor="cc-designation">Designation *</Label>
+                    <Label htmlFor="cc-designation">{isStaff ? "Department *" : "Designation *"}</Label>
                     <Input
                         id="cc-designation"
                         value={form.designation}
                         onChange={(e) => onChange("designation", e.target.value)}
-                        placeholder="Secretary"
+                        placeholder={isStaff ? "Administration" : "Secretary"}
                         maxLength={50}
                         required
                         className="h-11 text-base"
@@ -125,18 +128,7 @@ export function CustomIDCardForm({
                         className="h-11 text-base"
                     />
                 </div>
-                {isOfficial ? (
-                    <div className="space-y-1.5">
-                        <Label htmlFor="cc-expiry">Valid Until</Label>
-                        <Input
-                            id="cc-expiry"
-                            type="date"
-                            value={form.expiryDate}
-                            onChange={(e) => onChange("expiryDate", e.target.value)}
-                            className="h-11 text-base"
-                        />
-                    </div>
-                ) : (
+                {isSevak ? (
                     <div className="space-y-1.5">
                         <Label htmlFor="cc-blood">Blood Group</Label>
                         <Select value={form.bloodGroup} onValueChange={(v) => onChange("bloodGroup", v)}>
@@ -149,6 +141,17 @@ export function CustomIDCardForm({
                                 ))}
                             </SelectContent>
                         </Select>
+                    </div>
+                ) : (
+                    <div className="space-y-1.5">
+                        <Label htmlFor="cc-expiry">Valid Until</Label>
+                        <Input
+                            id="cc-expiry"
+                            type="date"
+                            value={form.expiryDate}
+                            onChange={(e) => onChange("expiryDate", e.target.value)}
+                            className="h-11 text-base"
+                        />
                     </div>
                 )}
             </div>
