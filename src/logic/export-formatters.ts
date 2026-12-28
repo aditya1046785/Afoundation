@@ -30,8 +30,9 @@ export function formatExportCell(value: unknown, col: ExportColumnDef, forPdf = 
   if (col.type === "currency") {
     const num = Number(value);
     if (Number.isNaN(num)) return String(value);
-    const formatted = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(num);
-    return forPdf ? `INR ${formatted}` : `₹${formatted}`;
+    const sign = num < 0 ? "-" : "";
+    const formatted = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(Math.abs(num));
+    return forPdf ? `${sign}INR ${formatted}` : `${sign}₹${formatted}`;
   }
   if (col.type === "number") {
     const num = Number(value);

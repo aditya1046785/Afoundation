@@ -30,6 +30,10 @@ export async function GET(
       eventId: sp.get("eventId") || undefined,
       dateFrom: sp.get("dateFrom") || undefined,
       dateTo: sp.get("dateTo") || undefined,
+      year: sp.get("year") || undefined,
+      month: sp.get("month") || undefined,
+      ledgerType: sp.get("ledgerType") || undefined,
+      category: sp.get("category") || undefined,
     },
   });
 

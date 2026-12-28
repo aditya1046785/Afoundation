@@ -90,6 +90,11 @@ enum IDCardType {
   STAFF
 }
 
+enum LedgerEntryType {
+  INCOME
+  EXPENSE
+}
+
 // ============================================================
 // MODELS
 // ============================================================
@@ -602,4 +607,25 @@ model PartnerApplication {
   updatedAt DateTime @updatedAt
 
   @@index([status, createdAt])
+}
+
+model LedgerEntry {
+  id              String          @id @default(cuid())
+  type            LedgerEntryType
+  entryDate       DateTime
+  title           String
+  category        String
+  amount          Float
+  currency        String          @default("INR")
+  reference       String?
+  notes           String?         @db.Text
+  createdByUserId String?
+  createdByName   String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([entryDate])
+  @@index([type, entryDate])
+  @@index([category])
+  @@index([createdByUserId])
 }

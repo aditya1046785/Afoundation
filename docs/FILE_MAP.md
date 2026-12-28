@@ -563,3 +563,21 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/components/member/AssignedCustomIDCards.tsx` | UI | 76 | Member dashboard view for admin-assigned Sevak/Official cards with PDF download. |
 | `tests/custom-id-cards.test.ts` | Logic | 205 | Security, schema, numbering, PDF page counts and PII-safe verification tests for all 5 card types. |
 | `prisma/migrations/20261225000000_add_more_id_card_types/migration.sql` | DB | 3 | Add MEMBER_CARD, VOLUNTEER and STAFF values to IDCardType enum. |
+| `prisma/migrations/20261229000000_finance_ledger/migration.sql` | DB | 32 | Create LedgerEntryType enum, LedgerEntry table and indexes. |
+| `src/types/ledger.ts` | Types | 125 | Ledger categories, filter, summary, chart, row and projection contracts. |
+| `src/schemas/ledger.ts` | Types | 38 | Zod validation schema for manual income and expense ledger entries. |
+| `src/logic/ledger-utils.ts` | Logic | 107 | Staff check, IST period bounds, filter parsing and row matcher helpers. |
+| `src/logic/ledger-aggregation.ts` | Logic | 166 | Pure donation/manual row mapping, KPI, monthly, breakdown and yearly aggregations. |
+| `src/logic/ledger.ts` | Logic | 153 | Ledger dashboard queries and locked-donation-safe manual CRUD operations. |
+| `src/logic/admin-export-ledger.ts` | Logic | 64 | Finance ledger export query reusing ledger aggregation logic. |
+| `src/app/api/admin/ledger/route.ts` | API | 43 | Thin staff GET/POST ledger route delegating to ledger logic. |
+| `src/app/api/admin/ledger/[id]/route.ts` | API | 50 | Thin staff PUT/DELETE manual ledger entry route blocking locked donations. |
+| `src/hooks/useLedger.ts` | Logic | 157 | Client ledger hook managing URL-synced filters, CRUD requests and INR formatters. |
+| `src/components/dashboard/ledger/LedgerHeroAndFilters.tsx` | UI | 128 | NGO Finance hero banner and year/period/type/category/search filter bar. |
+| `src/components/dashboard/ledger/LedgerSummaryCards.tsx` | UI | 59 | Four KPI summary cards for income, expenses, balance and donations received. |
+| `src/components/dashboard/ledger/LedgerChartsRow.tsx` | UI | 190 | Monthly dual-bar chart, expense category breakdown and 5-year overview cards. |
+| `src/components/dashboard/ledger/LedgerEntryForm.tsx` | UI | 193 | Add/edit manual entry form and finance checklist with real export buttons. |
+| `src/components/dashboard/ledger/LedgerTable.tsx` | UI | 183 | Ledger table with locked donation rows and edit/delete actions for manual entries. |
+| `src/components/dashboard/ledger/LedgerClient.tsx` | UI | 62 | Thin client orchestrator connecting useLedger with ledger UI sections. |
+| `src/app/(dashboard)/admin/ledger/page.tsx` | UI | 16 | Dynamic server page loading initial income & expenditure ledger data. |
+| `tests/ledger.test.ts` | Logic | 142 | Ledger IST bounds, schema, aggregation, locked-donation and export regression tests. |

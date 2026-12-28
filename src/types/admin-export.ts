@@ -10,7 +10,8 @@ export type ExportDatasetId =
   | "referrals_members"
   | "messages"
   | "partner_applications"
-  | "event_participants";
+  | "event_participants"
+  | "finance_ledger";
 
 export type ExportFormat = "pdf" | "xlsx" | "csv";
 export type ExportScope = "filtered" | "all";
@@ -77,4 +78,8 @@ export interface ExportFilterParams {
   eventId?: string;
   dateFrom?: string;
   dateTo?: string;
+  year?: string;
+  month?: string;
+  ledgerType?: string;
+  category?: string;
 }

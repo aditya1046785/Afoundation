@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { PAYMENT_STATUS_LABELS } from "@/lib/constants";
 import { resolveBenefitFilter } from "@/logic/donations";
 import { getExportDatasetMeta, isExportAllowedForRole } from "@/logic/admin-export-datasets";
+import { queryFinanceLedger } from "@/logic/admin-export-ledger";
 import {
   queryCertificates,
   queryEventParticipants,
@@ -220,6 +221,7 @@ export async function exportAdminDataset(input: {
   else if (meta.id === "referrals_members") result = await queryReferralsMembers(input.filters.dateFrom, input.filters.dateTo);
   else if (meta.id === "messages") result = await queryMessages(input.filters);
   else if (meta.id === "partner_applications") result = await queryPartners(input.filters, appliedFilters);
+  else if (meta.id === "finance_ledger") result = await queryFinanceLedger(input.filters, appliedFilters);
   else {
     if (!input.filters.eventId) return { status: 400, error: "Missing eventId parameter" };
     result = await queryEventParticipants(input.filters.eventId);

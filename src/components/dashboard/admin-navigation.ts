@@ -10,8 +10,8 @@ export const adminWorkspaces: AdminWorkspace[] = [
   { id: 'people', label: 'People & partners', description: 'Manage your community and the people behind your foundation.', items: [
     { label: 'Members', href: '/admin/members' }, { label: 'Companies & partners', href: '/admin/partners', adminOnly: true }, { label: 'Team', href: '/admin/team' },
   ] },
-  { id: 'fundraising', label: 'Fundraising', description: 'Track contributions, campaigns and the referrals that grow your impact.', items: [
-    { label: 'Donations', href: '/admin/donations' }, { label: 'Crowdfunding', href: '/admin/crowdfunding' }, { label: 'Referrals', href: '/admin/referrals' },
+  { id: 'fundraising', label: 'Fundraising', description: 'Track contributions, income & expenditure, campaigns and referrals.', items: [
+    { label: 'Donations', href: '/admin/donations' }, { label: 'Income & Expenses', href: '/admin/ledger' }, { label: 'Crowdfunding', href: '/admin/crowdfunding' }, { label: 'Referrals', href: '/admin/referrals' },
   ] },
   { id: 'documents', label: 'Documents', description: 'Issue and manage receipts, certificates and member identification.', items: [
     { label: 'Receipts', href: '/admin/receipts' }, { label: 'Certificates', href: '/admin/certificates' }, { label: 'ID cards', href: '/admin/id-cards' }, { label: 'Offline ID cards', href: '/admin/id-cards/offline', adminOnly: true },

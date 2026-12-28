@@ -192,6 +192,22 @@ export const EXPORT_DATASET_REGISTRY: Record<ExportDatasetId, ExportDatasetMeta>
       { key: "createdAt", label: "Registered Date", type: "date", defaultSelected: true, pdfWeight: 1.1 },
     ],
   },
+  finance_ledger: {
+    id: "finance_ledger",
+    defaultTitle: "Income & Expenditure Ledger",
+    subtitle: "Combined ledger of completed donations, manual income, and expenses",
+    supportsDateRange: false,
+    columns: [
+      { key: "entryDate", label: "Date", type: "date", defaultSelected: true, pdfWeight: 1.0 },
+      { key: "type", label: "Type", type: "text", defaultSelected: true, pdfWeight: 0.9 },
+      { key: "title", label: "Title / Purpose", type: "text", defaultSelected: true, pdfWeight: 1.8 },
+      { key: "category", label: "Category", type: "text", defaultSelected: true, pdfWeight: 1.2 },
+      { key: "reference", label: "Reference", type: "text", defaultSelected: true, pdfWeight: 1.2 },
+      { key: "source", label: "Source", type: "text", defaultSelected: false, pdfWeight: 1.1 },
+      { key: "amount", label: "Amount (INR)", type: "currency", defaultSelected: true, pdfWeight: 1.1 },
+      { key: "notes", label: "Notes", type: "text", defaultSelected: false, pdfWeight: 1.5 },
+    ],
+  },
 };
 
 export function getExportDatasetMeta(dataset: string): ExportDatasetMeta | null {
