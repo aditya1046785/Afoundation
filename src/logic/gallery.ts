@@ -3,6 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { revalidatePublicContent } from "@/lib/public-cache";
 import type { AlbumInput } from "@/lib/validations";
 import prisma from "@/lib/prisma";
+import { isSafeHeroImageUrl, type HeroGalleryPhoto } from "@/logic/hero-gallery";
 
 type SessionLike = { user?: { role: string } | null } | null;
 
@@ -92,3 +93,37 @@ export const getPublicGalleryAlbumBySlug = cache((slug: string) =>
     include: { photos: { orderBy: { displayOrder: "asc" } } },
   }),
 );
+
+/** List visible admin-uploaded gallery photos for the homepage hero deck. */
+export async function listHeroGalleryPhotos(limit = 18): Promise<HeroGalleryPhoto[]> {
+  const photos = await prisma.galleryPhoto.findMany({
+    where: { album: { isVisible: true } },
+    select: {
+      id: true,
+      imageUrl: true,
+      caption: true,
+      album: { select: { title: true, slug: true } },
+    },
+    orderBy: [
+      { album: { isFeatured: "desc" } },
+      { album: { displayOrder: "asc" } },
+      { album: { createdAt: "desc" } },
+      { displayOrder: "asc" },
+      { createdAt: "desc" },
+    ],
+    take: limit,
+  });
+
+  const items: HeroGalleryPhoto[] = [];
+  for (const photo of photos) {
+    const imageUrl = photo.imageUrl.trim();
+    if (!isSafeHeroImageUrl(imageUrl)) continue;
+    items.push({
+      id: photo.id,
+      imageUrl,
+      alt: photo.caption?.trim() || photo.album.title,
+      albumSlug: photo.album.slug,
+    });
+  }
+  return items;
+}

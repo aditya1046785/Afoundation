@@ -129,7 +129,7 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/app/(public)/gallery/[slug]/page.tsx` | UI | 73 | Gallery album page delegating cached slug read to gallery logic with static params. |
 | `src/app/(public)/gallery/page.tsx` | UI | 90 | Gallery index page delegating visible album query to gallery logic. |
 | `src/app/(public)/layout.tsx` | UI | 27 | Public shell delegating settings and open-event reads to events logic. |
-| `src/app/(public)/page.tsx` | UI | 38 | Homepage composition delegating settings, team preview and partners to partners logic. |
+| `src/app/(public)/page.tsx` | UI | 42 | Homepage composition delegating settings, team, partners and hero gallery reads. |
 | `src/app/(public)/pending-approval/page.tsx` | UI | 76 | Pending approval page delegating fresh approval check to member-access logic. |
 | `src/app/(public)/refund-and-cancellation-policy/page.tsx` | UI | 68 | refund and cancellation policy page. |
 | `src/app/(public)/team/page.tsx` | UI | 105 | Team page delegating visible member query and photo sanitization to team logic. |
@@ -246,8 +246,9 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/components/public/home/CrowdfundingCard.tsx` | UI | 81 | Crowdfunding Card UI component. |
 | `src/components/public/home/DonateCTA.tsx` | UI | 90 | Donate CTA UI component. |
 | `src/components/public/home/EventsComplianceSection.tsx` | UI | 134 | Upcoming camps and statutory compliance view reading from eventsComplianceData. |
-| `src/components/public/home/HeroSection.module.css` | UI | 127 | Hero Section stylesheet for associated UI. |
-| `src/components/public/home/HeroSection.tsx` | UI | 72 | Homepage hero composition assembling HeroHighlights and HeroMissionCard. |
+| `src/components/public/home/HeroSection.module.css` | UI | 106 | Hero surface and arch cutout deck styles. |
+| `src/components/public/home/HeroSection.tsx` | UI | 77 | Homepage hero composition assembling HeroHighlights and HeroGalleryShowcase. |
+| `src/components/public/home/HeroGalleryShowcase.tsx` | UI | 192 | Animated layered arch cutout gallery deck with swipe, tap, keyboard and auto-cycle. |
 | `src/components/public/home/HomeDesign.module.css` | UI | 64 | Shared homepage section, donation panel, events/compliance and onboarding styles. |
 | `src/components/public/home/HomeMotion.tsx` | UI | 79 | Lenis scrolling and homepage element reveal animations. |
 | `src/components/public/home/HomeSections.module.css` | UI | 106 | Home Sections stylesheet for associated UI. |
@@ -405,9 +406,11 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `tests/crowdfunding-routes.test.ts` | Logic | 103 | Crowdfunding unfiltered listing, coercions, whitelisting and error regressions. |
 | `src/logic/blog.ts` | Logic | 117 | Blog post queries, view increment, slug checks, publication writes and cached public slug read. |
 | `tests/blog-routes.test.ts` | Logic | 93 | Blog admin flag, slug error, publication timestamps and pre-increment view regressions. |
-| `src/logic/gallery.ts` | Logic | 94 | Gallery album/photo CRUD, invalidation and public/cached album reads. |
+| `src/logic/hero-gallery.ts` | Logic | 120 | Pure hero gallery cutout crop URL, deck pose, transitions and wrap helpers. |
+| `src/logic/gallery.ts` | Logic | 129 | Gallery album/photo CRUD, invalidation, public album and hero gallery reads. |
 | `tests/gallery-album-routes.test.ts` | Logic | 92 | Gallery album visibility, counts, ordering, cascading deletion and invalidation regressions. |
 | `tests/gallery-photo-routes.test.ts` | Logic | 73 | Gallery photo required albumId, default displayOrder, deletion and invalidation regressions. |
+| `tests/hero-gallery.test.ts` | Logic | 91 | Hero gallery index wrap, deck cards, reduced motion and cutout URL regressions. |
 | `src/logic/team.ts` | Logic | 70 | Team listing, CRUD/invalidation and public team photo sanitization/reads. |
 | `tests/team-routes.test.ts` | Logic | 85 | Team category/visibility/admin flag, ordering, validation and invalidation regressions. |
 | `src/logic/downloads.ts` | Logic | 58 | Download document CRUD, counter increment, invalidation and public visible reads. |
@@ -507,7 +510,6 @@ Snapshot: 2026-12-11. 366 source/config/test files; physical lines include blank
 | `src/components/public/home/QuickDonationForm.tsx` | UI | 152 | Quick donation donor/80G/amount form view. |
 | `src/components/public/home/eventsComplianceData.ts` | UI | 93 | Static upcoming camps and statutory compliance document definitions. |
 | `src/components/public/home/HeroHighlights.tsx` | UI | 67 | Homepage hero accreditation badges and trust pillar cards. |
-| `src/components/public/home/HeroMissionCard.tsx` | UI | 72 | Homepage hero featured mission image and caption card. |
 | `src/logic/home-media-team.ts` | Logic | 32 | Browser-safe Seva tab keyboard navigation and team carousel step helpers. |
 | `src/hooks/useTeamCarousel.ts` | Logic | 71 | Team preview auto-scroll, reduced-motion and arrow-navigation hook. |
 | `src/components/public/home/SevaChronicles.module.css` | UI | 61 | Seva in Action chronicle grid and story card styles. |

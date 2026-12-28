@@ -12,6 +12,7 @@ import { EventsComplianceSection } from "@/components/public/home/EventsComplian
 import { HomeMotion } from "@/components/public/home/HomeMotion";
 import homeStyles from "@/components/public/home/HomeSections.module.css";
 import { getHomepageData } from "@/logic/partners";
+import { listHeroGalleryPhotos } from "@/logic/gallery";
 
 export const metadata: Metadata = {
     title: "Home | Nirashray Foundation",
@@ -19,12 +20,15 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-    const { displaySettings, teamMembers, partners } = await getHomepageData();
+    const [{ displaySettings, teamMembers, partners }, heroGalleryPhotos] = await Promise.all([
+        getHomepageData(),
+        listHeroGalleryPhotos(),
+    ]);
 
     return (
         <div className={`home-content ${homeStyles.stack}`}>
             <HomeMotion />
-            <HeroSection />
+            <HeroSection galleryPhotos={heroGalleryPhotos} />
             <SacredPillarsSection />
             <SevaInActionSection />
             <QuickDonationSection />

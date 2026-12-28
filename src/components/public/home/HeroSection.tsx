@@ -2,9 +2,14 @@ import Link from "next/link";
 import { ArrowRight, HandHeart, Heart, IdCard } from "lucide-react";
 import styles from "./HeroSection.module.css";
 import { HeroAccreditations, HeroTrustPillars } from "./HeroHighlights";
-import { HeroMissionCard } from "./HeroMissionCard";
+import { HeroGalleryShowcase } from "./HeroGalleryShowcase";
+import type { HeroGalleryPhoto } from "@/logic/hero-gallery";
 
-export function HeroSection() {
+interface HeroSectionProps {
+  galleryPhotos?: HeroGalleryPhoto[];
+}
+
+export function HeroSection({ galleryPhotos = [] }: HeroSectionProps) {
   return (
     <div className={`${styles.hero}`}>
       <section className={`${styles.heroSurface} relative w-full pb-14 pt-28 lg:pb-20 overflow-hidden`}>
@@ -63,7 +68,7 @@ export function HeroSection() {
 
               <HeroTrustPillars />
             </div>
-            <HeroMissionCard />
+            <HeroGalleryShowcase photos={galleryPhotos} />
           </div>
         </div>
       </section>

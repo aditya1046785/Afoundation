@@ -15,93 +15,6 @@
   outline-offset: 4px;
 }
 
-.missionComposition {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 520px;
-  margin-inline: auto;
-  padding: 24px 16px 0;
-}
-
-.missionFigure {
-  position: relative;
-  filter: drop-shadow(0 28px 24px #354d3238);
-}
-
-.missionFigure::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -18px -14px 24%;
-  border-radius: 50% 50% 8px 8px;
-  background: #e6ad58;
-  transform: rotate(5deg);
-}
-
-.missionInner {
-  position: relative;
-}
-
-.missionPhoto {
-  position: relative;
-  aspect-ratio: 4 / 4.5;
-  overflow: hidden;
-  border-radius: 50% 50% 8px 8px;
-  background: #023727;
-}
-
-.missionImage {
-  object-fit: cover;
-  object-position: center 40%;
-}
-
-.missionLabel {
-  position: absolute;
-  top: 28%;
-  left: 16px;
-  right: 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  color: #fff;
-  text-shadow: 0 1px 8px #000;
-}
-
-.missionLabel span {
-  color: inherit;
-}
-
-.missionStatus {
-  position: absolute;
-  bottom: 70px;
-  inset-inline: 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  color: #fff;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.missionCaption {
-  position: relative;
-  margin: -48px -8px 0 24px;
-  padding: 24px;
-  border-radius: 4px 4px 32px 4px;
-  background: #fffaf0;
-  box-shadow: 0 20px 40px -20px #02372766;
-}
-
-@media (max-width: 639px) {
-  .missionComposition { max-width: 440px; padding-inline: 8px; }
-  .missionCaption { margin-left: 12px; margin-right: 0; padding: 20px; }
-}
-
-/* Warm light welcomes the visitor; sage behind the photo separates the subject
-   from the surface without adding another visible container. */
 .heroSurface { background: #fff2db; }
 .heroBackdrop {
   position: absolute;
@@ -111,17 +24,83 @@
     radial-gradient(ellipse at 5% 5%, #f9d7aa80, transparent 50%);
 }
 
-/* Native scroll timelines keep the decorative photo motion off React renders. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-    .missionImage {
-      animation: heroPhotoDrift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 900px;
-    }
-  }
+.galleryStage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
+  padding: 20px 28px 0 12px;
+  outline: none;
 }
-@keyframes heroPhotoDrift {
-  from { transform: scale(1.04) translateY(0); }
-  to { transform: scale(1.1) translateY(12px); }
+
+.galleryStage:focus-visible {
+  outline: 3px solid #ab3600;
+  outline-offset: 8px;
+  border-radius: 28px;
+}
+
+.galleryDeck { position: relative; width: 100%; aspect-ratio: 10 / 11; }
+.galleryDeck[data-single="true"] { margin-inline: auto; }
+
+.galleryHalo {
+  position: absolute;
+  inset: -14px -18px 26% 18px;
+  border-radius: 9999px 9999px 26px 26px;
+  background: linear-gradient(155deg, #f3be68 0%, #e6ad58 55%, #d38d38 100%);
+  opacity: 0.92;
+  transform: rotate(7deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.galleryCard {
+  position: absolute;
+  inset: 0;
+  padding: 7px;
+  border-radius: 9999px 9999px 26px 26px;
+  background: #fffaf0;
+  box-shadow: 0 28px 46px -20px #02372759, 0 10px 20px -12px #02372738;
+  transform-origin: 50% 82%;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.galleryCardInteractive { cursor: grab; touch-action: pan-y; }
+.galleryCardInteractive:active { cursor: grabbing; }
+
+.galleryCutout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 9999px 9999px 20px 20px;
+  background: #0f3a2c;
+  box-shadow: inset 0 0 0 1px #0237271a;
+}
+
+.galleryEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #1c5a44 0%, #023727 100%);
+}
+
+.galleryImageFrame { position: relative; width: 100%; height: 100%; will-change: transform; }
+.galleryImageFrameFront { animation: heroGalleryZoom 4200ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.galleryStage[data-paused="true"] .galleryImageFrameFront { animation-play-state: paused; }
+.galleryImage { object-fit: cover; object-position: center 26%; pointer-events: none; }
+
+@keyframes heroGalleryZoom {
+  from { transform: scale(1.07); }
+  to { transform: scale(1); }
+}
+
+@media (min-width: 1024px) { .galleryStage { max-width: 440px; margin: 0 0 0 auto; padding: 20px 24px 0 16px; } }
+@media (min-width: 1440px) { .galleryStage { transform: translateX(56px); } }
+@media (max-width: 1023px) { .galleryStage { max-width: 410px; padding: 14px 26px 0 8px; } }
+@media (max-width: 639px) { .galleryStage { max-width: 340px; padding: 12px 22px 0 6px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .galleryImageFrameFront { animation: none; }
 }
